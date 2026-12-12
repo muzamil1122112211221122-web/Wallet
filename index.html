@@ -3024,8 +3024,6 @@
       scroll-snap-align: start;
       flex-shrink: 0;
       contain: layout style;
-      content-visibility: auto;
-      contain-intrinsic-size: var(--card-w) var(--card-h);
     }
     #walletView.horizontal-mode .card-slot {
       scroll-snap-align: center;
@@ -3193,6 +3191,24 @@
       border-color: rgba(255, 255, 255, 0.90);
       box-shadow:
         0 20px 44px -14px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.18),
+        inset 1px 0 0 rgba(255, 255, 255, 0.58),
+        inset -1px 0 0 rgba(255, 255, 255, 0.58);
+    }
+    [data-theme="light"] .card-face {
+      box-shadow:
+        0 18px 36px -14px rgba(15, 23, 42, 0.36),
+        0 6px 16px -6px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.72),
+        inset 1px 0 0 rgba(255, 255, 255, 0.12),
+        inset -1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+    [data-theme="light"] .card-face.light-card {
+      box-shadow:
+        0 18px 36px -14px rgba(15, 23, 42, 0.24),
+        0 6px 16px -6px rgba(15, 23, 42, 0.12),
         inset 0 1px 0 rgba(255, 255, 255, 0.98),
         inset 0 -1px 0 rgba(15, 23, 42, 0.18),
         inset 1px 0 0 rgba(255, 255, 255, 0.58),
@@ -8183,7 +8199,7 @@
       `;
     }
 
-    function bankLogoHTML(b) {
+    function bankLogoHTML(b, lazy = false) {
       const cls = b.bareLogo ? "logo-pill bare" : "logo-pill";
       const txtCls = b.light ? "logo-fallback" : "logo-fallback light-txt";
       if (!b.logoUrl) return `<span class="${cls}"><span class="${txtCls}">${esc(b.name)}</span></span>`;
@@ -8191,7 +8207,8 @@
         ? `if(!this.dataset.tried){this.dataset.tried=1;this.src='${b.fallbackUrl}';}else{this.outerHTML='<span class=\\'${txtCls}\\'>${esc(b.name)}</span>';}`
         : `this.outerHTML='<span class=\\'${txtCls}\\'>${esc(b.name)}</span>';`;
       const wordmark = b.logoText ? `<span class="logo-wordmark">${esc(b.logoText)}</span>` : "";
-      return `<span class="${cls}"><img class="bank-logo-img" decoding="async" src="${b.logoUrl}" alt="${esc(b.name)}" onerror="${fb}" />${wordmark}</span>`;
+      const loadAttr = lazy ? "lazy" : "eager";
+      return `<span class="${cls}"><img class="bank-logo-img" loading="${loadAttr}" decoding="async" src="${b.logoUrl}" alt="${esc(b.name)}" onerror="${fb}" />${wordmark}</span>`;
     }
 
     function titaniumOverlayHTML() {
@@ -8216,7 +8233,7 @@
       return `
         ${titaniumOverlayHTML()}
         <div class="card-layer card-top">
-          ${bankLogoHTML(b)}
+          ${bankLogoHTML(b, idx >= 8)}
           <span class="card-nick-label">${esc(c.nick)}</span>
         </div>
         <div class="card-layer card-mid">
