@@ -2331,7 +2331,7 @@
     }
 
   .blue-wallet-pouch {
-  --peek-step: 18px;
+    --peek-step: 9px;
       --peek-boost: 0px;
       position: relative;
       width: min(334px, 84vw);
@@ -2532,7 +2532,7 @@
     }
 
     .pouch-cavity {
-      --peek-max-rise: 200px;
+      --peek-max-rise: 84px;
       --peek-rise: min(var(--peek-step), calc(var(--peek-max-rise) / max(1, var(--stack-count, 1) - 1)));
       position: absolute;
       left: 7%;
@@ -2549,7 +2549,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 70%;
+      height: 62%;
       border-radius: 14px;
       padding: 13px 16px;
       display: flex;
@@ -2689,7 +2689,7 @@
 
     @media (max-width: 430px) {
   .blue-wallet-pouch {
-    --peek-step: 15px;
+    --peek-step: 9px;
   }
       .pouch-mini-card {
         padding: 10px 13px;
