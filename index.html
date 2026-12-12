@@ -3031,6 +3031,35 @@
       height: 100%;
       will-change: transform;
     }
+    .card-holder-pocket {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: -14px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(176deg, var(--pouch-rear-top) 0%, var(--pouch-rear-mid) 55%, var(--pouch-rear-bot) 100%);
+      border: 1px solid var(--pouch-rear-border);
+      box-shadow: inset 0 1px 0 var(--pouch-rear-inset), 0 8px 16px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+    .card-holder-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 9px;
+      border: 1px dashed var(--pouch-rear-stitch);
+    }
+    .card-holder-pocket::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 3px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--pouch-deboss);
+    }
     .card-stage.is-flipping {
       perspective: 1100px;
       perspective-origin: 50% 50%;
@@ -8576,6 +8605,10 @@
           physics[idx].lastOp = initOp;
         }
 
+        const holderPocket = document.createElement("div");
+        holderPocket.className = "card-holder-pocket";
+        holderPocket.setAttribute("aria-hidden", "true");
+        stage.appendChild(holderPocket);
         stage.appendChild(flipper);
         flipper.appendChild(core);
         flipper.appendChild(edgeTop);
