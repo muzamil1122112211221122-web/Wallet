@@ -3360,6 +3360,8 @@
     }
     .logo-pill.bare { background: transparent; padding: 2px 0; box-shadow: none; }
     .bank-logo-img { height: 23px; width: auto; max-width: 132px; object-fit: contain; display: block; }
+    .logo-pill.bare .bank-logo-img { border-radius: 4px; }
+    .logo-wordmark { font-size: 13.5px; font-weight: 800; letter-spacing: -0.25px; color: #0f172a; line-height: 1; white-space: nowrap; }
     .logo-fallback {
       font-size: 14.5px;
       font-weight: 800;
@@ -4802,224 +4804,272 @@
       meezan: {
         name: "Meezan Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#9da3ae",
         bg: "linear-gradient(180deg, #f3f5f8 0%, #e5e8ee 52%, #d2d7e0 100%)",
-        logoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e9/Meezan_Bank_logo.png"
+        logoUrl: "/assets/logos/meezan.png"
       },
       jazzcash: {
         name: "JazzCash", network: "wallet", light: false, bareLogo: false, edge: "#16171a",
         bg: "linear-gradient(180deg, #2a2427 0%, #1c181a 52%, #110f11 100%)",
-        logoUrl: "https://upload.wikimedia.org/wikipedia/commons/4/41/JazzCash_logo_%282025%29.png"
+        logoUrl: "/assets/logos/jazzcash.png"
       },
       easypaisa: {
         name: "easypaisa", network: "wallet", light: false, bareLogo: false, edge: "#0c1813",
         bg: "linear-gradient(180deg, #1f2e28 0%, #141f1b 52%, #0c1411 100%)",
-        logoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/9c/Easypaisa_Digital_Bank_logo.png"
+        logoUrl: "/assets/logos/easypaisa.png"
       },
       sadapay: {
         name: "SadaPay", network: "mastercard", light: true, bareLogo: true, edge: "#98aba7",
         bg: "linear-gradient(180deg, #eff4f3 0%, #dee8e6 52%, #cad8d5 100%)",
-        logoUrl: "https://crystalpng.com/wp-content/uploads/2025/09/Sadapay-Logo.png",
-        fallbackUrl: "https://cdn.brandfetch.io/domain/sadapay.pk/fallback/lettermark/theme/dark/h/400/w/400/icon?c=1bfwsmEH20zzEfSNTed"
+        logoUrl: "/assets/logos/sadapay.png"
       },
       nayapay: {
         name: "NayaPay", network: "visa_light", light: false, bareLogo: false, edge: "#1e1714",
         bg: "linear-gradient(180deg, #322823 0%, #201916 52%, #130f0d 100%)",
-        logoUrl: "https://cdn.brandfetch.io/domain/nayapay.com/fallback/lettermark/theme/dark/h/400/w/400/icon?c=1bfwsmEH20zzEfSNTed"
+        logoUrl: "/assets/logos/nayapay.svg"
       },
       hbl: {
         name: "HBL", network: "visa_light", light: false, bareLogo: false, edge: "#0d1a19",
         bg: "linear-gradient(180deg, #1c2c2b 0%, #121d1c 52%, #0b1312 100%)",
-        logoUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ea/HBL_logo.png"
+        logoUrl: "/assets/logos/hbl.png"
       },
       ubl: {
-        name: "UBL", network: "visa_light", light: false, bareLogo: true, edge: "#141820",
-        bg: "linear-gradient(180deg, #222938 0%, #151a24 52%, #0d1017 100%)"
+        name: "UBL", network: "visa_light", light: false, bareLogo: false, edge: "#141820",
+        bg: "linear-gradient(180deg, #222938 0%, #151a24 52%, #0d1017 100%)",
+        logoUrl: "/assets/logos/ubl.png"
       },
       alfalah: {
-        name: "Bank Alfalah", network: "visa_light", light: false, bareLogo: true, edge: "#201416",
-        bg: "linear-gradient(180deg, #311d21 0%, #1f1215 52%, #120a0c 100%)"
+        name: "Bank Alfalah", network: "visa_light", light: false, bareLogo: false, edge: "#201416",
+        bg: "linear-gradient(180deg, #311d21 0%, #1f1215 52%, #120a0c 100%)",
+        logoUrl: "/assets/logos/alfalah.png"
       },
       mcb: {
-        name: "MCB Bank", network: "visa_light", light: false, bareLogo: true, edge: "#0f1c16",
-        bg: "linear-gradient(180deg, #1b3126 0%, #12211a 52%, #0a140f 100%)"
+        name: "MCB Bank", network: "visa_light", light: false, bareLogo: false, edge: "#0f1c16",
+        bg: "linear-gradient(180deg, #1b3126 0%, #12211a 52%, #0a140f 100%)",
+        logoUrl: "/assets/logos/mcb.svg"
       },
       abl: {
-        name: "Allied Bank", network: "visa_light", light: false, bareLogo: true, edge: "#131926",
-        bg: "linear-gradient(180deg, #1e2a3f 0%, #141c2b 52%, #0b101a 100%)"
+        name: "Allied Bank", network: "visa_light", light: false, bareLogo: false, edge: "#131926",
+        bg: "linear-gradient(180deg, #1e2a3f 0%, #141c2b 52%, #0b101a 100%)",
+        logoUrl: "/assets/logos/abl.svg"
       },
       faysal: {
-        name: "Faysal Bank", network: "mastercard", light: false, bareLogo: true, edge: "#141c24",
-        bg: "linear-gradient(180deg, #1c2d3c 0%, #121e29 52%, #0b1219 100%)"
+        name: "Faysal Bank", network: "mastercard", light: false, bareLogo: false, edge: "#141c24",
+        bg: "linear-gradient(180deg, #1c2d3c 0%, #121e29 52%, #0b1219 100%)",
+        logoUrl: "/assets/logos/faysal.svg"
       },
       askari: {
-        name: "Askari Bank", network: "visa_light", light: false, bareLogo: true, edge: "#161b26",
-        bg: "linear-gradient(180deg, #232c3d 0%, #171d29 52%, #0e121a 100%)"
+        name: "Askari Bank", network: "visa_light", light: false, bareLogo: false, edge: "#161b26",
+        bg: "linear-gradient(180deg, #232c3d 0%, #171d29 52%, #0e121a 100%)",
+        logoUrl: "/assets/logos/askari.svg"
       },
       bop: {
-        name: "Bank of Punjab", network: "mastercard", light: false, bareLogo: true, edge: "#1c1812",
-        bg: "linear-gradient(180deg, #2e261c 0%, #1e1912 52%, #120f0b 100%)"
+        name: "Bank of Punjab", network: "mastercard", light: false, bareLogo: false, edge: "#1c1812",
+        bg: "linear-gradient(180deg, #2e261c 0%, #1e1912 52%, #120f0b 100%)",
+        logoUrl: "/assets/logos/bop.png"
       },
       scb: {
-        name: "Standard Chartered", network: "visa_light", light: false, bareLogo: true, edge: "#0f1c20",
-        bg: "linear-gradient(180deg, #173038 0%, #0f2026 52%, #081317 100%)"
+        name: "Standard Chartered", network: "visa_light", light: false, bareLogo: false, edge: "#0f1c20",
+        bg: "linear-gradient(180deg, #173038 0%, #0f2026 52%, #081317 100%)",
+        logoUrl: "/assets/logos/scb.svg"
       },
       habibmetro: {
-        name: "HabibMetro", network: "visa_light", light: false, bareLogo: true, edge: "#141c18",
-        bg: "linear-gradient(180deg, #1d2d25 0%, #131e19 52%, #0b120f 100%)"
+        name: "HabibMetro", network: "visa_light", light: false, bareLogo: false, edge: "#141c18",
+        bg: "linear-gradient(180deg, #1d2d25 0%, #131e19 52%, #0b120f 100%)",
+        logoUrl: "/assets/logos/habibmetro.svg"
       },
       alhabib: {
-        name: "Bank AL Habib", network: "visa_light", light: false, bareLogo: true, edge: "#101b14",
-        bg: "linear-gradient(180deg, #1a2d21 0%, #111e16 52%, #0a120d 100%)"
+        name: "Bank AL Habib", network: "visa_light", light: false, bareLogo: false, edge: "#101b14",
+        bg: "linear-gradient(180deg, #1a2d21 0%, #111e16 52%, #0a120d 100%)",
+        logoUrl: "/assets/logos/alhabib.svg"
       },
       jsbank: {
-        name: "JS Bank", network: "mastercard", light: false, bareLogo: true, edge: "#181822",
-        bg: "linear-gradient(180deg, #262638 0%, #191926 52%, #0f0f17 100%)"
+        name: "JS Bank", network: "mastercard", light: false, bareLogo: false, edge: "#181822",
+        bg: "linear-gradient(180deg, #262638 0%, #191926 52%, #0f0f17 100%)",
+        logoUrl: "/assets/logos/jsbank.png"
       },
       dubaiislamic: {
-        name: "Dubai Islamic", network: "visa_light", light: false, bareLogo: true, edge: "#121d1a",
-        bg: "linear-gradient(180deg, #1b312b 0%, #12211d 52%, #0b1411 100%)"
+        name: "Dubai Islamic", network: "visa_light", light: false, bareLogo: false, edge: "#121d1a",
+        bg: "linear-gradient(180deg, #1b312b 0%, #12211d 52%, #0b1411 100%)",
+        logoUrl: "/assets/logos/dubaiislamic.png"
       },
       nbp: {
-        name: "National Bank", network: "mastercard", light: false, bareLogo: true, edge: "#101c15",
-        bg: "linear-gradient(180deg, #182e21 0%, #101f16 52%, #09130d 100%)"
+        name: "National Bank", network: "mastercard", light: false, bareLogo: false, edge: "#101c15",
+        bg: "linear-gradient(180deg, #182e21 0%, #101f16 52%, #09130d 100%)",
+        logoUrl: "/assets/logos/nbp.png"
       },
       soneri: {
         name: "Soneri Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#b5a684",
-        bg: "linear-gradient(180deg, #f5f0e4 0%, #e7dec8 52%, #d4c8aa 100%)"
+        bg: "linear-gradient(180deg, #f5f0e4 0%, #e7dec8 52%, #d4c8aa 100%)",
+        logoUrl: "/assets/logos/soneri.png"
       },
       albaraka: {
-        name: "Al Baraka Bank", network: "mastercard", light: false, bareLogo: true, edge: "#241913",
-        bg: "linear-gradient(180deg, #36241b 0%, #241812 52%, #150e0a 100%)"
+        name: "Al Baraka Bank", network: "mastercard", light: false, bareLogo: false, edge: "#241913",
+        bg: "linear-gradient(180deg, #36241b 0%, #241812 52%, #150e0a 100%)",
+        logoUrl: "/assets/logos/albaraka.svg"
       },
       samba: {
         name: "Samba Bank", network: "visa_light", light: false, bareLogo: true, edge: "#1c1524",
-        bg: "linear-gradient(180deg, #2d203a 0%, #1e1527 52%, #120c18 100%)"
+        bg: "linear-gradient(180deg, #2d203a 0%, #1e1527 52%, #120c18 100%)",
+        logoUrl: "/assets/logos/samba.png"
       },
       silkbank: {
-        name: "Silkbank", network: "visa_light", light: false, bareLogo: true, edge: "#24131c",
-        bg: "linear-gradient(180deg, #371d2b 0%, #24131c 52%, #160b11 100%)"
+        name: "Silkbank", network: "visa_light", light: false, bareLogo: false, edge: "#24131c",
+        bg: "linear-gradient(180deg, #371d2b 0%, #24131c 52%, #160b11 100%)",
+        logoUrl: "/assets/logos/silkbank.png"
       },
       summit: {
-        name: "Bank Makramah", network: "visa_light", light: false, bareLogo: true, edge: "#161a24",
-        bg: "linear-gradient(180deg, #232a3a 0%, #171c27 52%, #0e1118 100%)"
+        name: "Bank Makramah", network: "visa_light", light: false, bareLogo: false, edge: "#161a24",
+        bg: "linear-gradient(180deg, #232a3a 0%, #171c27 52%, #0e1118 100%)",
+        logoUrl: "/assets/logos/summit.jpg"
       },
       bok: {
-        name: "Bank of Khyber", network: "visa_light", light: false, bareLogo: true, edge: "#121b18",
-        bg: "linear-gradient(180deg, #1b2c27 0%, #121d1a 52%, #0b1210 100%)"
+        name: "Bank of Khyber", network: "visa_light", light: false, bareLogo: false, edge: "#121b18",
+        bg: "linear-gradient(180deg, #1b2c27 0%, #121d1a 52%, #0b1210 100%)",
+        logoUrl: "/assets/logos/bok.png"
       },
       sindhbank: {
-        name: "Sindh Bank", network: "mastercard", light: false, bareLogo: true, edge: "#201715",
-        bg: "linear-gradient(180deg, #30221f 0%, #201715 52%, #130d0c 100%)"
+        name: "Sindh Bank", network: "mastercard", light: false, bareLogo: false, edge: "#201715",
+        bg: "linear-gradient(180deg, #30221f 0%, #201715 52%, #130d0c 100%)",
+        logoUrl: "/assets/logos/sindhbank.png"
       },
       firstwomen: {
-        name: "First Women Bank", network: "visa_light", light: false, bareLogo: true, edge: "#241621",
-        bg: "linear-gradient(180deg, #382133 0%, #251622 52%, #160d14 100%)"
+        name: "First Women Bank", network: "visa_light", light: false, bareLogo: false, edge: "#241621",
+        bg: "linear-gradient(180deg, #382133 0%, #251622 52%, #160d14 100%)",
+        logoUrl: "/assets/logos/firstwomen.png"
       },
       zindigi: {
-        name: "Zindigi", network: "mastercard", light: false, bareLogo: true, edge: "#151a24",
-        bg: "linear-gradient(180deg, #1f293b 0%, #141b27 52%, #0c1018 100%)"
+        name: "Zindigi", network: "mastercard", light: false, bareLogo: false, edge: "#151a24",
+        bg: "linear-gradient(180deg, #1f293b 0%, #141b27 52%, #0c1018 100%)",
+        logoUrl: "/assets/logos/zindigi.webp"
       },
       upaisa: {
-        name: "UPaisa", network: "wallet", light: false, bareLogo: true, edge: "#241811",
-        bg: "linear-gradient(180deg, #382419 0%, #251811 52%, #160e0a 100%)"
+        name: "UPaisa", network: "wallet", light: false, bareLogo: false, edge: "#241811",
+        bg: "linear-gradient(180deg, #382419 0%, #251811 52%, #160e0a 100%)",
+        logoUrl: "/assets/logos/upaisa.jpg"
       },
       konnect: {
-        name: "HBL Konnect", network: "wallet", light: false, bareLogo: true, edge: "#0f1c19",
-        bg: "linear-gradient(180deg, #182e29 0%, #101f1b 52%, #091310 100%)"
+        name: "HBL Konnect", network: "wallet", light: false, bareLogo: false, edge: "#0f1c19",
+        bg: "linear-gradient(180deg, #182e29 0%, #101f1b 52%, #091310 100%)",
+        logoUrl: "/assets/logos/konnect.png",
+        logoText: "Konnect"
       },
       alfapay: {
-        name: "AlfaPay", network: "wallet", light: false, bareLogo: true, edge: "#261316",
-        bg: "linear-gradient(180deg, #3b1c21 0%, #271316 52%, #170b0d 100%)"
+        name: "AlfaPay", network: "wallet", light: false, bareLogo: false, edge: "#261316",
+        bg: "linear-gradient(180deg, #3b1c21 0%, #271316 52%, #170b0d 100%)",
+        logoUrl: "/assets/logos/alfapay.jpg",
+        logoText: "AlfaPay"
       },
       mashreq: {
-        name: "Mashreq Neo", network: "visa_light", light: false, bareLogo: true, edge: "#241612",
-        bg: "linear-gradient(180deg, #38221b 0%, #261712 52%, #170e0b 100%)"
+        name: "Mashreq Neo", network: "visa_light", light: false, bareLogo: false, edge: "#241612",
+        bg: "linear-gradient(180deg, #38221b 0%, #261712 52%, #170e0b 100%)",
+        logoUrl: "/assets/logos/mashreq.png"
       },
       raast: {
         name: "Raast ID", network: "wallet", light: true, bareLogo: true, edge: "#95aba1",
-        bg: "linear-gradient(180deg, #edf4f0 0%, #dae8e0 52%, #c5d9ce 100%)"
+        bg: "linear-gradient(180deg, #edf4f0 0%, #dae8e0 52%, #c5d9ce 100%)",
+        logoUrl: "/assets/logos/raast.svg"
       },
       wise: {
         name: "Wise", network: "visa_dark", light: true, bareLogo: true, edge: "#98ad9f",
-        bg: "linear-gradient(180deg, #edf5ef 0%, #d8e7dc 52%, #c3d9c9 100%)"
+        bg: "linear-gradient(180deg, #edf5ef 0%, #d8e7dc 52%, #c3d9c9 100%)",
+        logoUrl: "/assets/logos/wise.svg"
       },
       payoneer: {
-        name: "Payoneer", network: "mastercard", light: false, bareLogo: true, edge: "#231d19",
-        bg: "linear-gradient(180deg, #2f2824 0%, #1d1916 52%, #120f0d 100%)"
+        name: "Payoneer", network: "mastercard", light: false, bareLogo: false, edge: "#231d19",
+        bg: "linear-gradient(180deg, #2f2824 0%, #1d1916 52%, #120f0d 100%)",
+        logoUrl: "/assets/logos/payoneer.png"
       },
       revolut: {
-        name: "Revolut", network: "visa_light", light: false, bareLogo: true, edge: "#161821",
-        bg: "linear-gradient(180deg, #222634 0%, #161923 52%, #0d0f15 100%)"
+        name: "Revolut", network: "visa_light", light: false, bareLogo: false, edge: "#161821",
+        bg: "linear-gradient(180deg, #222634 0%, #161923 52%, #0d0f15 100%)",
+        logoUrl: "/assets/logos/revolut.svg"
       },
       paypal: {
-        name: "PayPal", network: "mastercard", light: false, bareLogo: true, edge: "#121a29",
-        bg: "linear-gradient(180deg, #1b2840 0%, #121b2b 52%, #0b101a 100%)"
+        name: "PayPal", network: "mastercard", light: false, bareLogo: false, edge: "#121a29",
+        bg: "linear-gradient(180deg, #1b2840 0%, #121b2b 52%, #0b101a 100%)",
+        logoUrl: "/assets/logos/paypal.svg"
       },
       chase: {
-        name: "Chase", network: "visa_light", light: false, bareLogo: true, edge: "#101a28",
-        bg: "linear-gradient(180deg, #192940 0%, #111c2c 52%, #0a101a 100%)"
+        name: "Chase", network: "visa_light", light: false, bareLogo: false, edge: "#101a28",
+        bg: "linear-gradient(180deg, #192940 0%, #111c2c 52%, #0a101a 100%)",
+        logoUrl: "/assets/logos/chase.svg"
       },
       amex: {
         name: "American Express", network: "amex", light: false, bareLogo: true, edge: "#181d22",
-        bg: "linear-gradient(180deg, #2b333c 0%, #1d2329 52%, #111519 100%)"
+        bg: "linear-gradient(180deg, #2b333c 0%, #1d2329 52%, #111519 100%)",
+        logoUrl: "/assets/logos/amex.svg"
       },
       hsbc: {
         name: "HSBC", network: "visa_dark", light: true, bareLogo: true, edge: "#a9acb2",
-        bg: "linear-gradient(180deg, #f4f5f7 0%, #e4e6eb 52%, #d1d4dc 100%)"
+        bg: "linear-gradient(180deg, #f4f5f7 0%, #e4e6eb 52%, #d1d4dc 100%)",
+        logoUrl: "/assets/logos/hsbc.svg"
       },
       citi: {
-        name: "Citibank", network: "mastercard", light: false, bareLogo: true, edge: "#131b26",
-        bg: "linear-gradient(180deg, #1d2b3d 0%, #131d29 52%, #0b1119 100%)"
+        name: "Citibank", network: "mastercard", light: false, bareLogo: false, edge: "#131b26",
+        bg: "linear-gradient(180deg, #1d2b3d 0%, #131d29 52%, #0b1119 100%)",
+        logoUrl: "/assets/logos/citi.svg"
       },
       barclays: {
-        name: "Barclays", network: "visa_light", light: false, bareLogo: true, edge: "#101b24",
-        bg: "linear-gradient(180deg, #172b3a 0%, #101d28 52%, #091118 100%)"
+        name: "Barclays", network: "visa_light", light: false, bareLogo: false, edge: "#101b24",
+        bg: "linear-gradient(180deg, #172b3a 0%, #101d28 52%, #091118 100%)",
+        logoUrl: "/assets/logos/barclays.png"
       },
       monzo: {
-        name: "Monzo", network: "mastercard", light: false, bareLogo: true, edge: "#241518",
-        bg: "linear-gradient(180deg, #3a2026 0%, #271519 52%, #170c0f 100%)"
+        name: "Monzo", network: "mastercard", light: false, bareLogo: false, edge: "#241518",
+        bg: "linear-gradient(180deg, #3a2026 0%, #271519 52%, #170c0f 100%)",
+        logoUrl: "/assets/logos/monzo.svg"
       },
       n26: {
-        name: "N26", network: "mastercard", light: false, bareLogo: true, edge: "#151a1c",
-        bg: "linear-gradient(180deg, #222a2e 0%, #171d20 52%, #0e1113 100%)"
+        name: "N26", network: "mastercard", light: false, bareLogo: false, edge: "#151a1c",
+        bg: "linear-gradient(180deg, #222a2e 0%, #171d20 52%, #0e1113 100%)",
+        logoUrl: "/assets/logos/n26.svg"
       },
       mercury: {
-        name: "Mercury", network: "mastercard", light: false, bareLogo: true, edge: "#181920",
-        bg: "linear-gradient(180deg, #272936 0%, #1a1b24 52%, #101117 100%)"
+        name: "Mercury", network: "mastercard", light: false, bareLogo: false, edge: "#181920",
+        bg: "linear-gradient(180deg, #272936 0%, #1a1b24 52%, #101117 100%)",
+        logoUrl: "/assets/logos/mercury.svg",
+        logoText: "Mercury"
       },
       emiratesnbd: {
         name: "Emirates NBD", network: "visa_light", light: false, bareLogo: true, edge: "#121a26",
-        bg: "linear-gradient(180deg, #1c283b 0%, #131b28 52%, #0b1018 100%)"
+        bg: "linear-gradient(180deg, #1c283b 0%, #131b28 52%, #0b1018 100%)",
+        logoUrl: "/assets/logos/emiratesnbd.jpg"
       },
       adcb: {
-        name: "ADCB", network: "visa_light", light: false, bareLogo: true, edge: "#221518",
-        bg: "linear-gradient(180deg, #331f24 0%, #221518 52%, #140c0e 100%)"
+        name: "ADCB", network: "visa_light", light: false, bareLogo: false, edge: "#221518",
+        bg: "linear-gradient(180deg, #331f24 0%, #221518 52%, #140c0e 100%)",
+        logoUrl: "/assets/logos/adcb.svg"
       },
       alrajhi: {
-        name: "Al Rajhi Bank", network: "visa_light", light: false, bareLogo: true, edge: "#121828",
-        bg: "linear-gradient(180deg, #1b243c 0%, #121829 52%, #0b0e19 100%)"
+        name: "Al Rajhi Bank", network: "visa_light", light: false, bareLogo: false, edge: "#121828",
+        bg: "linear-gradient(180deg, #1b243c 0%, #121829 52%, #0b0e19 100%)",
+        logoUrl: "/assets/logos/alrajhi.svg"
       },
       custom: {
         name: "Natural Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#1b1d22",
-        bg: "linear-gradient(180deg, #444542 0%, #2d2e2c 52%, #1c1d1b 100%)"
+        bg: "linear-gradient(180deg, #444542 0%, #2d2e2c 52%, #1c1d1b 100%)",
+        logoUrl: "/assets/logos/titanium_white.svg"
       },
       titanium_black: {
         name: "Black Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#141518",
-        bg: "linear-gradient(180deg, #26272b 0%, #18191c 52%, #0d0e10 100%)"
+        bg: "linear-gradient(180deg, #26272b 0%, #18191c 52%, #0d0e10 100%)",
+        logoUrl: "/assets/logos/titanium_white.svg"
       },
       titanium_gold: {
         name: "Desert Titanium", network: "visa_dark", light: true, bareLogo: true, edge: "#b4a38d",
-        bg: "linear-gradient(180deg, #efe7dc 0%, #dfd1bf 52%, #ccbba4 100%)"
+        bg: "linear-gradient(180deg, #efe7dc 0%, #dfd1bf 52%, #ccbba4 100%)",
+        logoUrl: "/assets/logos/titanium_dark.svg"
       },
       titanium_blue: {
         name: "Blue Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#141c28",
-        bg: "linear-gradient(180deg, #243347 0%, #182332 52%, #0f1620 100%)"
+        bg: "linear-gradient(180deg, #243347 0%, #182332 52%, #0f1620 100%)",
+        logoUrl: "/assets/logos/titanium_white.svg"
       }
     };
 
     const NETWORK_HTML = {
-      visa_light: `<img class="network-img" src="https://upload.wikimedia.org/wikipedia/commons/1/10/Visa_White.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;&quot;>VISA</span>'">`,
-      visa_dark: `<img class="network-img" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;color:#1434CB;&quot;>VISA</span>'">`,
-      mastercard: `<img class="network-img" style="height:23px;" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg" alt="Mastercard" onerror="this.outerHTML='<span style=&quot;font-weight:700;font-size:13px;&quot;>Mastercard</span>'">`,
+      visa_light: `<img class="network-img" src="/assets/logos/net_visa_light.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;&quot;>VISA</span>'">`,
+      visa_dark: `<img class="network-img" src="/assets/logos/net_visa_dark.svg" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;color:#1434CB;&quot;>VISA</span>'">`,
+      mastercard: `<img class="network-img" style="height:23px;" src="/assets/logos/net_mastercard.svg" alt="Mastercard" onerror="this.outerHTML='<span style=&quot;font-weight:700;font-size:13px;&quot;>Mastercard</span>'">`,
       amex: `<span class="network-pill" style="letter-spacing:0.8px;">AMEX</span>`,
       wallet: `<span class="network-pill">WALLET</span>`
     };
@@ -8133,7 +8183,8 @@
       const fb = b.fallbackUrl
         ? `if(!this.dataset.tried){this.dataset.tried=1;this.src='${b.fallbackUrl}';}else{this.outerHTML='<span class=\\'${txtCls}\\'>${esc(b.name)}</span>';}`
         : `this.outerHTML='<span class=\\'${txtCls}\\'>${esc(b.name)}</span>';`;
-      return `<span class="${cls}"><img class="bank-logo-img" src="${b.logoUrl}" alt="${esc(b.name)}" onerror="${fb}" /></span>`;
+      const wordmark = b.logoText ? `<span class="logo-wordmark">${esc(b.logoText)}</span>` : "";
+      return `<span class="${cls}"><img class="bank-logo-img" src="${b.logoUrl}" alt="${esc(b.name)}" onerror="${fb}" />${wordmark}</span>`;
     }
 
     function titaniumOverlayHTML() {
