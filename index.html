@@ -286,7 +286,7 @@
       padding: 8px 16px;
       border-radius: 999px;
       border: none;
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       color: var(--text);
@@ -310,24 +310,24 @@
     }
 
     .water-pill:hover {
-      background: rgba(255, 255, 255, 0.19);
+      background: rgba(255, 255, 255, 0.24);
       transform: scale(1.045);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
     }
     .water-pill:active {
       transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.28);
     }
     [data-theme="light"] .water-pill {
-      background: rgba(0, 0, 0, 0.065);
+      background: rgba(0, 0, 0, 0.09);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
     [data-theme="light"] .water-pill:hover {
-      background: rgba(0, 0, 0, 0.11);
+      background: rgba(0, 0, 0, 0.14);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
     }
     [data-theme="light"] .water-pill:active {
-      background: rgba(0, 0, 0, 0.15);
+      background: rgba(0, 0, 0, 0.18);
     }
 
     .btn-liquid-ripple {
@@ -1425,14 +1425,15 @@
       height: min(256px, 74vw);
       margin: 2px auto 16px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       touch-action: none;
       user-select: none;
+      transform: translateZ(0);
     }
     [data-theme="light"] .pattern-wrap {
-      background: rgba(0, 0, 0, 0.03);
-      border-color: rgba(0, 0, 0, 0.07);
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.08);
     }
     .pattern-wrap.is-err {
       animation: patternErrShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
@@ -1450,39 +1451,32 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+      transform: translateZ(0);
     }
     .pattern-seg-line {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.78);
-      stroke-width: 12;
+      stroke: rgba(255, 255, 255, 0.82);
+      stroke-width: 11;
       stroke-linecap: round;
       stroke-linejoin: round;
-      stroke-dasharray: var(--seg-len, 100);
-      stroke-dashoffset: var(--seg-len, 100);
-      animation: patternFatDraw 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .pattern-trail {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.44);
-      stroke-width: 11;
+      stroke: rgba(255, 255, 255, 0.46);
+      stroke-width: 10;
       stroke-linecap: round;
-      transition: opacity 0.1s ease;
-    }
-    @keyframes patternFatDraw {
-      from { stroke-dashoffset: var(--seg-len, 100); }
-      to   { stroke-dashoffset: 0; }
     }
     .pattern-wrap.is-err .pattern-seg-line {
-      stroke: rgba(255, 69, 58, 0.85);
+      stroke: rgba(255, 69, 58, 0.88);
     }
     .pattern-wrap.is-err .pattern-trail {
       stroke: rgba(255, 69, 58, 0.55);
     }
     [data-theme="light"] .pattern-seg-line {
-      stroke: rgba(29, 29, 31, 0.74);
+      stroke: rgba(29, 29, 31, 0.78);
     }
     [data-theme="light"] .pattern-trail {
-      stroke: rgba(29, 29, 31, 0.36);
+      stroke: rgba(29, 29, 31, 0.38);
     }
     .pattern-grid {
       position: relative;
@@ -1493,6 +1487,7 @@
       width: 100%;
       height: 100%;
       place-items: center;
+      pointer-events: none;
     }
     .pattern-node {
       position: relative;
@@ -1511,34 +1506,36 @@
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.45);
       opacity: 0;
-      transform: scale(0.4);
+      transform: scale(0.45);
       pointer-events: none;
+      will-change: transform, opacity;
     }
     .pattern-node.active::after {
-      animation: patternDotRipple 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: patternDotRipple 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .pattern-node.err::after {
       border-color: rgba(255, 69, 58, 0.65);
     }
     @keyframes patternDotRipple {
-      0%   { opacity: 0.75; transform: scale(0.45); }
-      100% { opacity: 0; transform: scale(1.85); }
+      0%   { opacity: 0.72; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(1.75); }
     }
     .pattern-dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      transition: transform 0.22s cubic-bezier(0.22, 1.45, 0.36, 1), background 0.14s ease, box-shadow 0.2s ease;
+      background: rgba(255, 255, 255, 0.32);
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.08s ease;
     }
     .pattern-node.active .pattern-dot {
       background: #ffffff;
-      transform: scale(1.62);
-      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.15);
+      transform: scale(1.58);
+      box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.16);
     }
     .pattern-node.err .pattern-dot {
       background: #ff453a;
-      box-shadow: 0 0 0 9px rgba(255, 69, 58, 0.22);
+      box-shadow: 0 0 0 8px rgba(255, 69, 58, 0.24);
     }
     [data-theme="light"] .pattern-dot {
       background: rgba(0, 0, 0, 0.24);
@@ -1548,7 +1545,7 @@
     }
     [data-theme="light"] .pattern-node.active .pattern-dot {
       background: #1d1d1f;
-      box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.11);
+      box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.12);
     }
 
     .lock-option-grid {
@@ -1681,21 +1678,19 @@
 
     /* APPLE APPEARANCE SETTINGS SHEET */
     #settingsModal.modal-backdrop {
-      background: rgba(0, 0, 0, 0.36);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
     [data-theme="light"] #settingsModal.modal-backdrop {
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.46);
     }
     #settingsSheet.sheet {
-      background: rgba(24, 24, 28, 0.92);
-      backdrop-filter: blur(42px) saturate(185%);
-      -webkit-backdrop-filter: blur(42px) saturate(185%);
+      background: var(--surface-1);
       padding: 16px 18px calc(20px + env(safe-area-inset-bottom, 0px));
     }
     [data-theme="light"] #settingsSheet.sheet {
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--surface-1);
     }
 
     .settings-head {
@@ -2146,9 +2141,9 @@
       height: 24px;
       border-radius: 999px;
       border: none;
-      background: rgba(36, 36, 40, 0.72);
-      color: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+      background: rgba(24, 24, 28, 0.95);
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2175,16 +2170,16 @@
       animation: arrowFloatDown 2.1s ease-in-out infinite;
     }
     .v-scroll-arrow:hover {
-      background: rgba(58, 58, 66, 0.92);
+      background: rgba(42, 42, 48, 0.98);
       transform: translateX(-50%) scale(1.1);
     }
     .v-scroll-arrow:active {
       transform: translateX(-50%) scale(0.9);
     }
     [data-theme="light"] .v-scroll-arrow {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.96);
       color: #1d1d1f;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
     [data-theme="light"] .v-scroll-arrow:hover {
       background: #ffffff;
@@ -2799,15 +2794,15 @@
       padding: 3px 5px 3px 11px;
       border-radius: 999px;
       border: none;
-      background: rgba(36, 36, 40, 0.82);
+      background: rgba(24, 24, 28, 0.96);
       backdrop-filter: blur(28px) saturate(180%);
       -webkit-backdrop-filter: blur(28px) saturate(180%);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.3s var(--ease-apple), background 0.24s ease;
     }
     [data-theme="light"] .top-pill-bar {
-      background: rgba(255, 255, 255, 0.84);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
     }
     .top-pill-bar:has(.dock-btn:active) { transform: scale(0.985); }
 
@@ -2902,11 +2897,11 @@
       width: min(226px, calc(100vw - 24px));
       padding: 6px;
       border-radius: 18px;
-      background: rgba(30, 31, 36, 0.92);
+      background: rgba(24, 25, 30, 0.98);
       border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(30px) saturate(185%);
       -webkit-backdrop-filter: blur(30px) saturate(185%);
-      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(255, 255, 255, 0.10);
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -2917,9 +2912,9 @@
       transition: opacity 0.18s ease, transform 0.22s var(--ease-apple);
     }
     [data-theme="light"] #lockActionMenu {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.98);
       border-color: rgba(0, 0, 0, 0.08);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     #lockActionMenu.open {
       opacity: 1;
@@ -3779,15 +3774,15 @@
       padding: 5px;
       border-radius: 999px;
       border: none;
-      background: rgba(36, 36, 40, 0.82);
+      background: rgba(24, 24, 28, 0.96);
       backdrop-filter: blur(28px) saturate(180%);
       -webkit-backdrop-filter: blur(28px) saturate(180%);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.3s var(--ease-apple), background 0.24s ease;
     }
     [data-theme="light"] .water-dock {
-      background: rgba(255, 255, 255, 0.84);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
     }
     .water-dock:has(.dock-btn:active) { transform: scale(0.98); }
 
@@ -3845,12 +3840,12 @@
     /* Modals & Details Panel */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 90;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       display: none; align-items: flex-end; justify-content: center;
     }
-    [data-theme="light"] .modal-backdrop { background: rgba(0, 0, 0, 0.34); }
+    [data-theme="light"] .modal-backdrop { background: rgba(0, 0, 0, 0.48); }
     .modal-backdrop.open { display: flex; }
 
     .sheet {
@@ -3986,7 +3981,7 @@
       position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%;
       transform: translateX(-50%) translateY(-90px); z-index: 120;
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       color: #000;
       padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
@@ -6006,20 +6001,22 @@
       const svg = wrapEl.querySelector(".pattern-svg");
       const nodes = [...wrapEl.querySelectorAll(".pattern-node")];
       let seq = [];
+      const activeFlags = new Uint8Array(16);
       let dragging = false;
       let pointerPos = null;
-      let drawnSegCount = 0;
+      let prevPos = null;
+      let cachedRect = null;
+      let rafId = 0;
 
       svg.innerHTML = `<g class="pattern-segs"></g><line class="pattern-trail" style="opacity:0;" />`;
       const segsEl = svg.querySelector(".pattern-segs");
       const trailEl = svg.querySelector(".pattern-trail");
       const SVG_NS = "http://www.w3.org/2000/svg";
 
-      const nodeCenter = idx => {
-        const col = idx % 4;
-        const row = Math.floor(idx / 4);
-        return { x: 33 + col * 66, y: 33 + row * 66 };
-      };
+      const NODE_CENTERS = Array.from({ length: 16 }, (_, idx) => ({
+        x: 33 + (idx % 4) * 66,
+        y: 33 + Math.floor(idx / 4) * 66
+      }));
 
       const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 
@@ -6036,99 +6033,138 @@
         return mids;
       };
 
-      const render = (isErr = false) => {
-        wrapEl.classList.toggle("is-err", Boolean(isErr));
-        nodes.forEach((n, i) => {
-          const isActive = seq.includes(i);
-          if (n.classList.contains("active") !== isActive) {
-            n.classList.toggle("active", isActive);
-          }
-          n.classList.toggle("err", isErr && isActive);
-        });
+      const appendSeg = (fromIdx, toIdx) => {
+        const a = NODE_CENTERS[fromIdx];
+        const b = NODE_CENTERS[toIdx];
+        const line = document.createElementNS(SVG_NS, "line");
+        line.setAttribute("x1", a.x);
+        line.setAttribute("y1", a.y);
+        line.setAttribute("x2", b.x);
+        line.setAttribute("y2", b.y);
+        line.setAttribute("class", "pattern-seg-line");
+        segsEl.appendChild(line);
+      };
 
-        while (drawnSegCount < seq.length - 1) {
-          const a = nodeCenter(seq[drawnSegCount]);
-          const b = nodeCenter(seq[drawnSegCount + 1]);
-          const len = Math.hypot(b.x - a.x, b.y - a.y);
-          const line = document.createElementNS(SVG_NS, "line");
-          line.setAttribute("x1", a.x);
-          line.setAttribute("y1", a.y);
-          line.setAttribute("x2", b.x);
-          line.setAttribute("y2", b.y);
-          line.setAttribute("class", "pattern-seg-line");
-          line.style.setProperty("--seg-len", len.toFixed(2));
-          segsEl.appendChild(line);
-          drawnSegCount++;
-        }
+      const activateIdx = idx => {
+        if (activeFlags[idx]) return;
+        activeFlags[idx] = 1;
+        if (seq.length) appendSeg(seq[seq.length - 1], idx);
+        seq.push(idx);
+        nodes[idx]?.classList.add("active");
+        SoundFX.playPinTick();
+      };
 
+      const flushTrail = () => {
+        rafId = 0;
         if (dragging && pointerPos && seq.length) {
-          const last = nodeCenter(seq[seq.length - 1]);
+          const last = NODE_CENTERS[seq[seq.length - 1]];
           trailEl.setAttribute("x1", last.x);
           trailEl.setAttribute("y1", last.y);
-          trailEl.setAttribute("x2", pointerPos.x);
-          trailEl.setAttribute("y2", pointerPos.y);
+          trailEl.setAttribute("x2", pointerPos.x.toFixed(1));
+          trailEl.setAttribute("y2", pointerPos.y.toFixed(1));
           trailEl.style.opacity = "1";
         } else {
           trailEl.style.opacity = "0";
         }
       };
 
+      const scheduleTrail = () => {
+        if (!rafId) rafId = requestAnimationFrame(flushTrail);
+      };
+
       const clearDrawn = () => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         seq = [];
-        drawnSegCount = 0;
+        activeFlags.fill(0);
         segsEl.innerHTML = "";
         trailEl.style.opacity = "0";
         wrapEl.classList.remove("is-err");
+        for (let i = 0; i < nodes.length; i++) {
+          nodes[i].classList.remove("active", "err");
+        }
       };
 
-      const hitTest = e => {
-        const r = wrapEl.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width) * 264;
-        const y = ((e.clientY - r.top) / r.height) * 264;
+      const flashErrState = () => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        trailEl.style.opacity = "0";
+        wrapEl.classList.add("is-err");
+        for (let i = 0; i < nodes.length; i++) {
+          if (activeFlags[i]) nodes[i].classList.add("err");
+        }
+      };
+
+      const processPoint = (clientX, clientY) => {
+        if (!cachedRect || !cachedRect.width) cachedRect = wrapEl.getBoundingClientRect();
+        const x = ((clientX - cachedRect.left) / cachedRect.width) * 264;
+        const y = ((clientY - cachedRect.top) / cachedRect.height) * 264;
+        const ax = prevPos ? prevPos.x : x;
+        const ay = prevPos ? prevPos.y : y;
+        const vx = x - ax;
+        const vy = y - ay;
+        const segLenSq = vx * vx + vy * vy;
         pointerPos = { x, y };
+
+        const hits = [];
         for (let i = 0; i < 16; i++) {
-          const c = nodeCenter(i);
-          if (Math.hypot(x - c.x, y - c.y) <= 23 && !seq.includes(i)) {
-            if (seq.length) {
-              const mids = bridgeNodes(seq[seq.length - 1], i);
-              for (const mid of mids) {
-                if (!seq.includes(mid)) {
-                  seq.push(mid);
-                  SoundFX.playPinTick();
-                }
-              }
-            }
-            seq.push(i);
-            SoundFX.playPinTick();
+          if (activeFlags[i]) continue;
+          const c = NODE_CENTERS[i];
+          if (segLenSq > 1) {
+            const t = Math.max(0, Math.min(1, ((c.x - ax) * vx + (c.y - ay) * vy) / segLenSq));
+            const px = ax + t * vx;
+            const py = ay + t * vy;
+            const distSq = (c.x - px) * (c.x - px) + (c.y - py) * (c.y - py);
+            if (distSq <= 576) hits.push({ i, t });
+          } else {
+            const dx = x - c.x, dy = y - c.y;
+            if (dx * dx + dy * dy <= 625) hits.push({ i, t: 0 });
           }
         }
-        render(false);
+        if (hits.length > 1) hits.sort((u, v) => u.t - v.t);
+
+        for (let h = 0; h < hits.length; h++) {
+          const idx = hits[h].i;
+          if (activeFlags[idx]) continue;
+          if (seq.length) {
+            const mids = bridgeNodes(seq[seq.length - 1], idx);
+            for (let m = 0; m < mids.length; m++) activateIdx(mids[m]);
+          }
+          activateIdx(idx);
+        }
+
+        prevPos = pointerPos;
+        scheduleTrail();
       };
 
       wrapEl.addEventListener("pointerdown", e => {
         e.preventDefault();
+        SoundFX.unlock();
         wrapEl.setPointerCapture?.(e.pointerId);
+        cachedRect = wrapEl.getBoundingClientRect();
         clearDrawn();
         dragging = true;
-        hitTest(e);
+        prevPos = null;
+        processPoint(e.clientX, e.clientY);
+        flushTrail();
       });
 
       wrapEl.addEventListener("pointermove", e => {
         if (!dragging) return;
-        hitTest(e);
+        processPoint(e.clientX, e.clientY);
       });
 
       const finish = () => {
         if (!dragging) return;
         dragging = false;
         pointerPos = null;
-        render(false);
+        prevPos = null;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        trailEl.style.opacity = "0";
         const result = [...seq];
         onComplete(result, {
-          reset: () => { clearDrawn(); render(false); },
+          reset: () => clearDrawn(),
           flashError: () => {
-            render(true);
-            setTimeout(() => { clearDrawn(); render(false); }, 420);
+            flashErrState();
+            setTimeout(() => clearDrawn(), 420);
           }
         });
       };
@@ -10175,7 +10211,7 @@
         let dy = 0;
 
         const begin = (y, target) => {
-          if (target?.closest?.("button, input, select, textarea, a")) return;
+          if (target?.closest?.("button, input, select, textarea, a, .pattern-wrap, .pin-pad")) return;
           fromHandle = Boolean(target?.closest?.(".sheet-handle, .settings-head, .sheet-top"));
           if (!fromHandle && sheet.scrollTop > 2) return;
           active = true;
