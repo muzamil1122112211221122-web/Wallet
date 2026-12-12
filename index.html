@@ -2532,7 +2532,7 @@
     }
 
     .pouch-cavity {
-      --peek-max-rise: 84px;
+      --peek-max-rise: 130px;
       --peek-rise: min(var(--peek-step), calc(var(--peek-max-rise) / max(1, var(--stack-count, 1) - 1)));
       position: absolute;
       left: 7%;
@@ -2573,7 +2573,7 @@
         0,
         calc(-1 * var(--stack-idx, 0) * (var(--peek-rise) + var(--peek-boost)) - var(--peek-boost) * 0.55),
         0
-      ) scale(calc(1 - var(--stack-idx, 0) * 0.026));
+      );
       transition: transform 0.32s var(--ease-liquid);
       will-change: transform;
     }
