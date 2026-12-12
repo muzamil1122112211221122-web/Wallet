@@ -2290,8 +2290,16 @@
     }
     #walletView.pouch-closed .wallet-pouch-stage {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
       transform: translate3d(0, 0, 0) scale(1);
+    }
+    #walletView:not(.pouch-closed) .wallet-pouch-stage,
+    #walletView:not(.pouch-closed) .wallet-pouch-stage * {
+      pointer-events: none !important;
+    }
+    #walletView:not(.pouch-closed) .wallet-pouch-stage:not(.pouch-exiting) {
+      visibility: hidden;
     }
     #walletView .wallet-pouch-stage.pouch-opening {
       z-index: 1;
@@ -2310,9 +2318,12 @@
     #walletView .wallet-pouch-stage.pouch-exiting .pouch-cavity {
       opacity: 0;
     }
+    #walletView.pouch-closed .stack-scroll,
+    #walletView.pouch-closed .stack-scroll * {
+      pointer-events: none !important;
+    }
     #walletView.pouch-closed .stack-scroll {
       opacity: 0;
-      pointer-events: none;
     }
     #walletView.pouch-closed .dock-wrap {
       opacity: 0;
@@ -2339,25 +2350,16 @@
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.32s var(--ease-liquid);
     }
-    .blue-wallet-pouch.is-flipping {
-      perspective: 1100px;
-      perspective-origin: 50% 50%;
-      transition: none;
-      transform: none;
-    }
     @media (hover: hover) {
-      .blue-wallet-pouch:not(.is-flipping):hover {
+      .blue-wallet-pouch:hover {
         --peek-boost: 5px;
         perspective: 1100px;
         perspective-origin: 50% 50%;
         transform: translateY(-3px) scale(1.012);
       }
     }
-    .blue-wallet-pouch:not(.is-flipping).is-pressed {
+    .blue-wallet-pouch.is-pressed {
       transform: translateY(2px) scale(0.985);
-    }
-    .blue-wallet-pouch.is-flipping:active {
-      cursor: grabbing;
     }
 
     .pouch-floor-shadow {
@@ -2375,9 +2377,6 @@
     [data-theme="light"] .pouch-floor-shadow {
       background: radial-gradient(ellipse at center, rgba(12, 22, 42, 0.34) 0%, rgba(12, 22, 42, 0.14) 50%, rgba(12, 22, 42, 0) 76%);
     }
-    .blue-wallet-pouch.is-flipping .pouch-floor-shadow {
-      opacity: 0.45;
-    }
 
     .pouch-backplate {
       position: relative;
@@ -2387,142 +2386,13 @@
       transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
       transition: transform 0.26s var(--ease-apple);
     }
-    .pouch-backplate.is-flipping {
-      transform-style: preserve-3d;
-      transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .pouch-backplate.is-flipping.dragging {
-      transition: none;
-    }
-
-    /* Solid 3D leather slab core & burnished edges (rendered ONLY while actively flipping) */
-    .pouch-core,
-    .pouch-edge-left,
-    .pouch-edge-right,
-    .pouch-edge-top,
-    .pouch-edge-bottom {
-      display: none;
-      pointer-events: none;
-    }
-    .pouch-backplate.is-flipping .pouch-core {
-      display: block;
-      position: absolute;
-      inset: 0;
-      border-radius: 26px 26px 32px 32px;
-      transform: translateZ(0px);
-      background: linear-gradient(176deg, var(--pouch-rear-top) 0%, var(--pouch-rear-mid) 52%, var(--pouch-rear-bot) 100%);
-      border: 1px solid var(--pouch-rear-border);
-    }
-    .pouch-backplate.is-flipping .pouch-edge-left,
-    .pouch-backplate.is-flipping .pouch-edge-right {
-      display: block;
-      position: absolute;
-      top: 26px;
-      bottom: 32px;
-      width: 8px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: linear-gradient(
-        180deg,
-        var(--pouch-rear-inset) 0%,
-        var(--pouch-rear-top) 22%,
-        var(--pouch-rear-bot) 58%,
-        var(--pouch-rear-mid) 82%,
-        var(--pouch-rear-bot) 100%
-      );
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28);
-    }
-    .pouch-edge-left {
-      left: -4px;
-      transform: rotateY(-90deg);
-    }
-    .pouch-edge-right {
-      right: -4px;
-      transform: rotateY(90deg);
-    }
-    .pouch-backplate.is-flipping .pouch-edge-top,
-    .pouch-backplate.is-flipping .pouch-edge-bottom {
-      display: block;
-      position: absolute;
-      left: 26px;
-      right: 26px;
-      height: 8px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: linear-gradient(
-        90deg,
-        var(--pouch-rear-bot) 0%,
-        var(--pouch-rear-top) 30%,
-        var(--pouch-rear-inset) 50%,
-        var(--pouch-rear-top) 70%,
-        var(--pouch-rear-bot) 100%
-      );
-    }
-    .pouch-edge-top {
-      top: -4px;
-      transform: rotateX(90deg);
-    }
-    .pouch-edge-bottom {
-      bottom: -4px;
-      left: 32px;
-      right: 32px;
-      transform: rotateX(-90deg);
-    }
 
     .pouch-face {
       position: absolute;
       inset: 0;
-      backface-visibility: visible;
-      -webkit-backface-visibility: visible;
     }
     .pouch-front {
-      visibility: visible;
       transform: none;
-      pointer-events: auto;
-    }
-    .pouch-back {
-      visibility: hidden;
-      transform: none;
-      pointer-events: none;
-    }
-    .pouch-backplate.is-flipped:not(.is-flipping) .pouch-front {
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .pouch-backplate.is-flipped:not(.is-flipping) .pouch-back {
-      visibility: visible;
-      pointer-events: auto;
-    }
-    .pouch-backplate.is-flipping .pouch-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      will-change: transform;
-    }
-    .pouch-backplate.is-flipping .pouch-front {
-      visibility: visible;
-      transform: rotateY(0deg) translateZ(4px);
-    }
-    .pouch-backplate.is-flipping .pouch-back {
-      visibility: visible;
-      transform: rotateY(180deg) translateZ(4px);
-    }
-
-    /* Bypass heavy SVG filters / drop-shadows during 3D flip for locked 60fps */
-    .pouch-backplate.is-flipping .pouch-front-lip {
-      filter: none;
-    }
-    .pouch-backplate.is-flipping .pouch-svg-relief,
-    .pouch-backplate.is-flipping .pouch-rear-leather::before,
-    .pouch-backplate.is-flipping .pouch-back-shell::before {
-      display: none;
-    }
-    .pouch-backplate.is-flipping .pouch-rear-leather,
-    .pouch-backplate.is-flipping .pouch-back-shell {
-      box-shadow:
-        0 10px 22px -6px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 var(--pouch-rear-inset),
-        inset 0 -3px 8px rgba(3, 6, 14, 0.68);
     }
 
     :root,
@@ -2849,11 +2719,13 @@
       inset: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
+      scroll-snap-type: none;
+      overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
       scrollbar-width: none;
+      will-change: scroll-position;
+      transform: translateZ(0);
     }
     .stack-scroll::-webkit-scrollbar { display: none; }
 
@@ -2867,21 +2739,23 @@
       gap: 18px;
       padding-left: 14px;
       padding-right: 14px;
+      transform: translateZ(0);
     }
 
     #walletView.horizontal-mode .stack-scroll {
       overflow-x: auto;
       overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
+      scroll-snap-type: none;
+      overscroll-behavior: contain;
       touch-action: pan-x;
       display: flex;
       align-items: center;
+      will-change: scroll-position;
+      transform: translateZ(0);
     }
     .stack-scroll.wheel-gliding,
     #walletView.horizontal-mode .stack-scroll.wheel-gliding {
       scroll-snap-type: none !important;
-      scroll-behavior: auto !important;
     }
     #walletView.horizontal-mode .stack-track {
       max-width: none;
@@ -3149,6 +3023,7 @@
       height: var(--card-h);
       scroll-snap-align: start;
       flex-shrink: 0;
+      contain: layout style;
     }
     #walletView.horizontal-mode .card-slot {
       scroll-snap-align: center;
@@ -3157,6 +3032,7 @@
     .card-stage {
       width: 100%;
       height: 100%;
+      will-change: transform;
     }
     .card-stage.is-flipping {
       perspective: 1100px;
@@ -3302,6 +3178,9 @@
         inset 0 -1px 0 rgba(0, 0, 0, 0.72),
         inset 1px 0 0 rgba(255, 255, 255, 0.12),
         inset -1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+    #walletView.horizontal-mode .card-face {
+      touch-action: pan-x;
     }
 
     .card-face.light-card {
@@ -3886,9 +3765,6 @@
       pointer-events: none;
       transition: opacity 0.24s ease-out, transform 0.34s cubic-bezier(0.25, 0.9, 0.3, 1);
     }
-    #walletView.horizontal-mode .card-face {
-      touch-action: pan-x;
-    }
     .dock-wrap.hidden { display: none; }
 
     .water-dock {
@@ -4084,6 +3960,7 @@
     }
     .field input:focus, .field select:focus { background: var(--surface-3); }
     .field select option { background: var(--surface-1); color: var(--text); }
+    .field select optgroup { background: var(--surface-1); color: var(--muted); font-weight: 600; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .save-primary {
       width: 100%; margin-top: 6px; padding: 14px; border-radius: 13px;
@@ -4263,15 +4140,9 @@
       </header>
 
       <div class="wallet-pouch-stage" id="walletPouchStage">
-        <div role="button" tabindex="0" class="blue-wallet-pouch" id="blueWalletPouchBtn" aria-label="Blinga leather wallet — tap to open or swipe to flip">
+        <div role="button" tabindex="0" class="blue-wallet-pouch" id="blueWalletPouchBtn" aria-label="Blinga leather wallet — tap to open">
           <div class="pouch-floor-shadow" aria-hidden="true"></div>
           <div class="pouch-backplate" id="pouchBackplate">
-            <div class="pouch-core" aria-hidden="true"></div>
-            <div class="pouch-edge-left" aria-hidden="true"></div>
-            <div class="pouch-edge-right" aria-hidden="true"></div>
-            <div class="pouch-edge-top" aria-hidden="true"></div>
-            <div class="pouch-edge-bottom" aria-hidden="true"></div>
-
             <div class="pouch-face pouch-front" id="pouchFrontFace">
               <div class="pouch-rear-leather" aria-hidden="true"></div>
               <div class="pouch-cavity" id="pouchCardsTrack"></div>
@@ -4317,22 +4188,11 @@
                 <span class="pouch-deboss">BLINGA</span>
               </div>
             </div>
-
-            <div class="pouch-face pouch-back" id="pouchBackFace">
-              <div class="pouch-back-shell" aria-hidden="true">
-                <svg class="pouch-back-seam" viewBox="0 0 334 44" preserveAspectRatio="none">
-                  <path d="M 10,16 L 116,16 C 132,16 142,28 167,28 C 192,28 202,16 218,16 L 324,16" fill="none" stroke="var(--pouch-deboss)" stroke-width="1.8" opacity="0.52"/>
-                  <path d="M 10,14.8 L 116,14.8 C 132,14.8 142,26.8 167,26.8 C 192,26.8 202,14.8 218,14.8 L 324,14.8" fill="none" stroke="var(--pouch-rear-inset)" stroke-width="0.95" opacity="0.5"/>
-                  <path d="M 12,23 L 114,23 C 130,23 140,35 167,35 C 194,35 204,23 220,23 L 322,23" fill="none" stroke="var(--pouch-rear-stitch)" stroke-width="1" stroke-dasharray="3.2 3.6" opacity="0.72"/>
-                </svg>
-                <span class="pouch-deboss">BLINGA</span>
-              </div>
-            </div>
           </div>
         </div>
         <div class="pouch-caption" id="pouchCaption">
           <span class="pouch-caption-count">Loading cards...</span>
-          <span class="pouch-caption-sub">Tap to open · Swipe to flip</span>
+          <span class="pouch-caption-sub">Tap to open</span>
         </div>
       </div>
 
@@ -4408,17 +4268,66 @@
       <div class="field">
         <label>Bank / Mobile Wallet</label>
         <select id="fKey" onchange="syncFormPreset()">
-          <option value="meezan">Meezan Bank (Visa)</option>
-          <option value="jazzcash">JazzCash</option>
-          <option value="easypaisa">easypaisa</option>
-          <option value="sadapay">SadaPay (Mastercard)</option>
-          <option value="nayapay">NayaPay (Visa)</option>
-          <option value="hbl">HBL (Visa)</option>
-          <option value="ubl">UBL (Visa)</option>
-          <option value="alfalah">Bank Alfalah (Visa)</option>
-          <option value="wise">Wise (Visa)</option>
-          <option value="payoneer">Payoneer (Mastercard)</option>
-          <option value="custom">Natural Titanium Card</option>
+          <optgroup label="Pakistani Banks">
+            <option value="meezan">Meezan Bank (Visa)</option>
+            <option value="hbl">HBL — Habib Bank (Visa)</option>
+            <option value="ubl">UBL — United Bank (Visa)</option>
+            <option value="alfalah">Bank Alfalah (Visa)</option>
+            <option value="mcb">MCB Bank (Visa)</option>
+            <option value="abl">Allied Bank — ABL (Visa)</option>
+            <option value="faysal">Faysal Bank (Mastercard)</option>
+            <option value="askari">Askari Bank (Visa)</option>
+            <option value="bop">Bank of Punjab — BOP (Mastercard)</option>
+            <option value="scb">Standard Chartered PK (Visa)</option>
+            <option value="habibmetro">HabibMetro Bank (Visa)</option>
+            <option value="alhabib">Bank AL Habib (Visa)</option>
+            <option value="jsbank">JS Bank (Mastercard)</option>
+            <option value="dubaiislamic">Dubai Islamic Bank (Visa)</option>
+            <option value="nbp">National Bank — NBP (Mastercard)</option>
+            <option value="soneri">Soneri Bank (Visa)</option>
+            <option value="albaraka">Al Baraka Bank (Mastercard)</option>
+            <option value="samba">Samba Bank (Visa)</option>
+            <option value="silkbank">Silkbank (Visa)</option>
+            <option value="summit">Bank Makramah / Summit (Visa)</option>
+            <option value="bok">Bank of Khyber — BOK (Visa)</option>
+            <option value="sindhbank">Sindh Bank (Mastercard)</option>
+            <option value="firstwomen">First Women Bank (Visa)</option>
+          </optgroup>
+          <optgroup label="Mobile &amp; Digital Wallets">
+            <option value="jazzcash">JazzCash</option>
+            <option value="easypaisa">easypaisa</option>
+            <option value="sadapay">SadaPay (Mastercard)</option>
+            <option value="nayapay">NayaPay (Visa)</option>
+            <option value="zindigi">Zindigi by JS (Mastercard)</option>
+            <option value="upaisa">UPaisa</option>
+            <option value="konnect">HBL Konnect</option>
+            <option value="alfapay">AlfaPay (Alfalah)</option>
+            <option value="mashreq">Mashreq Neo PK (Visa)</option>
+            <option value="raast">Raast ID Wallet</option>
+          </optgroup>
+          <optgroup label="International &amp; Digital Banks">
+            <option value="wise">Wise (Visa)</option>
+            <option value="payoneer">Payoneer (Mastercard)</option>
+            <option value="revolut">Revolut (Visa)</option>
+            <option value="paypal">PayPal (Mastercard)</option>
+            <option value="chase">Chase (Visa)</option>
+            <option value="amex">American Express (Amex)</option>
+            <option value="hsbc">HSBC (Visa)</option>
+            <option value="citi">Citibank (Mastercard)</option>
+            <option value="barclays">Barclays (Visa)</option>
+            <option value="monzo">Monzo (Mastercard)</option>
+            <option value="n26">N26 (Mastercard)</option>
+            <option value="mercury">Mercury (Mastercard)</option>
+            <option value="emiratesnbd">Emirates NBD (Visa)</option>
+            <option value="adcb">ADCB (Visa)</option>
+            <option value="alrajhi">Al Rajhi Bank (Visa)</option>
+          </optgroup>
+          <optgroup label="Titanium &amp; Custom">
+            <option value="custom">Natural Titanium Card</option>
+            <option value="titanium_black">Black Titanium Card</option>
+            <option value="titanium_gold">Desert Titanium Card</option>
+            <option value="titanium_blue">Blue Titanium Card</option>
+          </optgroup>
         </select>
       </div>
       <div class="field">
@@ -4488,6 +4397,58 @@
       airNodes: null,
       enabled: JSON.parse(safeStore.getItem("wallet_sound") ?? "true"),
 
+      ensureNoiseBuf() {
+        if (!this.ctx || this.noiseBuf) return;
+        const sr = this.ctx.sampleRate;
+        const len = Math.floor(sr * 0.28);
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const ch = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + w * 0.0555179;
+          b1 = 0.99332 * b1 + w * 0.0750759;
+          b2 = 0.96900 * b2 + w * 0.1538520;
+          b3 = 0.86650 * b3 + w * 0.3104856;
+          b4 = 0.55000 * b4 + w * 0.5329522;
+          b5 = -0.7616 * b5 - w * 0.0168980;
+          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
+          b6 = w * 0.115926;
+          ch[i] = Math.max(-1, Math.min(1, pink * 0.65 + w * 0.35));
+        }
+        this.noiseBuf = buf;
+      },
+
+      initAirNodes() {
+        if (this.airNodes || !this.ctx || !this.noiseBuf) return;
+        const ctx = this.ctx;
+        const src = ctx.createBufferSource();
+        src.buffer = this.noiseBuf;
+        src.loop = true;
+
+        const airFilter = ctx.createBiquadFilter();
+        airFilter.type = "bandpass";
+        airFilter.Q.value = 1.45;
+        airFilter.frequency.value = 420;
+
+        const airGain = ctx.createGain();
+        airGain.gain.value = 0;
+
+        const metalFilter = ctx.createBiquadFilter();
+        metalFilter.type = "bandpass";
+        metalFilter.Q.value = 6.2;
+        metalFilter.frequency.value = 1850;
+
+        const metalGain = ctx.createGain();
+        metalGain.gain.value = 0;
+
+        src.connect(airFilter).connect(airGain).connect(ctx.destination);
+        src.connect(metalFilter).connect(metalGain).connect(ctx.destination);
+        src.start();
+
+        this.airNodes = { airFilter, airGain, metalFilter, metalGain };
+      },
+
       unlock() {
         if (!this.enabled) return null;
         if (!this.ctx) {
@@ -4497,68 +4458,31 @@
         }
         if (this.ctx.state === "suspended") this.ctx.resume();
 
-        if (!this.noiseBuf) {
-          const sr = this.ctx.sampleRate;
-          const len = Math.floor(sr * 0.55);
-          const buf = this.ctx.createBuffer(1, len, sr);
-          const ch = buf.getChannelData(0);
-          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-          for (let i = 0; i < len; i++) {
-            const w = Math.random() * 2 - 1;
-            b0 = 0.99886 * b0 + w * 0.0555179;
-            b1 = 0.99332 * b1 + w * 0.0750759;
-            b2 = 0.96900 * b2 + w * 0.1538520;
-            b3 = 0.86650 * b3 + w * 0.3104856;
-            b4 = 0.55000 * b4 + w * 0.5329522;
-            b5 = -0.7616 * b5 - w * 0.0168980;
-            const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11;
-            b6 = w * 0.115926;
-            ch[i] = Math.max(-1, Math.min(1, pink * 0.65 + w * 0.35));
-          }
-          this.noiseBuf = buf;
-        }
-
-        if (!this.airNodes && this.ctx && this.noiseBuf) {
-          const ctx = this.ctx;
-          const src = ctx.createBufferSource();
-          src.buffer = this.noiseBuf;
-          src.loop = true;
-
-          const airFilter = ctx.createBiquadFilter();
-          airFilter.type = "bandpass";
-          airFilter.Q.value = 1.45;
-          airFilter.frequency.value = 420;
-
-          const airGain = ctx.createGain();
-          airGain.gain.value = 0;
-
-          const metalFilter = ctx.createBiquadFilter();
-          metalFilter.type = "bandpass";
-          metalFilter.Q.value = 6.2;
-          metalFilter.frequency.value = 1850;
-
-          const metalGain = ctx.createGain();
-          metalGain.gain.value = 0;
-
-          src.connect(airFilter).connect(airGain).connect(ctx.destination);
-          src.connect(metalFilter).connect(metalGain).connect(ctx.destination);
-          src.start();
-
-          this.airNodes = { airFilter, airGain, metalFilter, metalGain };
+        if ((!this.noiseBuf || !this.airNodes) && !this._airInitScheduled) {
+          this._airInitScheduled = true;
+          setTimeout(() => {
+            this._airInitScheduled = false;
+            this.ensureNoiseBuf();
+            this.initAirNodes();
+          }, 0);
         }
         return this.ctx;
       },
 
       updateScrollAir(speed) {
         if (!this.airNodes || !this.ctx) return;
-        const now = this.ctx.currentTime;
         const s = this.enabled ? Math.max(0, Math.min(1, speed)) : 0;
 
         if (s < 0.015) {
+          if (this._airSilent) return;
+          this._airSilent = true;
+          const now = this.ctx.currentTime;
           this.airNodes.airGain.gain.setTargetAtTime(0, now, 0.04);
           this.airNodes.metalGain.gain.setTargetAtTime(0, now, 0.035);
           return;
         }
+        this._airSilent = false;
+        const now = this.ctx.currentTime;
 
         const airVol = Math.pow(s, 1.28) * 0.12;
         const airFreq = 360 + s * 2250;
@@ -4596,6 +4520,7 @@
         if (!this.enabled) return;
         const ctx = this.unlock();
         if (!ctx) return;
+        this.ensureNoiseBuf();
         const now = ctx.currentTime;
 
         const src = ctx.createBufferSource();
@@ -4918,6 +4843,106 @@
         name: "Bank Alfalah", network: "visa_light", light: false, bareLogo: true, edge: "#201416",
         bg: "linear-gradient(180deg, #311d21 0%, #1f1215 52%, #120a0c 100%)"
       },
+      mcb: {
+        name: "MCB Bank", network: "visa_light", light: false, bareLogo: true, edge: "#0f1c16",
+        bg: "linear-gradient(180deg, #1b3126 0%, #12211a 52%, #0a140f 100%)"
+      },
+      abl: {
+        name: "Allied Bank", network: "visa_light", light: false, bareLogo: true, edge: "#131926",
+        bg: "linear-gradient(180deg, #1e2a3f 0%, #141c2b 52%, #0b101a 100%)"
+      },
+      faysal: {
+        name: "Faysal Bank", network: "mastercard", light: false, bareLogo: true, edge: "#141c24",
+        bg: "linear-gradient(180deg, #1c2d3c 0%, #121e29 52%, #0b1219 100%)"
+      },
+      askari: {
+        name: "Askari Bank", network: "visa_light", light: false, bareLogo: true, edge: "#161b26",
+        bg: "linear-gradient(180deg, #232c3d 0%, #171d29 52%, #0e121a 100%)"
+      },
+      bop: {
+        name: "Bank of Punjab", network: "mastercard", light: false, bareLogo: true, edge: "#1c1812",
+        bg: "linear-gradient(180deg, #2e261c 0%, #1e1912 52%, #120f0b 100%)"
+      },
+      scb: {
+        name: "Standard Chartered", network: "visa_light", light: false, bareLogo: true, edge: "#0f1c20",
+        bg: "linear-gradient(180deg, #173038 0%, #0f2026 52%, #081317 100%)"
+      },
+      habibmetro: {
+        name: "HabibMetro", network: "visa_light", light: false, bareLogo: true, edge: "#141c18",
+        bg: "linear-gradient(180deg, #1d2d25 0%, #131e19 52%, #0b120f 100%)"
+      },
+      alhabib: {
+        name: "Bank AL Habib", network: "visa_light", light: false, bareLogo: true, edge: "#101b14",
+        bg: "linear-gradient(180deg, #1a2d21 0%, #111e16 52%, #0a120d 100%)"
+      },
+      jsbank: {
+        name: "JS Bank", network: "mastercard", light: false, bareLogo: true, edge: "#181822",
+        bg: "linear-gradient(180deg, #262638 0%, #191926 52%, #0f0f17 100%)"
+      },
+      dubaiislamic: {
+        name: "Dubai Islamic", network: "visa_light", light: false, bareLogo: true, edge: "#121d1a",
+        bg: "linear-gradient(180deg, #1b312b 0%, #12211d 52%, #0b1411 100%)"
+      },
+      nbp: {
+        name: "National Bank", network: "mastercard", light: false, bareLogo: true, edge: "#101c15",
+        bg: "linear-gradient(180deg, #182e21 0%, #101f16 52%, #09130d 100%)"
+      },
+      soneri: {
+        name: "Soneri Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#b5a684",
+        bg: "linear-gradient(180deg, #f5f0e4 0%, #e7dec8 52%, #d4c8aa 100%)"
+      },
+      albaraka: {
+        name: "Al Baraka Bank", network: "mastercard", light: false, bareLogo: true, edge: "#241913",
+        bg: "linear-gradient(180deg, #36241b 0%, #241812 52%, #150e0a 100%)"
+      },
+      samba: {
+        name: "Samba Bank", network: "visa_light", light: false, bareLogo: true, edge: "#1c1524",
+        bg: "linear-gradient(180deg, #2d203a 0%, #1e1527 52%, #120c18 100%)"
+      },
+      silkbank: {
+        name: "Silkbank", network: "visa_light", light: false, bareLogo: true, edge: "#24131c",
+        bg: "linear-gradient(180deg, #371d2b 0%, #24131c 52%, #160b11 100%)"
+      },
+      summit: {
+        name: "Bank Makramah", network: "visa_light", light: false, bareLogo: true, edge: "#161a24",
+        bg: "linear-gradient(180deg, #232a3a 0%, #171c27 52%, #0e1118 100%)"
+      },
+      bok: {
+        name: "Bank of Khyber", network: "visa_light", light: false, bareLogo: true, edge: "#121b18",
+        bg: "linear-gradient(180deg, #1b2c27 0%, #121d1a 52%, #0b1210 100%)"
+      },
+      sindhbank: {
+        name: "Sindh Bank", network: "mastercard", light: false, bareLogo: true, edge: "#201715",
+        bg: "linear-gradient(180deg, #30221f 0%, #201715 52%, #130d0c 100%)"
+      },
+      firstwomen: {
+        name: "First Women Bank", network: "visa_light", light: false, bareLogo: true, edge: "#241621",
+        bg: "linear-gradient(180deg, #382133 0%, #251622 52%, #160d14 100%)"
+      },
+      zindigi: {
+        name: "Zindigi", network: "mastercard", light: false, bareLogo: true, edge: "#151a24",
+        bg: "linear-gradient(180deg, #1f293b 0%, #141b27 52%, #0c1018 100%)"
+      },
+      upaisa: {
+        name: "UPaisa", network: "wallet", light: false, bareLogo: true, edge: "#241811",
+        bg: "linear-gradient(180deg, #382419 0%, #251811 52%, #160e0a 100%)"
+      },
+      konnect: {
+        name: "HBL Konnect", network: "wallet", light: false, bareLogo: true, edge: "#0f1c19",
+        bg: "linear-gradient(180deg, #182e29 0%, #101f1b 52%, #091310 100%)"
+      },
+      alfapay: {
+        name: "AlfaPay", network: "wallet", light: false, bareLogo: true, edge: "#261316",
+        bg: "linear-gradient(180deg, #3b1c21 0%, #271316 52%, #170b0d 100%)"
+      },
+      mashreq: {
+        name: "Mashreq Neo", network: "visa_light", light: false, bareLogo: true, edge: "#241612",
+        bg: "linear-gradient(180deg, #38221b 0%, #261712 52%, #170e0b 100%)"
+      },
+      raast: {
+        name: "Raast ID", network: "wallet", light: true, bareLogo: true, edge: "#95aba1",
+        bg: "linear-gradient(180deg, #edf4f0 0%, #dae8e0 52%, #c5d9ce 100%)"
+      },
       wise: {
         name: "Wise", network: "visa_dark", light: true, bareLogo: true, edge: "#98ad9f",
         bg: "linear-gradient(180deg, #edf5ef 0%, #d8e7dc 52%, #c3d9c9 100%)"
@@ -4926,9 +4951,73 @@
         name: "Payoneer", network: "mastercard", light: false, bareLogo: true, edge: "#231d19",
         bg: "linear-gradient(180deg, #2f2824 0%, #1d1916 52%, #120f0d 100%)"
       },
+      revolut: {
+        name: "Revolut", network: "visa_light", light: false, bareLogo: true, edge: "#161821",
+        bg: "linear-gradient(180deg, #222634 0%, #161923 52%, #0d0f15 100%)"
+      },
+      paypal: {
+        name: "PayPal", network: "mastercard", light: false, bareLogo: true, edge: "#121a29",
+        bg: "linear-gradient(180deg, #1b2840 0%, #121b2b 52%, #0b101a 100%)"
+      },
+      chase: {
+        name: "Chase", network: "visa_light", light: false, bareLogo: true, edge: "#101a28",
+        bg: "linear-gradient(180deg, #192940 0%, #111c2c 52%, #0a101a 100%)"
+      },
+      amex: {
+        name: "American Express", network: "amex", light: false, bareLogo: true, edge: "#181d22",
+        bg: "linear-gradient(180deg, #2b333c 0%, #1d2329 52%, #111519 100%)"
+      },
+      hsbc: {
+        name: "HSBC", network: "visa_dark", light: true, bareLogo: true, edge: "#a9acb2",
+        bg: "linear-gradient(180deg, #f4f5f7 0%, #e4e6eb 52%, #d1d4dc 100%)"
+      },
+      citi: {
+        name: "Citibank", network: "mastercard", light: false, bareLogo: true, edge: "#131b26",
+        bg: "linear-gradient(180deg, #1d2b3d 0%, #131d29 52%, #0b1119 100%)"
+      },
+      barclays: {
+        name: "Barclays", network: "visa_light", light: false, bareLogo: true, edge: "#101b24",
+        bg: "linear-gradient(180deg, #172b3a 0%, #101d28 52%, #091118 100%)"
+      },
+      monzo: {
+        name: "Monzo", network: "mastercard", light: false, bareLogo: true, edge: "#241518",
+        bg: "linear-gradient(180deg, #3a2026 0%, #271519 52%, #170c0f 100%)"
+      },
+      n26: {
+        name: "N26", network: "mastercard", light: false, bareLogo: true, edge: "#151a1c",
+        bg: "linear-gradient(180deg, #222a2e 0%, #171d20 52%, #0e1113 100%)"
+      },
+      mercury: {
+        name: "Mercury", network: "mastercard", light: false, bareLogo: true, edge: "#181920",
+        bg: "linear-gradient(180deg, #272936 0%, #1a1b24 52%, #101117 100%)"
+      },
+      emiratesnbd: {
+        name: "Emirates NBD", network: "visa_light", light: false, bareLogo: true, edge: "#121a26",
+        bg: "linear-gradient(180deg, #1c283b 0%, #131b28 52%, #0b1018 100%)"
+      },
+      adcb: {
+        name: "ADCB", network: "visa_light", light: false, bareLogo: true, edge: "#221518",
+        bg: "linear-gradient(180deg, #331f24 0%, #221518 52%, #140c0e 100%)"
+      },
+      alrajhi: {
+        name: "Al Rajhi Bank", network: "visa_light", light: false, bareLogo: true, edge: "#121828",
+        bg: "linear-gradient(180deg, #1b243c 0%, #121829 52%, #0b0e19 100%)"
+      },
       custom: {
         name: "Natural Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#1b1d22",
         bg: "linear-gradient(180deg, #444542 0%, #2d2e2c 52%, #1c1d1b 100%)"
+      },
+      titanium_black: {
+        name: "Black Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#141518",
+        bg: "linear-gradient(180deg, #26272b 0%, #18191c 52%, #0d0e10 100%)"
+      },
+      titanium_gold: {
+        name: "Desert Titanium", network: "visa_dark", light: true, bareLogo: true, edge: "#b4a38d",
+        bg: "linear-gradient(180deg, #efe7dc 0%, #dfd1bf 52%, #ccbba4 100%)"
+      },
+      titanium_blue: {
+        name: "Blue Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#141c28",
+        bg: "linear-gradient(180deg, #243347 0%, #182332 52%, #0f1620 100%)"
       }
     };
 
@@ -4936,6 +5025,7 @@
       visa_light: `<img class="network-img" src="https://upload.wikimedia.org/wikipedia/commons/1/10/Visa_White.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;&quot;>VISA</span>'">`,
       visa_dark: `<img class="network-img" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;color:#1434CB;&quot;>VISA</span>'">`,
       mastercard: `<img class="network-img" style="height:23px;" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg" alt="Mastercard" onerror="this.outerHTML='<span style=&quot;font-weight:700;font-size:13px;&quot;>Mastercard</span>'">`,
+      amex: `<span class="network-pill" style="letter-spacing:0.8px;">AMEX</span>`,
       wallet: `<span class="network-pill">WALLET</span>`
     };
 
@@ -4968,9 +5058,6 @@
     let walletShownAt = 0;
     let pouchPointerDownInside = false;
     let brandPointerDownInside = false;
-    let pouchFlipped = false;
-    let pouchFlipTimer = null;
-    let pouchSuppressClickUntil = 0;
     let pouchOpenTimers = [];
     let activeHoldTimer = null;
     let lastSwipeEndAt = 0;
@@ -4978,6 +5065,11 @@
     let detailEditing = false;
     let physics = [];
     let slotCenters = [];
+    let cachedTopOffset = 84;
+    let cachedCardH = 220;
+    let cachedClientW = 0;
+    let cachedMaxScroll = 0;
+    let cachedStride = 260;
     let animRunning = false;
     let lastTime = 0;
     let lastScrollPos = 0;
@@ -5075,7 +5167,6 @@
         brandPointerDownInside = false;
         walletPouchOpen = false;
         pouchTransitioning = false;
-        setPouchFlipRestState(false);
         syncWalletPouchClass();
         pendingVaultEntrance = true;
       }
@@ -6645,7 +6736,6 @@
       exitCardFocus(true, true);
       clearPouchOpenTimers();
       clearPouchElementAnims();
-      setPouchFlipRestState(false);
       walletPouchOpen = false;
       pouchTransitioning = false;
       syncWalletPouchClass();
@@ -8127,19 +8217,19 @@
     }
 
     function getVerticalTopOffset() {
-      const topBarH = document.querySelector(".top-bar")?.offsetHeight || 74;
-      return topBarH + 10;
+      return cachedTopOffset;
     }
 
     function getFocusAnchorCenter() {
       if (cardOrientation === "horizontal") {
-        return stackScroll.scrollLeft + stackScroll.clientWidth * 0.5;
+        return stackScroll.scrollLeft + (cachedClientW || stackScroll.clientWidth) * 0.5;
       }
-      const cardH = stackTrack.firstElementChild?.offsetHeight || 220;
-      return stackScroll.scrollTop + getVerticalTopOffset() + cardH * 0.5;
+      return stackScroll.scrollTop + cachedTopOffset + cachedCardH * 0.5;
     }
 
     function syncTrackPadding() {
+      const topBarH = document.querySelector(".top-bar")?.offsetHeight || 74;
+      cachedTopOffset = topBarH + 10;
       if (cardOrientation === "horizontal") {
         const w = stackScroll.clientWidth;
         const cardW = stackTrack.firstElementChild?.offsetWidth || 376;
@@ -8151,7 +8241,7 @@
         stackScroll.style.scrollPaddingTop = "0px";
         return;
       }
-      const topOffset = getVerticalTopOffset();
+      const topOffset = cachedTopOffset;
       const dockH = document.querySelector(".dock-wrap")?.offsetHeight || 76;
       stackTrack.style.paddingLeft = "14px";
       stackTrack.style.paddingRight = "14px";
@@ -8162,9 +8252,19 @@
 
     function cacheSlotGeometry() {
       const isHoriz = cardOrientation === "horizontal";
+      const topBarH = document.querySelector(".top-bar")?.offsetHeight || 74;
+      cachedTopOffset = topBarH + 10;
+      cachedCardH = stackTrack.firstElementChild?.offsetHeight || 220;
+      cachedClientW = stackScroll.clientWidth;
+      cachedMaxScroll = isHoriz
+        ? Math.max(0, stackScroll.scrollWidth - cachedClientW)
+        : Math.max(0, stackScroll.scrollHeight - stackScroll.clientHeight);
       slotCenters = [...stackTrack.children].map(slot =>
         isHoriz ? (slot.offsetLeft + slot.offsetWidth * 0.5) : (slot.offsetTop + slot.offsetHeight * 0.5)
       );
+      cachedStride = slotCenters.length > 1
+        ? Math.max(160, Math.abs(slotCenters[1] - slotCenters[0]))
+        : (isHoriz ? 400 : 260);
     }
 
     function setFlipRestState(flipper, faceFront, faceBack, isBack) {
@@ -8201,11 +8301,11 @@
       faceBack.style.pointerEvents = showingBack ? "auto" : "none";
     }
 
-    function animateFlipTo(flipper, faceFront, faceBack, toBack, fromDrag = false) {
+    function animateFlipTo(flipper, faceFront, faceBack, toBack, fromDrag = false, customTargetAngle = null) {
       if (!flipper || !faceFront || !faceBack) return;
       clearTimeout(flipper._flipTimer);
       const stage = flipper.parentElement;
-      const targetAngle = toBack ? -180 : 0;
+      const targetAngle = customTargetAngle !== null ? customTargetAngle : (toBack ? -180 : 0);
       const startAngle = toBack ? 0 : -180;
 
       if (!fromDrag && !flipper.classList.contains("is-flipping")) {
@@ -8232,11 +8332,7 @@
     function updatePouchCaptionSub() {
       const sub = document.querySelector("#pouchCaption .pouch-caption-sub");
       if (!sub) return;
-      if (pouchFlipped) {
-        sub.textContent = "Tap or swipe to turn front";
-      } else {
-        sub.textContent = cards.length === 0 ? "Tap to add · Swipe to flip" : "Tap to open · Swipe to flip";
-      }
+      sub.textContent = cards.length === 0 ? "Tap to add" : "Tap to open";
     }
 
     function renderPouchCards() {
@@ -8255,7 +8351,7 @@
         `;
         caption.innerHTML = `
           <span class="pouch-caption-count">Empty Wallet</span>
-          <span class="pouch-caption-sub">${pouchFlipped ? "Tap or swipe to turn front" : "Tap to add · Swipe to flip"}</span>
+          <span class="pouch-caption-sub">Tap to add</span>
         `;
         return;
       }
@@ -8280,7 +8376,7 @@
 
       caption.innerHTML = `
         <span class="pouch-caption-count">${cards.length} Card${cards.length === 1 ? "" : "s"}</span>
-        <span class="pouch-caption-sub">${pouchFlipped ? "Tap or swipe to turn front" : "Tap to open · Swipe to flip"}</span>
+        <span class="pouch-caption-sub">Tap to open</span>
       `;
     }
 
@@ -8322,6 +8418,7 @@
         const isFocused = hasFocusInit && focusedCardId === c.id;
         return {
           scale: hasFocusInit ? (isFocused ? getFocusScale(null) : 0.88) : 1,
+          pressScale: 1,
           shift: 0,
           popZ: 0,
           op: hasFocusInit ? (isFocused ? 1 : 0) : 1,
@@ -8397,12 +8494,21 @@
         flipper.appendChild(back);
         setFlipRestState(flipper, front, back, isFlipped);
 
-        let swipe = { active: false, held: false, startX: 0, startY: 0, axis: null, curAngle: isFlipped ? -180 : 0, baseAngle: isFlipped ? -180 : 0 };
+        let swipe = {
+          active: false, held: false, startX: 0, startY: 0, axis: null,
+          curAngle: isFlipped ? -180 : 0, baseAngle: isFlipped ? -180 : 0,
+          lastFlipPx: 0, lastMoveAt: 0, flipVel: 0
+        };
+        let pressTimer = null;
 
         const clearHold = () => {
           if (activeHoldTimer) {
             clearTimeout(activeHoldTimer);
             activeHoldTimer = null;
+          }
+          if (pressTimer) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
           }
         };
 
@@ -8414,11 +8520,20 @@
           if (e.pointerType === "mouse" && e.button !== 0) return;
           cancelWheelGlide();
           clearHold();
+          const now = performance.now();
           const base = flippedIds.has(c.id) ? -180 : 0;
-          swipe = { active: true, held: false, startX: e.clientX, startY: e.clientY, axis: null, curAngle: base, baseAngle: base };
+          swipe = {
+            active: true, held: false, startX: e.clientX, startY: e.clientY, axis: null,
+            curAngle: base, baseAngle: base, lastFlipPx: 0, lastMoveAt: now, flipVel: 0
+          };
           if (!focusedCardId) {
-            physics[idx].pressed = true;
-            kickLoop();
+            pressTimer = setTimeout(() => {
+              pressTimer = null;
+              if (swipe.active && !swipe.axis && !focusedCardId) {
+                physics[idx].pressed = true;
+                kickLoop();
+              }
+            }, 75);
           }
           const activeFace = flippedIds.has(c.id) ? back : front;
           spawnWaterRipples(activeFace, e.clientX, e.clientY);
@@ -8446,41 +8561,54 @@
 
           const dx = e.clientX - swipe.startX;
           const dy = e.clientY - swipe.startY;
-          if (Math.hypot(dx, dy) > 8) clearHold();
+          const dist = Math.hypot(dx, dy);
+          if (dist > 4 && pressTimer) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+          }
+          if (dist > 8 && activeHoldTimer) {
+            clearTimeout(activeHoldTimer);
+            activeHoldTimer = null;
+          }
+
           const horiz = cardOrientation === "horizontal";
+          const flipDelta = horiz ? -dy : dx;
+          const scrollDelta = horiz ? dx : dy;
 
           if (!swipe.axis) {
-            if (!horiz) {
-              if (Math.abs(dx) > 13 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-                swipe.axis = "flip";
-                flipper.classList.add("dragging");
-                flipper.setPointerCapture?.(e.pointerId);
-                if (!focusedCardId) stackScroll.style.overflowY = "hidden";
-              } else if (Math.abs(dy) > 9) {
-                swipe.axis = "scroll";
-                physics[idx].pressed = false;
-                if (!focusedCardId) kickLoop();
-                return;
+            if (dist < 7) return;
+            if (Math.abs(flipDelta) >= 7 && Math.abs(flipDelta) >= Math.abs(scrollDelta) * 0.8) {
+              swipe.axis = "flip";
+              swipe.lastMoveAt = performance.now();
+              swipe.lastFlipPx = flipDelta;
+              physics[idx].pressed = false;
+              flipper.classList.add("dragging");
+              flipper.setPointerCapture?.(e.pointerId);
+              if (!focusedCardId) {
+                if (horiz) stackScroll.style.overflowX = "hidden";
+                else stackScroll.style.overflowY = "hidden";
               }
+            } else if (Math.abs(scrollDelta) >= 9) {
+              swipe.axis = "scroll";
+              physics[idx].pressed = false;
+              if (!focusedCardId) kickLoop();
+              return;
             } else {
-              if (Math.abs(dy) > 13 && Math.abs(dy) > Math.abs(dx) * 1.25) {
-                swipe.axis = "flip";
-                flipper.classList.add("dragging");
-                flipper.setPointerCapture?.(e.pointerId);
-                if (!focusedCardId) stackScroll.style.overflowX = "hidden";
-              } else if (Math.abs(dx) > 9) {
-                swipe.axis = "scroll";
-                physics[idx].pressed = false;
-                if (!focusedCardId) kickLoop();
-                return;
-              }
+              return;
             }
           }
 
           if (swipe.axis === "flip") {
-            const deltaPx = horiz ? -dy : dx;
-            const dim = (horiz ? slot.offsetHeight : slot.offsetWidth) || 320;
-            const deltaDeg = (deltaPx / dim) * 195;
+            const now = performance.now();
+            const dtMs = now - swipe.lastMoveAt;
+            if (dtMs >= 4) {
+              const instVel = (flipDelta - swipe.lastFlipPx) / dtMs;
+              swipe.flipVel = swipe.flipVel ? (swipe.flipVel * 0.45 + instVel * 0.55) : instVel;
+              swipe.lastFlipPx = flipDelta;
+              swipe.lastMoveAt = now;
+            }
+            const dim = (horiz ? cachedCardH : (slot.offsetWidth || cachedClientW)) || 320;
+            const deltaDeg = (flipDelta / dim) * 195;
             swipe.curAngle = Math.max(swipe.baseAngle - 200, Math.min(swipe.baseAngle + 200, swipe.baseAngle + deltaDeg));
             applyFlipDragAngle(flipper, front, back, swipe.curAngle);
           }
@@ -8488,8 +8616,10 @@
 
         const endSwipe = (e, cancelled = false) => {
           clearHold();
-          physics[idx].pressed = false;
-          kickLoop();
+          if (physics[idx].pressed) {
+            physics[idx].pressed = false;
+            kickLoop();
+          }
 
           if (!swipe.active || swipe.held) {
             swipe.active = false;
@@ -8500,7 +8630,7 @@
           const wasScroll = swipe.axis === "scroll";
           const dx = e ? e.clientX - swipe.startX : 0;
           const dy = e ? e.clientY - swipe.startY : 0;
-          const primaryDelta = horiz ? dy : dx;
+          const flipDelta = horiz ? -dy : dx;
           swipe.active = false;
           if (!focusedCardId) {
             stackScroll.style.overflowY = horiz ? "hidden" : "auto";
@@ -8510,21 +8640,25 @@
 
           if (wasFlip || wasScroll) lastSwipeEndAt = performance.now();
           if (cancelled) {
-            if (wasFlip) animateFlipTo(flipper, front, back, flippedIds.has(c.id), true);
+            if (wasFlip) animateFlipTo(flipper, front, back, flippedIds.has(c.id), true, swipe.baseAngle);
             return;
           }
 
           if (wasFlip) {
-            if (!flippedIds.has(c.id) && Math.abs(primaryDelta) > 34) {
-              flippedIds.add(c.id);
-              animateFlipTo(flipper, front, back, true, true);
-              SoundFX.playMetalFlip(true);
-            } else if (flippedIds.has(c.id) && Math.abs(primaryDelta) > 34) {
-              flippedIds.delete(c.id);
-              animateFlipTo(flipper, front, back, false, true);
-              SoundFX.playMetalFlip(false);
+            const recentVel = (performance.now() - swipe.lastMoveAt) < 100 ? swipe.flipVel : 0;
+            const shouldFlip = Math.abs(flipDelta) > 22 || (Math.abs(recentVel) > 0.22 && Math.abs(flipDelta) > 10);
+            if (shouldFlip) {
+              const nextBack = !flippedIds.has(c.id);
+              if (nextBack) flippedIds.add(c.id);
+              else flippedIds.delete(c.id);
+              const dir = Math.abs(swipe.curAngle - swipe.baseAngle) > 2
+                ? Math.sign(swipe.curAngle - swipe.baseAngle)
+                : (flipDelta >= 0 ? 1 : -1);
+              const targetAngle = swipe.baseAngle + dir * 180;
+              animateFlipTo(flipper, front, back, nextBack, true, targetAngle);
+              SoundFX.playMetalFlip(nextBack);
             } else {
-              animateFlipTo(flipper, front, back, flippedIds.has(c.id), true);
+              animateFlipTo(flipper, front, back, flippedIds.has(c.id), true, swipe.baseAngle);
             }
           } else if (!wasScroll && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
             SoundFX.playMetalClick();
@@ -8542,11 +8676,24 @@
         flipper.addEventListener("pointercancel", e => endSwipe(e, true));
         flipper.addEventListener("pointerleave", e => {
           clearHold();
-          physics[idx].pressed = false;
-          if (swipe.active && !(flipper.hasPointerCapture && flipper.hasPointerCapture(e.pointerId))) {
-            endSwipe(e, true);
-          } else {
+          if (physics[idx].pressed) {
+            physics[idx].pressed = false;
             kickLoop();
+          }
+          if (swipe.active && !(flipper.hasPointerCapture && flipper.hasPointerCapture(e.pointerId))) {
+            if (e.pointerType === "mouse") {
+              const horiz = cardOrientation === "horizontal";
+              const dx = e.clientX - swipe.startX;
+              const dy = e.clientY - swipe.startY;
+              const flipDelta = horiz ? -dy : dx;
+              const scrollDelta = horiz ? dx : dy;
+              if (!swipe.axis && Math.abs(flipDelta) > 18 && Math.abs(flipDelta) >= Math.abs(scrollDelta) * 0.8) {
+                swipe.axis = "flip";
+                endSwipe(e, false);
+                return;
+              }
+            }
+            endSwipe(e, true);
           }
         });
 
@@ -8598,99 +8745,6 @@
       });
     }
 
-    function setPouchFlipRestState(isBack) {
-      clearTimeout(pouchFlipTimer);
-      pouchFlipTimer = null;
-      pouchFlipped = Boolean(isBack);
-      const btn = document.getElementById("blueWalletPouchBtn");
-      const plate = document.getElementById("pouchBackplate");
-      const front = document.getElementById("pouchFrontFace");
-      const back = document.getElementById("pouchBackFace");
-      if (btn && plate) {
-        const prevTx = plate.style.transition;
-        plate.style.transition = "none";
-        btn.classList.remove("is-flipping", "is-pressed");
-        plate.classList.remove("is-flipping", "dragging");
-        plate.classList.toggle("is-flipped", pouchFlipped);
-        plate.style.transform = "";
-        plate.style.setProperty("--tilt-x", "0deg");
-        plate.style.setProperty("--tilt-y", "0deg");
-        if (front) front.style.pointerEvents = pouchFlipped ? "none" : "auto";
-        if (back) back.style.pointerEvents = pouchFlipped ? "auto" : "none";
-        void plate.offsetWidth;
-        plate.style.transition = prevTx || "";
-      }
-      updatePouchCaptionSub();
-    }
-
-    function applyPouchFlipDragAngle(angle) {
-      clearTimeout(pouchFlipTimer);
-      pouchFlipTimer = null;
-      const btn = document.getElementById("blueWalletPouchBtn");
-      const plate = document.getElementById("pouchBackplate");
-      const front = document.getElementById("pouchFrontFace");
-      const back = document.getElementById("pouchBackFace");
-      if (!btn || !plate) return;
-      if (!plate.classList.contains("is-flipping")) {
-        plate.style.transition = "none";
-        plate.style.setProperty("--tilt-x", "0deg");
-        plate.style.setProperty("--tilt-y", "0deg");
-        btn.classList.add("is-flipping");
-        plate.classList.add("is-flipping");
-      }
-      plate.style.transform = `rotateY(${angle}deg)`;
-      const normAngle = ((angle % 360) + 360) % 360;
-      const showingBack = normAngle > 90 && normAngle < 270;
-      if (front) front.style.pointerEvents = showingBack ? "none" : "auto";
-      if (back) back.style.pointerEvents = showingBack ? "auto" : "none";
-    }
-
-    function animatePouchFlipTo(toBack, fromDrag = false, explicitTargetAngle = null) {
-      clearTimeout(pouchFlipTimer);
-      const btn = document.getElementById("blueWalletPouchBtn");
-      const plate = document.getElementById("pouchBackplate");
-      const front = document.getElementById("pouchFrontFace");
-      const back = document.getElementById("pouchBackFace");
-      if (!btn || !plate) return;
-
-      const targetAngle = explicitTargetAngle !== null ? explicitTargetAngle : (toBack ? -180 : 0);
-      const startAngle = toBack ? 0 : 180;
-      plate.style.setProperty("--tilt-x", "0deg");
-      plate.style.setProperty("--tilt-y", "0deg");
-
-      if (!fromDrag && !plate.classList.contains("is-flipping")) {
-        plate.style.transition = "none";
-        btn.classList.add("is-flipping");
-        plate.classList.add("is-flipping");
-        plate.style.transform = `rotateY(${startAngle}deg)`;
-        void plate.offsetWidth;
-        plate.style.transition = "";
-      } else {
-        btn.classList.add("is-flipping");
-        plate.classList.add("is-flipping");
-        plate.classList.remove("dragging");
-        plate.style.transition = "";
-        void plate.offsetWidth;
-      }
-
-      pouchFlipped = Boolean(toBack);
-      plate.style.transform = `rotateY(${targetAngle}deg)`;
-      if (front) front.style.pointerEvents = pouchFlipped ? "none" : "auto";
-      if (back) back.style.pointerEvents = pouchFlipped ? "auto" : "none";
-      updatePouchCaptionSub();
-
-      pouchFlipTimer = setTimeout(() => {
-        setPouchFlipRestState(toBack);
-      }, 570);
-    }
-
-    function flipWalletPouch(toBack = !pouchFlipped, targetAngle = null) {
-      if (pouchTransitioning || walletPouchOpen) return;
-      SoundFX.unlock();
-      SoundFX.playLeatherTap(toBack);
-      navigator.vibrate?.(12);
-      animatePouchFlipTo(toBack, false, targetAngle);
-    }
 
     function armBrandToggleTap(e) {
       if (e && e.pointerType === "mouse" && e.button !== 0) return;
@@ -8761,6 +8815,7 @@
         const p = physics[idx];
         if (!p || !p.stage) continue;
         const pose = calcRestCardPose(idx, viewCenter, stride);
+        p.pressScale = 1;
         p.scale = pose.scale;
         p.popZ = 0;
         p.shift = pose.pull;
@@ -8897,9 +8952,6 @@
       if (pouchTransitioning || walletPouchOpen) return;
       clearPouchOpenTimers();
       clearPouchElementAnims();
-      if (pouchFlipped || document.getElementById("pouchBackplate")?.classList.contains("is-flipping")) {
-        setPouchFlipRestState(false);
-      }
       pouchTransitioning = true;
       SoundFX.unlock();
       SoundFX.playLeatherTap(true);
@@ -9013,7 +9065,6 @@
       pouchOpenTimers.push(setTimeout(() => {
         slots.forEach(s => s.getAnimations?.().forEach(a => a.cancel()));
         walletPouchOpen = false;
-        setPouchFlipRestState(false);
         syncWalletPouchClass();
         updateVerticalNavArrows();
         renderPouchCards();
@@ -9038,63 +9089,32 @@
       const plate = document.getElementById("pouchBackplate");
       if (!btn || !plate) return;
 
-      let drag = null;
+      let tap = null;
 
       btn.addEventListener("pointerdown", e => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         if ((performance.now() - walletShownAt) <= 300) return;
         if (pouchTransitioning || walletPouchOpen) return;
         SoundFX.unlock();
-        const baseAngle = pouchFlipped ? 180 : 0;
-        const now = performance.now();
-        drag = {
+        tap = {
           pointerId: e.pointerId,
           startX: e.clientX,
           startY: e.clientY,
-          lastX: e.clientX,
-          lastT: now,
-          vx: 0,
           dx: 0,
-          dy: 0,
-          baseAngle,
-          curAngle: baseAngle,
-          flipping: false
+          dy: 0
         };
-        if (!plate.classList.contains("is-flipping")) {
-          btn.classList.add("is-pressed");
-        }
+        btn.classList.add("is-pressed");
       });
 
       btn.addEventListener("pointermove", e => {
-        if (drag && e.pointerId === drag.pointerId) {
-          const now = performance.now();
-          const dt = Math.max(1, now - drag.lastT);
-          drag.vx = (e.clientX - drag.lastX) / dt;
-          drag.lastX = e.clientX;
-          drag.lastT = now;
-          drag.dx = e.clientX - drag.startX;
-          drag.dy = e.clientY - drag.startY;
-          if (!drag.flipping) {
-            if (Math.abs(drag.dx) > 8 && Math.abs(drag.dx) > Math.abs(drag.dy) * 1.05) {
-              drag.flipping = true;
-              btn.classList.remove("is-pressed");
-              plate.classList.add("dragging");
-              btn.setPointerCapture?.(e.pointerId);
-            } else if (Math.abs(drag.dy) > 14 && Math.abs(drag.dy) > Math.abs(drag.dx) * 1.3) {
-              btn.classList.remove("is-pressed");
-              drag = null;
-              return;
-            }
-          }
-          if (drag.flipping) {
-            const dim = btn.offsetWidth || 320;
-            const deltaDeg = (drag.dx / dim) * 195;
-            drag.curAngle = Math.max(drag.baseAngle - 195, Math.min(drag.baseAngle + 195, drag.baseAngle + deltaDeg));
-            applyPouchFlipDragAngle(drag.curAngle);
-            return;
+        if (tap && e.pointerId === tap.pointerId) {
+          tap.dx = e.clientX - tap.startX;
+          tap.dy = e.clientY - tap.startY;
+          if (Math.hypot(tap.dx, tap.dy) > 12) {
+            btn.classList.remove("is-pressed");
           }
         }
-        if ((e.pointerType === "mouse" || e.pointerType === "pen") && !plate.classList.contains("is-flipping")) {
+        if (e.pointerType === "mouse" || e.pointerType === "pen") {
           const r = btn.getBoundingClientRect();
           const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
           const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
@@ -9105,31 +9125,12 @@
 
       const finishPointer = (e, cancelled = false) => {
         btn.classList.remove("is-pressed");
-        if (!drag || e.pointerId !== drag.pointerId) return;
-        const d = drag;
-        drag = null;
+        if (!tap || e.pointerId !== tap.pointerId) return;
+        const d = tap;
+        tap = null;
 
-        if (d.flipping) {
-          pouchSuppressClickUntil = performance.now() + 260;
-          const flicked = Math.abs(d.vx) > 0.32 && Math.abs(d.dx) > 16;
-          if (!cancelled && (Math.abs(d.dx) > 34 || flicked)) {
-            const nextBack = !pouchFlipped;
-            const targetAngle = d.dx >= 0 ? (d.baseAngle + 180) : (d.baseAngle - 180);
-            animatePouchFlipTo(nextBack, true, targetAngle);
-            SoundFX.playLeatherTap(nextBack);
-            navigator.vibrate?.(12);
-          } else {
-            animatePouchFlipTo(pouchFlipped, true, d.baseAngle);
-          }
-          return;
-        }
-
-        if (!cancelled && Math.abs(d.dx) < 10 && Math.abs(d.dy) < 10 && performance.now() >= pouchSuppressClickUntil) {
-          if (pouchFlipped) {
-            flipWalletPouch(false, 0);
-          } else {
-            openWalletPouch();
-          }
+        if (!cancelled && Math.abs(d.dx) < 12 && Math.abs(d.dy) < 12) {
+          openWalletPouch();
         }
       };
 
@@ -9139,24 +9140,17 @@
         btn.classList.remove("is-pressed");
         plate.style.setProperty("--tilt-x", "0deg");
         plate.style.setProperty("--tilt-y", "0deg");
-        if (drag && drag.pointerId === e.pointerId && !(btn.hasPointerCapture && btn.hasPointerCapture(e.pointerId))) {
+        if (tap && tap.pointerId === e.pointerId) {
           finishPointer(e, true);
         }
       });
 
       btn.addEventListener("keydown", e => {
         if (e.target !== btn) return;
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-          e.preventDefault();
-          const targetAngle = e.key === "ArrowRight"
-            ? (pouchFlipped ? 360 : 180)
-            : (pouchFlipped ? 0 : -180);
-          flipWalletPouch(!pouchFlipped, targetAngle);
-        } else if (e.key === "Enter" || e.key === " ") {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           if ((performance.now() - walletShownAt) <= 380) return;
-          if (pouchFlipped) flipWalletPouch(false, 0);
-          else openWalletPouch();
+          openWalletPouch();
         }
       });
     })();
@@ -9380,6 +9374,7 @@
         if (p.sheenFront) p.sheenFront.style.opacity = sheenOp;
         if (p.sheenBack) p.sheenBack.style.opacity = sheenOp;
         playSlotAnim(p, tx, opStr, wasFocused ? 460 : 380, 340);
+        p.pressScale = 1;
         p.scale = pose.scale; p.popZ = 0; p.shift = pose.pull; p.op = pose.op;
         p.lastTransform = tx; p.lastOp = opStr; p.lastSheen = sheenOp;
       }
@@ -9418,8 +9413,7 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      const lerpK = 1 - Math.exp(-12.5 * dt);
-      scrollVelocity *= Math.exp(-9.5 * dt);
+      const pressLerpK = 1 - Math.exp(-32 * dt);
 
       const pxPerSec = scrollDistAcc / dt;
       scrollDistAcc = 0;
@@ -9430,9 +9424,7 @@
 
       const isHoriz = cardOrientation === "horizontal";
       const viewCenter = getFocusAnchorCenter();
-      const stride = slotCenters.length > 1
-        ? Math.max(160, Math.abs(slotCenters[1] - slotCenters[0]))
-        : (isHoriz ? 400 : 260);
+      const stride = cachedStride;
 
       let closest = 0;
       let minDist = Infinity;
@@ -9450,34 +9442,25 @@
         if (smoothScrollSpeed > 0.03) SoundFX.playScrollCardPass(smoothScrollSpeed);
       }
 
-      let settled = Math.abs(scrollVelocity) < 0.03 && smoothScrollSpeed < 0.004;
+      let settled = smoothScrollSpeed < 0.004;
 
       for (let idx = 0; idx < physics.length; idx++) {
         const p = physics[idx];
         if (!p || !p.stage) continue;
 
         const pose = calcRestCardPose(idx, viewCenter, stride);
-        const tScale = pose.scale * (p.pressed ? 0.975 : 1);
-        const velLead = pose.centered ? 0 : Math.max(-12, Math.min(12, -scrollVelocity * 2.4 * (0.35 + pose.curve * 0.65)));
-        const tShift = pose.pull + velLead;
-        const tOp = pose.op;
-
-        p.scale += (tScale - p.scale) * lerpK;
-        p.popZ = 0;
-        p.shift += (tShift - p.shift) * lerpK;
-        p.op += (tOp - p.op) * lerpK;
-
-        if (
-          Math.abs(tScale - p.scale) > 0.0006 ||
-          Math.abs(tShift - p.shift) > 0.12 ||
-          Math.abs(tOp - p.op) > 0.002
-        ) {
+        const targetPress = p.pressed ? 0.975 : 1;
+        if (Math.abs(targetPress - p.pressScale) > 0.0005) {
+          p.pressScale += (targetPress - p.pressScale) * pressLerpK;
           settled = false;
         } else {
-          p.scale = tScale;
-          p.shift = tShift;
-          p.op = tOp;
+          p.pressScale = targetPress;
         }
+
+        p.scale = pose.scale * p.pressScale;
+        p.popZ = 0;
+        p.shift = pose.pull;
+        p.op = 1;
 
         const sheenOp = Math.max(0.45, 1 - Math.abs(pose.norm) * 0.4).toFixed(2);
         if (p.lastSheen !== sheenOp) {
@@ -9492,12 +9475,6 @@
         if (p.lastTransform !== stageTransform) {
           p.lastTransform = stageTransform;
           p.stage.style.transform = stageTransform;
-        }
-
-        const opStr = p.op.toFixed(3);
-        if (p.slot && p.lastOp !== opStr) {
-          p.lastOp = opStr;
-          p.slot.style.opacity = opStr;
         }
       }
 
@@ -9519,6 +9496,7 @@
     }
 
     function getMaxScroll() {
+      if (cachedMaxScroll > 0) return cachedMaxScroll;
       return cardOrientation === "horizontal"
         ? Math.max(0, stackScroll.scrollWidth - stackScroll.clientWidth)
         : Math.max(0, stackScroll.scrollHeight - stackScroll.clientHeight);
@@ -9537,8 +9515,8 @@
       if (!slot) return getCurrentScroll();
       const isHoriz = cardOrientation === "horizontal";
       const raw = isHoriz
-        ? (slot.offsetLeft + slot.offsetWidth * 0.5 - stackScroll.clientWidth * 0.5)
-        : (slot.offsetTop - getVerticalTopOffset());
+        ? (slot.offsetLeft + slot.offsetWidth * 0.5 - (cachedClientW || stackScroll.clientWidth) * 0.5)
+        : (slot.offsetTop - cachedTopOffset);
       return Math.max(0, Math.min(getMaxScroll(), raw));
     }
 
@@ -9555,7 +9533,7 @@
           const nearest = stackTrack.children[activeIdx];
           if (nearest) startWheelGlideTo(slotTargetPos(nearest), false);
           else stackScroll.classList.remove("wheel-gliding");
-        }, 130);
+        }, 160);
       }
 
       if (!wheelAnimating) {
@@ -9575,7 +9553,7 @@
 
       const cur = getCurrentScroll();
       const diff = wheelTargetPos - cur;
-      const k = 1 - Math.exp(-12 * dt);
+      const k = 1 - Math.exp(-20 * dt);
 
       if (Math.abs(diff) <= 0.6) {
         setCurrentScroll(wheelTargetPos);
@@ -9616,17 +9594,16 @@
     stackScroll.addEventListener("wheel", e => {
       if (cards.length === 0) return;
       if (focusedCardId) { e.preventDefault(); return; }
-      const isHoriz = cardOrientation === "horizontal";
-      let rawDelta = isHoriz
-        ? (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX)
-        : e.deltaY;
+      if (cardOrientation !== "horizontal") return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      let rawDelta = e.deltaY;
       if (!rawDelta) return;
       if (e.deltaMode === 1) rawDelta *= 40;
       else if (e.deltaMode === 2) rawDelta *= 280;
 
       e.preventDefault();
       const base = wheelTargetPos !== null ? wheelTargetPos : getCurrentScroll();
-      startWheelGlideTo(base + rawDelta * 0.95, true);
+      startWheelGlideTo(base + rawDelta * 1.25, false);
     }, { passive: false });
 
     async function saveNewCard(e) {
