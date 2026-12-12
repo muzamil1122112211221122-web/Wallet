@@ -2330,8 +2330,8 @@
       pointer-events: none !important;
     }
 
-    .blue-wallet-pouch {
-      --peek-step: 22px;
+  .blue-wallet-pouch {
+  --peek-step: 18px;
       --peek-boost: 0px;
       position: relative;
       width: min(334px, 84vw);
@@ -2532,7 +2532,7 @@
     }
 
     .pouch-cavity {
-      --peek-max-rise: 120px;
+      --peek-max-rise: 200px;
       --peek-rise: min(var(--peek-step), calc(var(--peek-max-rise) / max(1, var(--stack-count, 1) - 1)));
       position: absolute;
       left: 7%;
@@ -2688,9 +2688,9 @@
     }
 
     @media (max-width: 430px) {
-      .blue-wallet-pouch {
-        --peek-step: 18px;
-      }
+  .blue-wallet-pouch {
+    --peek-step: 15px;
+  }
       .pouch-mini-card {
         padding: 10px 13px;
         border-radius: 13px;
