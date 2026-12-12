@@ -2532,6 +2532,8 @@
     }
 
     .pouch-cavity {
+      --peek-max-rise: 120px;
+      --peek-rise: min(var(--peek-step), calc(var(--peek-max-rise) / max(1, var(--stack-count, 1) - 1)));
       position: absolute;
       left: 7%;
       right: 7%;
@@ -2569,7 +2571,7 @@
       transform-origin: center bottom;
       transform: translate3d(
         0,
-        calc(-1 * var(--stack-idx, 0) * (var(--peek-step) + var(--peek-boost)) - var(--peek-boost) * 0.55),
+        calc(-1 * var(--stack-idx, 0) * (var(--peek-rise) + var(--peek-boost)) - var(--peek-boost) * 0.55),
         0
       ) scale(calc(1 - var(--stack-idx, 0) * 0.026));
       transition: transform 0.32s var(--ease-liquid);
@@ -8422,6 +8424,8 @@
       sub.textContent = cards.length === 0 ? "Tap to add" : "Tap to open";
     }
 
+    const POUCH_MAX_LAYERS = 10;
+
     function renderPouchCards() {
       const track = document.getElementById("pouchCardsTrack");
       const caption = document.getElementById("pouchCaption");
@@ -8443,7 +8447,8 @@
         return;
       }
 
-      const visible = cards.slice(0, 4);
+      const visible = cards.slice(0, POUCH_MAX_LAYERS);
+      track.style.setProperty("--stack-count", visible.length);
       track.innerHTML = visible.map((c, idx) => {
         const b = BANKS[c.key] || BANKS.custom;
         const z = visible.length - idx;
