@@ -3024,6 +3024,8 @@
       scroll-snap-align: start;
       flex-shrink: 0;
       contain: layout style;
+      content-visibility: auto;
+      contain-intrinsic-size: var(--card-w) var(--card-h);
     }
     #walletView.horizontal-mode .card-slot {
       scroll-snap-align: center;
@@ -3032,6 +3034,9 @@
     .card-stage {
       width: 100%;
       height: 100%;
+    }
+    .card-slot.is-focused .card-stage,
+    .card-stage.is-flipping {
       will-change: transform;
     }
     .card-stage.is-flipping {
@@ -4458,15 +4463,20 @@
           if (!AC) return null;
           this.ctx = new AC();
         }
-        if (this.ctx.state === "suspended") this.ctx.resume();
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
 
         if ((!this.noiseBuf || !this.airNodes) && !this._airInitScheduled) {
           this._airInitScheduled = true;
-          setTimeout(() => {
+          const warmAudio = () => {
             this._airInitScheduled = false;
             this.ensureNoiseBuf();
             this.initAirNodes();
-          }, 0);
+          };
+          if (typeof requestIdleCallback === "function") {
+            requestIdleCallback(warmAudio, { timeout: 420 });
+          } else {
+            setTimeout(warmAudio, 240);
+          }
         }
         return this.ctx;
       },
@@ -5072,9 +5082,9 @@
     };
 
     const NETWORK_HTML = {
-      visa_light: `<img class="network-img" src="/assets/logos/net_visa_light.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;&quot;>VISA</span>'">`,
-      visa_dark: `<img class="network-img" src="/assets/logos/net_visa_dark.svg" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;color:#1434CB;&quot;>VISA</span>'">`,
-      mastercard: `<img class="network-img" style="height:23px;" src="/assets/logos/net_mastercard.svg" alt="Mastercard" onerror="this.outerHTML='<span style=&quot;font-weight:700;font-size:13px;&quot;>Mastercard</span>'">`,
+      visa_light: `<img class="network-img" decoding="async" src="/assets/logos/net_visa_light.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;&quot;>VISA</span>'">`,
+      visa_dark: `<img class="network-img" decoding="async" src="/assets/logos/net_visa_dark.svg" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;color:#1434CB;&quot;>VISA</span>'">`,
+      mastercard: `<img class="network-img" decoding="async" style="height:23px;" src="/assets/logos/net_mastercard.svg" alt="Mastercard" onerror="this.outerHTML='<span style=&quot;font-weight:700;font-size:13px;&quot;>Mastercard</span>'">`,
       amex: `<span class="network-pill" style="letter-spacing:0.8px;">AMEX</span>`,
       wallet: `<span class="network-pill">WALLET</span>`
     };
@@ -8181,7 +8191,7 @@
         ? `if(!this.dataset.tried){this.dataset.tried=1;this.src='${b.fallbackUrl}';}else{this.outerHTML='<span class=\\'${txtCls}\\'>${esc(b.name)}</span>';}`
         : `this.outerHTML='<span class=\\'${txtCls}\\'>${esc(b.name)}</span>';`;
       const wordmark = b.logoText ? `<span class="logo-wordmark">${esc(b.logoText)}</span>` : "";
-      return `<span class="${cls}"><img class="bank-logo-img" src="${b.logoUrl}" alt="${esc(b.name)}" onerror="${fb}" />${wordmark}</span>`;
+      return `<span class="${cls}"><img class="bank-logo-img" decoding="async" src="${b.logoUrl}" alt="${esc(b.name)}" onerror="${fb}" />${wordmark}</span>`;
     }
 
     function titaniumOverlayHTML() {
@@ -8465,6 +8475,8 @@
         return `
           <div
             class="pouch-mini-card${b.light ? " light-card" : ""}"
+            data-lift="${liftPx}"
+            data-scale="${scaleVal}"
             style="--card-lift:${liftPx}px; --card-scale:${scaleVal}; --card-boost-k:${boostK}; --metal-bg:${b.bg}; z-index:${z};"
           >
             ${titaniumOverlayHTML()}
@@ -8832,6 +8844,24 @@
         if (inp) { inp.focus(); inp.select(); }
       }
       if (detailCardId) renderDetailsModal();
+      scheduleWalletCardPrewarm();
+    }
+
+    let walletPrewarmTimer = null;
+    function scheduleWalletCardPrewarm() {
+      clearTimeout(walletPrewarmTimer);
+      if (cards.length === 0) return;
+      walletPrewarmTimer = setTimeout(() => {
+        const slots = stackTrack?.children;
+        if (!slots || !slots.length) return;
+        const limit = Math.min(6, slots.length);
+        for (let i = 0; i < limit; i++) {
+          slots[i].querySelectorAll("img").forEach(img => {
+            if (!img.complete) return;
+            img.decode?.().catch(() => {});
+          });
+        }
+      }, 220);
     }
 
     function clearPouchElementAnims() {
@@ -8957,19 +8987,29 @@
         );
       }
 
-      // Single batch layout read before scheduling animations
-      const targetRects = slots.map(slotEl => slotEl.getBoundingClientRect());
+      // Only measure slots near the active viewport to avoid 52-card layout thrash
+      const isHoriz = cardOrientation === "horizontal";
+      const scrollPos = isHoriz ? stackScroll.scrollLeft : stackScroll.scrollTop;
+      const viewStart = scrollPos - 140;
+      const viewEnd = scrollPos + (isHoriz ? vw : vh) + 140;
+      const nearIndices = [];
+      for (let i = 0; i < slots.length; i++) {
+        const c = slotCenters[i];
+        const half = (cachedCardH || 220) * 0.65;
+        if (i < 4 || (c !== undefined && (c + half) >= viewStart && (c - half) <= viewEnd)) {
+          nearIndices.push(i);
+        }
+      }
+      const targetRects = new Map();
+      for (const i of nearIndices) {
+        targetRects.set(i, slots[i].getBoundingClientRect());
+      }
 
-      slots.forEach((slotEl, i) => {
-        if (typeof slotEl.animate !== "function") return;
-        const targetRect = targetRects[i];
-        const nearViewport = i < 4 || (
-          targetRect.bottom > -120 &&
-          targetRect.top < vh + 120 &&
-          targetRect.right > -120 &&
-          targetRect.left < vw + 120
-        );
-        if (!nearViewport) return;
+      for (const i of nearIndices) {
+        const slotEl = slots[i];
+        if (typeof slotEl.animate !== "function") continue;
+        const targetRect = targetRects.get(i);
+        if (!targetRect) continue;
 
         const origin = originRects[i] || originRects[originRects.length - 1] || fallbackRect;
         const originCx = origin ? (origin.left + origin.width * 0.5) : cx;
@@ -9017,7 +9057,7 @@
               }
             );
           }
-          return;
+          continue;
         }
 
         if (wasVisibleInPouch) {
@@ -9048,7 +9088,7 @@
             }
           );
         }
-      });
+      }
     }
 
     function openWalletPouch() {
@@ -9075,28 +9115,34 @@
         return 84 + Math.round(t * liftSpan);
       });
 
-      syncTrackPadding();
-      cacheSlotGeometry();
+      if (slotCenters.length !== cards.length || !cachedClientW || cachedClientW !== stackScroll.clientWidth) {
+        syncTrackPadding();
+        cacheSlotGeometry();
+      }
       const targetSlot = stackTrack.children[activeIdx] || stackTrack.children[0];
       if (targetSlot) {
-        const prevBehavior = stackScroll.style.scrollBehavior;
-        stackScroll.style.scrollBehavior = "auto";
-        setCurrentScroll(slotTargetPos(targetSlot));
-        stackScroll.style.scrollBehavior = prevBehavior;
+        const targetScroll = slotTargetPos(targetSlot);
+        if (Math.abs(getCurrentScroll() - targetScroll) > 1) {
+          const prevBehavior = stackScroll.style.scrollBehavior;
+          stackScroll.style.scrollBehavior = "auto";
+          setCurrentScroll(targetScroll);
+          stackScroll.style.scrollBehavior = prevBehavior;
+        }
       }
       snapWalletPhysicsToRest();
       playPouchExpandCardsAnimation(originRects, fallbackRect, liftDeltas, TOTAL_MS);
 
       miniCards.forEach((el, idx) => {
-        const computedTx = getComputedStyle(el).transform;
-        const baseTx = computedTx && computedTx !== "none" ? computedTx : "translate3d(0px, 0px, 0px)";
+        const liftVal = parseFloat(el.dataset.lift || "0") || 0;
+        const scaleVal = parseFloat(el.dataset.scale || "1") || 1;
+        const baseTx = `translate3d(0px, ${(-liftVal).toFixed(2)}px, 0px) scale(${scaleVal.toFixed(4)})`;
         const lift = liftDeltas[idx] || 84;
         el.animate?.(
           [
             { offset: 0, opacity: 1, transform: baseTx, easing: "cubic-bezier(0.36, 0.04, 0.85, 0.65)" },
-            { offset: 0.25, opacity: 1, transform: `translate3d(0px, ${-lift}px, 0px) ${baseTx}`, easing: "linear" },
-            { offset: 0.33, opacity: 0, transform: `translate3d(0px, ${-(lift + 14)}px, 0px) ${baseTx}` },
-            { offset: 1, opacity: 0, transform: `translate3d(0px, ${-(lift + 14)}px, 0px) ${baseTx}` }
+            { offset: 0.25, opacity: 1, transform: `translate3d(0px, ${-(liftVal + lift).toFixed(2)}px, 0px) scale(${scaleVal.toFixed(4)})`, easing: "linear" },
+            { offset: 0.33, opacity: 0, transform: `translate3d(0px, ${-(liftVal + lift + 14).toFixed(2)}px, 0px) scale(${scaleVal.toFixed(4)})` },
+            { offset: 1, opacity: 0, transform: `translate3d(0px, ${-(liftVal + lift + 14).toFixed(2)}px, 0px) scale(${scaleVal.toFixed(4)})` }
           ],
           { duration: TOTAL_MS, fill: "forwards" }
         );
