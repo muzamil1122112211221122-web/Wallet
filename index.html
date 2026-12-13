@@ -910,6 +910,9 @@
     .auth-tabs.three-col {
       grid-template-columns: repeat(3, 1fr);
     }
+    .auth-tabs.six-col {
+      grid-template-columns: repeat(6, 1fr);
+    }
     .auth-tabs.sub-tabs {
       margin-bottom: 16px;
       background: rgba(255, 255, 255, 0.06);
@@ -934,11 +937,29 @@
     .auth-tabs.three-col .auth-tab-thumb {
       width: calc((100% - 12px) / 3);
     }
+    .auth-tabs.six-col .auth-tab-thumb {
+      width: calc((100% - 21px) / 6);
+    }
+    .auth-tabs.six-col .auth-tab {
+      min-height: 34px;
+      padding: 6px 2px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
     .auth-tabs[data-idx="1"] .auth-tab-thumb {
       transform: translateX(calc(100% + 3px));
     }
     .auth-tabs[data-idx="2"] .auth-tab-thumb {
       transform: translateX(calc(200% + 6px));
+    }
+    .auth-tabs[data-idx="3"] .auth-tab-thumb {
+      transform: translateX(calc(300% + 9px));
+    }
+    .auth-tabs[data-idx="4"] .auth-tab-thumb {
+      transform: translateX(calc(400% + 12px));
+    }
+    .auth-tabs[data-idx="5"] .auth-tab-thumb {
+      transform: translateX(calc(500% + 15px));
     }
     [data-theme="light"] .auth-tab-thumb {
       background: #ffffff;
@@ -1409,9 +1430,12 @@
     [data-theme="light"] .pin-key.ghost.is-pressed { background: rgba(0, 0, 0, 0.1); border-color: transparent; box-shadow: none; transform: scale(1.16); }
 
     .pattern-wrap {
+      --p-dot: 12px;
+      --p-ring: 7px;
+      --p-ripple: 28px;
       position: relative;
-      width: min(256px, 74vw);
-      height: min(256px, 74vw);
+      width: min(264px, 76vw);
+      height: min(264px, 76vw);
       margin: 2px auto 16px;
       border-radius: 22px;
       background: rgba(255, 255, 255, 0.05);
@@ -1420,6 +1444,12 @@
       user-select: none;
       transform: translateZ(0);
     }
+    .pattern-wrap[data-grid="3"] { --p-dot: 14px; --p-ring: 8px; --p-ripple: 32px; }
+    .pattern-wrap[data-grid="4"] { --p-dot: 12px; --p-ring: 7px; --p-ripple: 28px; }
+    .pattern-wrap[data-grid="5"] { --p-dot: 10px; --p-ring: 6px; --p-ripple: 24px; }
+    .pattern-wrap[data-grid="6"] { --p-dot: 9px; --p-ring: 5px; --p-ripple: 20px; width: min(276px, 78vw); height: min(276px, 78vw); }
+    .pattern-wrap[data-grid="7"] { --p-dot: 8px; --p-ring: 4.5px; --p-ripple: 18px; width: min(284px, 80vw); height: min(284px, 80vw); }
+    .pattern-wrap[data-grid="8"] { --p-dot: 7px; --p-ring: 4px; --p-ripple: 16px; width: min(288px, 82vw); height: min(288px, 82vw); }
     [data-theme="light"] .pattern-wrap {
       background: rgba(0, 0, 0, 0.04);
       border-color: rgba(0, 0, 0, 0.08);
@@ -1455,6 +1485,14 @@
       stroke-width: 10;
       stroke-linecap: round;
     }
+    .pattern-wrap[data-grid="5"] .pattern-seg-line { stroke-width: 9; }
+    .pattern-wrap[data-grid="5"] .pattern-trail { stroke-width: 8; }
+    .pattern-wrap[data-grid="6"] .pattern-seg-line { stroke-width: 7.5; }
+    .pattern-wrap[data-grid="6"] .pattern-trail { stroke-width: 6.5; }
+    .pattern-wrap[data-grid="7"] .pattern-seg-line { stroke-width: 6.5; }
+    .pattern-wrap[data-grid="7"] .pattern-trail { stroke-width: 5.5; }
+    .pattern-wrap[data-grid="8"] .pattern-seg-line { stroke-width: 5.5; }
+    .pattern-wrap[data-grid="8"] .pattern-trail { stroke-width: 4.5; }
     .pattern-wrap.is-err .pattern-seg-line {
       stroke: rgba(255, 69, 58, 0.88);
     }
@@ -1480,8 +1518,8 @@
     }
     .pattern-node {
       position: relative;
-      width: 52px;
-      height: 52px;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1490,8 +1528,8 @@
     .pattern-node::after {
       content: "";
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: var(--p-ripple);
+      height: var(--p-ripple);
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.45);
       opacity: 0;
@@ -1510,8 +1548,8 @@
       100% { opacity: 0; transform: scale(1.75); }
     }
     .pattern-dot {
-      width: 12px;
-      height: 12px;
+      width: var(--p-dot);
+      height: var(--p-dot);
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.32);
       will-change: transform;
@@ -1519,12 +1557,12 @@
     }
     .pattern-node.active .pattern-dot {
       background: #ffffff;
-      transform: scale(1.58);
-      box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.16);
+      transform: scale(1.52);
+      box-shadow: 0 0 0 var(--p-ring) rgba(255, 255, 255, 0.16);
     }
     .pattern-node.err .pattern-dot {
       background: #ff453a;
-      box-shadow: 0 0 0 8px rgba(255, 69, 58, 0.24);
+      box-shadow: 0 0 0 calc(var(--p-ring) + 1px) rgba(255, 69, 58, 0.24);
     }
     [data-theme="light"] .pattern-dot {
       background: rgba(0, 0, 0, 0.24);
@@ -1534,7 +1572,7 @@
     }
     [data-theme="light"] .pattern-node.active .pattern-dot {
       background: #1d1d1f;
-      box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 0 0 var(--p-ring) rgba(0, 0, 0, 0.12);
     }
 
     .lock-option-grid {
@@ -1961,7 +1999,7 @@
     [data-theme="light"] .pattern-dot { background: rgba(0, 0, 0, 0.22); }
     [data-theme="light"] .pattern-node.active .pattern-dot {
       background: #1d1d1f;
-      box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 0 0 var(--p-ring) rgba(0, 0, 0, 0.08);
     }
 
     /* Clean Inline Sound Toggle Row */
@@ -2053,17 +2091,28 @@
       .bg-swatch { height: 40px; border-radius: 10px; }
       .bg-option-card span { font-size: 10.5px; }
       .seg-option-btn { height: 40px; font-size: 13px; }
-      .wallet-color-grid { gap: 6px; }
-      .wallet-color-swatch { height: 38px; border-radius: 10px; }
+      .wallet-color-grid,
+      .wallet-texture-grid,
+      .wallet-design-grid { gap: 6px; }
+      .wallet-color-swatch,
+      .wallet-texture-swatch,
+      .wallet-design-swatch { height: 38px; border-radius: 10px; }
+      .wallet-color-btn span,
+      .wallet-texture-btn span,
+      .wallet-design-btn span { font-size: 10.5px; }
     }
 
-    /* Wallet Leather Color Picker */
-    .wallet-color-grid {
+    /* Wallet Leather Color, Texture & Design Pickers */
+    .wallet-color-grid,
+    .wallet-texture-grid,
+    .wallet-design-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
     }
-    .wallet-color-btn {
+    .wallet-color-btn,
+    .wallet-texture-btn,
+    .wallet-design-btn {
       position: relative;
       padding: 0;
       border: none;
@@ -2077,16 +2126,29 @@
       min-width: 0;
       transition: transform 0.2s var(--ease-apple), color 0.16s ease;
     }
-    .wallet-color-btn:active { transform: scale(0.95); }
-    .wallet-color-btn.selected { color: var(--text); }
-    .wallet-color-btn span {
+    .wallet-color-btn:active,
+    .wallet-texture-btn:active,
+    .wallet-design-btn:active { transform: scale(0.95); }
+    .wallet-color-btn.selected,
+    .wallet-texture-btn.selected,
+    .wallet-design-btn.selected { color: var(--text); }
+    .wallet-color-btn span,
+    .wallet-texture-btn span,
+    .wallet-design-btn span {
       font-size: 11px;
       font-weight: 600;
       line-height: 1.1;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
-    .wallet-color-btn.selected span { color: var(--accent); }
-    .wallet-color-swatch {
+    .wallet-color-btn.selected span,
+    .wallet-texture-btn.selected span,
+    .wallet-design-btn.selected span { color: var(--accent); }
+    .wallet-color-swatch,
+    .wallet-texture-swatch,
+    .wallet-design-swatch {
       width: 100%;
       height: 40px;
       border-radius: 11px;
@@ -2104,17 +2166,70 @@
       border: 1px dashed rgba(255, 255, 255, 0.24);
       pointer-events: none;
     }
-    [data-theme="light"] .wallet-color-swatch {
+    .wallet-texture-swatch::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .wallet-texture-swatch.tx-saffiano::before {
+      background-image:
+        repeating-linear-gradient(35deg, rgba(255,255,255,0.09) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(-55deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 5px);
+    }
+    .wallet-texture-swatch.tx-croc::before {
+      background-image: var(--pouch-tx-croc, none);
+      background-size: 148px 78px;
+      background-position: center;
+    }
+    .wallet-texture-swatch.tx-pebbled::before {
+      background-image: var(--pouch-tx-pebbled, none);
+      background-size: 86px 86px;
+      background-position: center;
+    }
+    .wallet-texture-swatch.tx-boxy::before {
+      background-image: var(--pouch-tx-boxy, none);
+      background-size: 72px 72px;
+      background-position: center;
+    }
+    .wallet-texture-swatch.tx-woven::before {
+      background-image:
+        linear-gradient(45deg, rgba(0,0,0,0.30) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0,0,0,0.30) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.12) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.12) 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+    }
+    [data-theme="light"] .wallet-color-swatch,
+    [data-theme="light"] .wallet-texture-swatch,
+    [data-theme="light"] .wallet-design-swatch {
       border-color: rgba(0, 0, 0, 0.12);
     }
-    .wallet-color-btn.selected .wallet-color-swatch {
+    .wallet-design-swatch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wallet-design-swatch svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .wallet-color-btn.selected .wallet-color-swatch,
+    .wallet-texture-btn.selected .wallet-texture-swatch,
+    .wallet-design-btn.selected .wallet-design-swatch {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
-    .wallet-color-btn .bg-swatch-check {
+    .wallet-color-btn .bg-swatch-check,
+    .wallet-texture-btn .bg-swatch-check,
+    .wallet-design-btn .bg-swatch-check {
       z-index: 2;
     }
-    .wallet-color-btn.selected .bg-swatch-check {
+    .wallet-color-btn.selected .bg-swatch-check,
+    .wallet-texture-btn.selected .bg-swatch-check,
+    .wallet-design-btn.selected .bg-swatch-check {
       opacity: 1;
       transform: scale(1);
     }
@@ -2395,6 +2510,21 @@
       --pouch-deboss: rgba(4, 8, 18, 0.68);
       --pouch-deboss-hi: rgba(178, 208, 255, 0.13);
     }
+    [data-wallet-color="black"] {
+      --pouch-rear-sheen: rgba(255, 255, 255, 0.10);
+      --pouch-rear-top: #23252a;
+      --pouch-rear-mid: #16171b;
+      --pouch-rear-bot: #0b0c0f;
+      --pouch-rear-border: rgba(255, 255, 255, 0.16);
+      --pouch-rear-inset: rgba(255, 255, 255, 0.20);
+      --pouch-rear-inset-light: rgba(255, 255, 255, 0.28);
+      --pouch-rear-stitch: rgba(220, 224, 232, 0.20);
+      --pouch-empty-top: rgba(255, 255, 255, 0.11);
+      --pouch-empty-bot: rgba(255, 255, 255, 0.04);
+      --pouch-empty-border: rgba(255, 255, 255, 0.18);
+      --pouch-deboss: rgba(0, 0, 0, 0.85);
+      --pouch-deboss-hi: rgba(255, 255, 255, 0.15);
+    }
     [data-wallet-color="red"] {
       --pouch-rear-sheen: rgba(232, 108, 122, 0.16);
       --pouch-rear-top: #561722;
@@ -2466,7 +2596,8 @@
         inset 0 -3px 8px rgba(3, 6, 14, 0.62);
     }
     .pouch-rear-leather::before,
-    .pouch-back-shell::before {
+    .pouch-back-shell::before,
+    .pouch-clasp-strap::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -2476,6 +2607,45 @@
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.18' numOctaves='2' seed='7' stitchTiles='stitch' result='n'/%3E%3CfeGaussianBlur in='n' stdDeviation='0.45' result='b'/%3E%3CfeDiffuseLighting in='b' lighting-color='%23c4daff' surfaceScale='0.95' diffuseConstant='0.92' result='d'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix in='d' type='saturate' values='0.15'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23l)'/%3E%3C/svg%3E");
       background-size: 110px 110px;
+    }
+    [data-wallet-texture="croc"] .pouch-rear-leather::before,
+    [data-wallet-texture="croc"] .pouch-back-shell::before {
+      opacity: 1;
+      mix-blend-mode: normal;
+      background-image: var(--pouch-tx-croc, none);
+      background-size: 100% auto;
+      background-position: center top;
+    }
+    [data-wallet-texture="croc"] .pouch-clasp-strap::before {
+      opacity: 1;
+      mix-blend-mode: normal;
+      background-image: var(--pouch-tx-croc, none);
+      background-size: 334px auto;
+      background-position: center top;
+    }
+    [data-wallet-texture="pebbled"] .pouch-rear-leather::before,
+    [data-wallet-texture="pebbled"] .pouch-back-shell::before,
+    [data-wallet-texture="pebbled"] .pouch-clasp-strap::before {
+      opacity: 1;
+      mix-blend-mode: normal;
+      background-image: var(--pouch-tx-pebbled, none);
+      background-size: 144px 144px;
+    }
+    [data-wallet-texture="boxy"] .pouch-rear-leather::before,
+    [data-wallet-texture="boxy"] .pouch-back-shell::before,
+    [data-wallet-texture="boxy"] .pouch-clasp-strap::before {
+      opacity: 1;
+      mix-blend-mode: normal;
+      background-image: var(--pouch-tx-boxy, none);
+      background-size: 144px 144px;
+    }
+    [data-wallet-texture="woven"] .pouch-rear-leather::before,
+    [data-wallet-texture="woven"] .pouch-back-shell::before,
+    [data-wallet-texture="woven"] .pouch-clasp-strap::before {
+      opacity: 0.72;
+      mix-blend-mode: normal;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Crect x='0' y='0' width='9' height='9' fill='rgba(255,255,255,0.05)'/%3E%3Crect x='9' y='9' width='9' height='9' fill='rgba(255,255,255,0.05)'/%3E%3Crect x='9' y='0' width='9' height='9' fill='rgba(0,0,0,0.20)'/%3E%3Crect x='0' y='9' width='9' height='9' fill='rgba(0,0,0,0.20)'/%3E%3Cpath d='M0 4.5H9M9 13.5H18M4.5 9V18M13.5 0V9' stroke='rgba(255,255,255,0.09)' stroke-width='1'/%3E%3Cpath d='M0 9H18M9 0V18' stroke='rgba(0,0,0,0.34)' stroke-width='0.9'/%3E%3C/svg%3E");
+      background-size: 18px 18px;
     }
     .pouch-rear-leather::after,
     .pouch-back-shell::after {
@@ -2620,8 +2790,60 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      opacity: 0.86;
+      opacity: 0.90;
       text-align: right;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .pouch-mini-card.light-card .pouch-mini-nick {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+      opacity: 0.84;
+    }
+    /* Luxury Card Pouch Peeks (Amex / Titanium / Royal) */
+    .pouch-mini-card.card-style-amex {
+      padding: 0;
+      overflow: hidden;
+    }
+    .pouch-amex-plate-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 4%;
+      transform: scale(1.018);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .pouch-amex-plate-tint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: color;
+      opacity: 0.72;
+      z-index: 2;
+    }
+    .pouch-mini-card.card-style-amex .titanium-brushed,
+    .pouch-mini-card.card-style-amex .titanium-grain {
+      opacity: 0;
+    }
+    .pouch-mini-card.card-style-titanium::after,
+    .pouch-mini-card.card-style-royal::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .pouch-mini-card.card-style-titanium.light-card::after {
+      border-color: rgba(20, 22, 26, 0.16);
+    }
+    .pouch-mini-card.card-style-royal::after {
+      border-color: rgba(232, 198, 120, 0.48);
+    }
+    .pouch-mini-card.card-style-royal.light-card::after {
+      border-color: rgba(74, 52, 12, 0.34);
     }
     .pouch-mini-title {
       position: relative;
@@ -2668,6 +2890,80 @@
       text-shadow: 0 1px 0 var(--pouch-deboss-hi);
       pointer-events: none;
       user-select: none;
+      transition: opacity 0.18s ease;
+    }
+    [data-wallet-design="chevron"] .pouch-deboss,
+    [data-wallet-design="tiered"] .pouch-deboss {
+      opacity: 0;
+    }
+    [data-wallet-design="diagonal"] .pouch-deboss {
+      left: auto;
+      right: 26px;
+      bottom: 16px;
+      transform: none;
+    }
+    [data-wallet-design="clasp"] .pouch-deboss {
+      bottom: 13px;
+    }
+
+    .pouch-clasp-strap {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 69%;
+      z-index: 10;
+      pointer-events: none;
+      border-radius: 0 0 28px 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 50% 0%, var(--pouch-rear-sheen) 0%, rgba(0, 0, 0, 0) 64%),
+        linear-gradient(180deg, var(--pouch-rear-top) 0%, var(--pouch-rear-mid) 56%, var(--pouch-rear-bot) 100%);
+      border: 1px solid var(--pouch-rear-border);
+      border-top: none;
+      box-shadow:
+        0 12px 24px -4px rgba(0, 0, 0, 0.72),
+        0 3px 8px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 var(--pouch-rear-inset),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.55);
+    }
+    [data-wallet-design="clasp"] .pouch-clasp-strap {
+      display: block;
+    }
+    .pouch-clasp-strap::after {
+      content: "";
+      position: absolute;
+      inset: 0 5px 5px 5px;
+      border-radius: 0 0 23px 23px;
+      border: 1px dashed var(--pouch-rear-stitch);
+      border-top: none;
+      pointer-events: none;
+    }
+    .pouch-clasp-stud {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      z-index: 2;
+      background: radial-gradient(circle at 34% 30%, var(--pouch-metal-0, #eef1f7) 0%, var(--pouch-metal-1, #9aa3b4) 55%, var(--pouch-metal-2, #4d5564) 100%);
+      border: 1px solid var(--pouch-metal-stroke, rgba(255, 255, 255, 0.42));
+      box-shadow:
+        0 3px 7px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+    }
+    .pouch-clasp-stud::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 34%, rgba(255, 255, 255, 0.55) 0%, rgba(0, 0, 0, 0.14) 72%, rgba(0, 0, 0, 0.35) 100%);
+      border: 0.75px solid rgba(0, 0, 0, 0.32);
     }
 
     .pouch-caption {
@@ -3366,6 +3662,229 @@
       100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
     }
 
+    /* Luxury Card Styles: Real American Express Centurion Plates, Precision Titanium, Royal Sovereign */
+    .card-face.card-style-amex {
+      padding: 0;
+    }
+    .card-face.card-style-amex .titanium-brushed,
+    .card-face.card-style-amex .titanium-grain {
+      opacity: 0;
+    }
+    .card-face.card-style-amex .titanium-sheen {
+      opacity: 0.55;
+      mix-blend-mode: screen;
+    }
+    .amex-plate-wrap {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .amex-plate-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.018);
+      transform-origin: center;
+    }
+    .amex-plate-tint {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: color;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .amex-front-shell {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+    }
+    .amex-chip-pos {
+      position: absolute;
+      left: 11.2%;
+      top: 37%;
+      display: flex;
+      align-items: center;
+    }
+    .amex-chip-pos .emv-svg {
+      width: clamp(33px, 9.6vw, 41px);
+      height: auto;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+    }
+    .amex-cid-pos {
+      position: absolute;
+      right: 8.6%;
+      top: 48.2%;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: clamp(11px, 3vw, 14px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.7px;
+      color: #efe4c8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92), 0 0 8px rgba(0, 0, 0, 0.75);
+    }
+    .light-card .amex-cid-pos {
+      color: #14161a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .amex-since-year {
+      position: absolute;
+      left: 74.2%;
+      top: 76.2%;
+      transform: translateX(-50%);
+      font-size: clamp(11.5px, 3.1vw, 14.5px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      color: #efe4c8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+    .light-card .amex-since-year {
+      color: #14161a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .amex-bottom-row {
+      position: absolute;
+      left: 8.6%;
+      right: 7.4%;
+      bottom: 8.2%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .amex-bottom-left {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .card-face .amex-card-num {
+      font-size: clamp(10.5px, 2.85vw, 12.5px);
+      font-weight: 600;
+      letter-spacing: 0.55px;
+      opacity: 0.92;
+      color: #efe4c8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+    }
+    .light-card.card-style-amex .amex-card-num {
+      color: #14161a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
+    .card-face .amex-card-holder {
+      font-size: clamp(10.5px, 2.9vw, 12.5px);
+      font-weight: 700;
+      letter-spacing: 1.05px;
+      opacity: 0.92;
+      color: #efe4c8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+    }
+    .light-card.card-style-amex .amex-card-holder {
+      color: #14161a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
+
+    /* Precision CNC Milled Titanium Cards */
+    .card-face.card-style-titanium .titanium-brushed {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px),
+        radial-gradient(125% 80% at 30% 0%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 48%, transparent 74%),
+        linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 45%, rgba(0,0,0,0.20) 100%);
+    }
+    .titanium-diamond-frame {
+      position: absolute;
+      inset: 7px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .light-card .titanium-diamond-frame {
+      border-color: rgba(20, 22, 26, 0.16);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.72);
+    }
+    .titanium-brand-etched {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .titanium-wordmark {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .light-card .titanium-wordmark {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.94), 0 -0.6px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    /* Royal Sovereign Reserve Cards */
+    .card-face.card-style-royal {
+      padding: 18px 22px;
+    }
+    .royal-head-center {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 1px 2px 0;
+    }
+    .royal-brand-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .royal-wordmark {
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #f3dfb0;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 240, 190, 0.22);
+    }
+    .light-card .royal-wordmark {
+      color: #2f2308;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 -0.5px 0 rgba(0, 0, 0, 0.2);
+    }
+    .royal-badge-seal {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .royal-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @media (max-width: 430px) {
+      .amex-chip-pos .emv-svg { width: 32px; height: auto; }
+      .amex-cid-pos { right: 8%; top: 47.8%; }
+      .amex-since-year { left: 74.2%; top: 75.8%; }
+      .amex-bottom-row { left: 8.2%; right: 7%; bottom: 7.8%; }
+    }
+
     /* Front Card Elements (Flush Laser-Etched on Titanium Face) */
     .card-layer {
       position: relative;
@@ -3984,6 +4503,36 @@
     .field input:focus, .field select:focus { background: var(--surface-3); }
     .field select option { background: var(--surface-1); color: var(--text); }
     .field select optgroup { background: var(--surface-1); color: var(--muted); font-weight: 600; }
+    .card-color-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      padding: 4px 2px 2px;
+    }
+    .card-color-dot {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s var(--ease-apple), box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    [data-theme="light"] .card-color-dot {
+      border-color: rgba(15, 23, 42, 0.20);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 2px 5px rgba(15, 23, 42, 0.14);
+    }
+    .card-color-dot:hover { transform: scale(1.08); }
+    .card-color-dot:active { transform: scale(0.94); }
+    .card-color-dot.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--accent);
+      transform: scale(1.06);
+    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .save-primary {
       width: 100%; margin-top: 6px; padding: 14px; border-radius: 13px;
@@ -4181,8 +4730,16 @@
                       <stop id="pouchHilite0" offset="0%" stop-color="rgba(130, 174, 246, 0.16)"/>
                       <stop id="pouchHilite1" offset="100%" stop-color="rgba(130, 174, 246, 0)"/>
                     </radialGradient>
+                    <linearGradient id="pouchMetalGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop id="pouchMetalStop0" offset="0%" stop-color="#e8ecf4"/>
+                      <stop id="pouchMetalStop1" offset="50%" stop-color="#9ca5b6"/>
+                      <stop id="pouchMetalStop2" offset="100%" stop-color="#565e6d"/>
+                    </linearGradient>
                     <clipPath id="pouchLipClip">
-                      <path d="M 0,10 L 102,10 C 122,10 133,34 167,34 C 201,34 212,10 232,10 L 334,10 L 334,142 A 32,32 0 0,1 302,174 L 32,174 A 32,32 0 0,1 0,142 Z"/>
+                      <path id="pouchLipClipPath" d="M 0,10 L 102,10 C 122,10 133,34 167,34 C 201,34 212,10 232,10 L 334,10 L 334,142 A 32,32 0 0,1 302,174 L 32,174 A 32,32 0 0,1 0,142 Z"/>
+                    </clipPath>
+                    <clipPath id="pouchLayer2Clip">
+                      <path id="pouchLayer2ClipPath" d="M 0,174 L 334,174 Z"/>
                     </clipPath>
                     <filter id="pouchLeatherRelief" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
                       <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="11" stitchTiles="stitch" result="pnoise"/>
@@ -4192,16 +4749,54 @@
                       </feDiffuseLighting>
                       <feColorMatrix in="plit" type="saturate" values="0.14"/>
                     </filter>
+                    <filter id="pouchPebbledRelief" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.34" numOctaves="3" seed="19" stitchTiles="stitch" result="pbnoise"/>
+                      <feGaussianBlur in="pbnoise" stdDeviation="0.35" result="pbsoft"/>
+                      <feDiffuseLighting id="pouchPebbledLight" in="pbsoft" lighting-color="#ffffff" surfaceScale="1.95" diffuseConstant="1.08" result="pblit">
+                        <feDistantLight azimuth="225" elevation="48"/>
+                      </feDiffuseLighting>
+                      <feColorMatrix in="pblit" type="saturate" values="0.06"/>
+                    </filter>
                     <pattern id="pouchSaffianoSheen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
                       <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(180,210,255,0.045)" stroke-width="0.9"/>
                       <line x1="0" y1="0" x2="8" y2="0" stroke="rgba(4,8,18,0.055)" stroke-width="0.9"/>
+                    </pattern>
+                    <pattern id="pouchCrocPattern" width="334" height="176" patternUnits="userSpaceOnUse">
+                      <image id="pouchCrocImg" x="0" y="0" width="334" height="176" preserveAspectRatio="none"/>
+                    </pattern>
+                    <pattern id="pouchPebbledPattern" width="144" height="144" patternUnits="userSpaceOnUse">
+                      <image id="pouchPebbledImg" x="0" y="0" width="144" height="144" preserveAspectRatio="none"/>
+                    </pattern>
+                    <pattern id="pouchBoxyPattern" width="144" height="144" patternUnits="userSpaceOnUse">
+                      <image id="pouchBoxyImg" x="0" y="0" width="144" height="144" preserveAspectRatio="none"/>
+                    </pattern>
+                    <pattern id="pouchWovenPattern" width="18" height="18" patternUnits="userSpaceOnUse">
+                      <rect x="0" y="0" width="9" height="9" fill="rgba(255,255,255,0.055)"/>
+                      <rect x="9" y="9" width="9" height="9" fill="rgba(255,255,255,0.055)"/>
+                      <rect x="9" y="0" width="9" height="9" fill="rgba(0,0,0,0.22)"/>
+                      <rect x="0" y="9" width="9" height="9" fill="rgba(0,0,0,0.22)"/>
+                      <path d="M 0,4.5 L 9,4.5 M 9,13.5 L 18,13.5 M 4.5,9 L 4.5,18 M 13.5,0 L 13.5,9" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+                      <path d="M 0,9 L 18,9 M 9,0 L 9,18" stroke="rgba(0,0,0,0.34)" stroke-width="0.9"/>
                     </pattern>
                   </defs>
                   <g clip-path="url(#pouchLipClip)" style="isolation: isolate;">
                     <rect width="334" height="174" fill="url(#pouchLeatherGrad)"/>
                     <rect width="334" height="174" fill="url(#pouchLeatherHighlight)"/>
-                    <rect width="334" height="174" fill="url(#pouchSaffianoSheen)"/>
-                    <rect class="pouch-svg-relief" width="334" height="174" filter="url(#pouchLeatherRelief)" opacity="0.22" style="mix-blend-mode: soft-light;"/>
+                    <rect id="pouchTextureRect" width="334" height="174" fill="url(#pouchSaffianoSheen)"/>
+                    <rect id="pouchReliefRect" class="pouch-svg-relief" width="334" height="174" filter="url(#pouchLeatherRelief)" opacity="0.22" style="mix-blend-mode: soft-light;"/>
+                    <g id="pouchLayer2Group" style="display:none;">
+                      <g clip-path="url(#pouchLayer2Clip)">
+                        <rect width="334" height="174" fill="url(#pouchLeatherGrad)"/>
+                        <rect width="334" height="174" fill="url(#pouchLeatherHighlight)"/>
+                        <rect id="pouchLayer2TextureRect" width="334" height="174" fill="url(#pouchSaffianoSheen)"/>
+                        <rect width="334" height="174" fill="rgba(0,0,0,0.08)"/>
+                      </g>
+                      <path id="pouchLayer2ShadowPath" d="" fill="none" stroke="rgba(2, 4, 10, 0.72)" stroke-width="3.2"/>
+                      <path id="pouchLayer2RimPath" d="" fill="none" stroke="rgba(196, 222, 255, 0.34)" stroke-width="1.2"/>
+                      <path id="pouchLayer2StitchShadowPath" d="" fill="none" stroke="rgba(3, 6, 14, 0.58)" stroke-width="1.35" stroke-dasharray="3.2 3.6"/>
+                      <path id="pouchLayer2StitchThreadPath" d="" fill="none" stroke="rgba(186, 212, 252, 0.28)" stroke-width="1.05" stroke-dasharray="3.2 3.6"/>
+                    </g>
+                    <g id="pouchDesignHardware"></g>
                   </g>
                   <path id="pouchLipShadowPath" d="M 0,12 L 102,12 C 122,12 133,36 167,36 C 201,36 212,12 232,12 L 334,12" fill="none" stroke="rgba(4, 8, 18, 0.56)" stroke-width="2.2"/>
                   <path id="pouchLipRimPath" d="M 0,10.5 L 102,10.5 C 122,10.5 133,34.5 167,34.5 C 201,34.5 212,10.5 232,10.5 L 334,10.5" fill="none" stroke="rgba(196, 222, 255, 0.34)" stroke-width="1.35"/>
@@ -4210,6 +4805,7 @@
                 </svg>
                 <span class="pouch-deboss">BLINGA</span>
               </div>
+              <div class="pouch-clasp-strap" aria-hidden="true"><span class="pouch-clasp-stud"></span></div>
             </div>
           </div>
         </div>
@@ -4328,13 +4924,17 @@
             <option value="mashreq">Mashreq Neo PK (Visa)</option>
             <option value="raast">Raast ID Wallet</option>
           </optgroup>
+          <optgroup label="American Express">
+            <option value="amex_centurion">Black Card American Express</option>
+            <option value="amex">Titanium American Express</option>
+            <option value="amex_gold">Yellow American Express</option>
+          </optgroup>
           <optgroup label="International &amp; Digital Banks">
             <option value="wise">Wise (Visa)</option>
             <option value="payoneer">Payoneer (Mastercard)</option>
             <option value="revolut">Revolut (Visa)</option>
             <option value="paypal">PayPal (Mastercard)</option>
             <option value="chase">Chase (Visa)</option>
-            <option value="amex">American Express (Amex)</option>
             <option value="hsbc">HSBC (Visa)</option>
             <option value="citi">Citibank (Mastercard)</option>
             <option value="barclays">Barclays (Visa)</option>
@@ -4345,13 +4945,22 @@
             <option value="adcb">ADCB (Visa)</option>
             <option value="alrajhi">Al Rajhi Bank (Visa)</option>
           </optgroup>
-          <optgroup label="Titanium &amp; Custom">
+          <optgroup label="Titanium &amp; Royal Cards">
             <option value="custom">Natural Titanium Card</option>
             <option value="titanium_black">Black Titanium Card</option>
             <option value="titanium_gold">Desert Titanium Card</option>
             <option value="titanium_blue">Blue Titanium Card</option>
+            <option value="titanium_rose">Rose Titanium Card</option>
+            <option value="royal_sovereign">Royal Sovereign (Black &amp; Gold)</option>
+            <option value="royal_gold">Royal Sovereign (24K Gold)</option>
+            <option value="royal_emerald">Royal Emerald Reserve</option>
           </optgroup>
         </select>
+      </div>
+      <div class="field" id="fColorField" style="display:none;">
+        <label>Card Color <span id="fColorLabel" style="color:var(--text);font-weight:600;margin-left:4px;">Bank Default</span></label>
+        <input id="fColor" type="hidden" value="" />
+        <div class="card-color-row" id="fColorRow"></div>
       </div>
       <div class="field">
         <label>Card Name (Nickname)</label>
@@ -4833,269 +5442,496 @@
 
     const BANKS = {
       meezan: {
-        name: "Meezan Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#9da3ae",
-        bg: "linear-gradient(180deg, #f3f5f8 0%, #e5e8ee 52%, #d2d7e0 100%)",
+        name: "Meezan Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#9ea8b8",
+        bg: "linear-gradient(180deg, #ffffff 0%, #f1f5f9 54%, #dde4ee 100%)",
         logoUrl: "/assets/logos/meezan.png"
       },
       jazzcash: {
-        name: "JazzCash", network: "wallet", light: false, bareLogo: false, edge: "#16171a",
-        bg: "linear-gradient(180deg, #2a2427 0%, #1c181a 52%, #110f11 100%)",
+        name: "JazzCash", network: "wallet", light: false, bareLogo: false, edge: "#36030a",
+        bg: "linear-gradient(180deg, #bf1930 0%, #870e20 54%, #4d0510 100%)",
         logoUrl: "/assets/logos/jazzcash.png"
       },
       easypaisa: {
-        name: "easypaisa", network: "wallet", light: false, bareLogo: false, edge: "#0c1813",
-        bg: "linear-gradient(180deg, #1f2e28 0%, #141f1b 52%, #0c1411 100%)",
+        name: "easypaisa", network: "wallet", light: false, bareLogo: false, edge: "#032615",
+        bg: "linear-gradient(180deg, #139457 0%, #0b663b 54%, #053b21 100%)",
         logoUrl: "/assets/logos/easypaisa.png"
       },
       sadapay: {
-        name: "SadaPay", network: "mastercard", light: true, bareLogo: true, edge: "#98aba7",
-        bg: "linear-gradient(180deg, #eff4f3 0%, #dee8e6 52%, #cad8d5 100%)",
+        name: "SadaPay", network: "mastercard", light: true, bareLogo: true, edge: "#95b3ac",
+        bg: "linear-gradient(180deg, #f6fbfa 0%, #e5f3f0 54%, #cde3de 100%)",
         logoUrl: "/assets/logos/sadapay.png"
       },
       nayapay: {
-        name: "NayaPay", network: "visa_light", light: false, bareLogo: false, edge: "#1e1714",
-        bg: "linear-gradient(180deg, #322823 0%, #201916 52%, #130f0d 100%)",
+        name: "NayaPay", network: "visa_light", light: false, bareLogo: false, edge: "#4f1704",
+        bg: "linear-gradient(180deg, #eb5e28 0%, #bd4314 54%, #732406 100%)",
         logoUrl: "/assets/logos/nayapay.svg"
       },
       hbl: {
-        name: "HBL", network: "visa_light", light: false, bareLogo: false, edge: "#0d1a19",
-        bg: "linear-gradient(180deg, #1c2c2b 0%, #121d1c 52%, #0b1312 100%)",
+        name: "HBL", network: "visa_light", light: false, bareLogo: false, edge: "#01211b",
+        bg: "linear-gradient(180deg, #0b826a 0%, #065948 54%, #03332a 100%)",
         logoUrl: "/assets/logos/hbl.png"
       },
       ubl: {
-        name: "UBL", network: "visa_light", light: false, bareLogo: false, edge: "#141820",
-        bg: "linear-gradient(180deg, #222938 0%, #151a24 52%, #0d1017 100%)",
+        name: "UBL", network: "visa_light", light: false, bareLogo: false, edge: "#04183b",
+        bg: "linear-gradient(180deg, #1565d1 0%, #0c4596 54%, #062559 100%)",
         logoUrl: "/assets/logos/ubl.png"
       },
       alfalah: {
-        name: "Bank Alfalah", network: "visa_light", light: false, bareLogo: false, edge: "#201416",
-        bg: "linear-gradient(180deg, #311d21 0%, #1f1215 52%, #120a0c 100%)",
+        name: "Bank Alfalah", network: "visa_light", light: false, bareLogo: false, edge: "#380308",
+        bg: "linear-gradient(180deg, #c71c2e 0%, #91111e 54%, #52060e 100%)",
         logoUrl: "/assets/logos/alfalah.png"
       },
       mcb: {
-        name: "MCB Bank", network: "visa_light", light: false, bareLogo: false, edge: "#0f1c16",
-        bg: "linear-gradient(180deg, #1b3126 0%, #12211a 52%, #0a140f 100%)",
+        name: "MCB Bank", network: "visa_light", light: false, bareLogo: false, edge: "#032111",
+        bg: "linear-gradient(180deg, #158249 0%, #0d5932 54%, #05331b 100%)",
         logoUrl: "/assets/logos/mcb.svg"
       },
       abl: {
-        name: "Allied Bank", network: "visa_light", light: false, bareLogo: false, edge: "#131926",
-        bg: "linear-gradient(180deg, #1e2a3f 0%, #141c2b 52%, #0b101a 100%)",
+        name: "Allied Bank", network: "visa_light", light: false, bareLogo: false, edge: "#041636",
+        bg: "linear-gradient(180deg, #1a61c9 0%, #10428f 54%, #072454 100%)",
         logoUrl: "/assets/logos/abl.svg"
       },
       faysal: {
-        name: "Faysal Bank", network: "mastercard", light: false, bareLogo: false, edge: "#141c24",
-        bg: "linear-gradient(180deg, #1c2d3c 0%, #121e29 52%, #0b1219 100%)",
+        name: "Faysal Bank", network: "mastercard", light: false, bareLogo: false, edge: "#021d30",
+        bg: "linear-gradient(180deg, #0f74b5 0%, #095180 54%, #042d4a 100%)",
         logoUrl: "/assets/logos/faysal.svg"
       },
       askari: {
-        name: "Askari Bank", network: "visa_light", light: false, bareLogo: false, edge: "#161b26",
-        bg: "linear-gradient(180deg, #232c3d 0%, #171d29 52%, #0e121a 100%)",
+        name: "Askari Bank", network: "visa_light", light: false, bareLogo: false, edge: "#050e21",
+        bg: "linear-gradient(180deg, #1f4382 0%, #132c59 54%, #081733 100%)",
         logoUrl: "/assets/logos/askari.svg"
       },
       bop: {
-        name: "Bank of Punjab", network: "mastercard", light: false, bareLogo: false, edge: "#1c1812",
-        bg: "linear-gradient(180deg, #2e261c 0%, #1e1912 52%, #120f0b 100%)",
+        name: "Bank of Punjab", network: "mastercard", light: false, bareLogo: false, edge: "#2b1a03",
+        bg: "linear-gradient(180deg, #a87424 0%, #784f12 54%, #452b06 100%)",
         logoUrl: "/assets/logos/bop.png"
       },
       scb: {
-        name: "Standard Chartered", network: "visa_light", light: false, bareLogo: false, edge: "#0f1c20",
-        bg: "linear-gradient(180deg, #173038 0%, #0f2026 52%, #081317 100%)",
+        name: "Standard Chartered", network: "visa_light", light: false, bareLogo: false, edge: "#022030",
+        bg: "linear-gradient(180deg, #0c7db0 0%, #07577d 54%, #03314a 100%)",
         logoUrl: "/assets/logos/scb.svg"
       },
       habibmetro: {
-        name: "HabibMetro", network: "visa_light", light: false, bareLogo: false, edge: "#141c18",
-        bg: "linear-gradient(180deg, #1d2d25 0%, #131e19 52%, #0b120f 100%)",
+        name: "HabibMetro", network: "visa_dark", light: true, bareLogo: false, edge: "#9ba6b5",
+        bg: "linear-gradient(180deg, #f8fafc 0%, #e8edf3 54%, #d3dbe6 100%)",
         logoUrl: "/assets/logos/habibmetro.svg"
       },
       alhabib: {
-        name: "Bank AL Habib", network: "visa_light", light: false, bareLogo: false, edge: "#101b14",
-        bg: "linear-gradient(180deg, #1a2d21 0%, #111e16 52%, #0a120d 100%)",
+        name: "Bank AL Habib", network: "visa_light", light: false, bareLogo: false, edge: "#021a0b",
+        bg: "linear-gradient(180deg, #117339 0%, #0a4d25 54%, #042913 100%)",
         logoUrl: "/assets/logos/alhabib.svg"
       },
       jsbank: {
-        name: "JS Bank", network: "mastercard", light: false, bareLogo: false, edge: "#181822",
-        bg: "linear-gradient(180deg, #262638 0%, #191926 52%, #0f0f17 100%)",
+        name: "JS Bank", network: "mastercard", light: false, bareLogo: false, edge: "#071136",
+        bg: "linear-gradient(180deg, #2950c7 0%, #1a368f 54%, #0d1d54 100%)",
         logoUrl: "/assets/logos/jsbank.png"
       },
       dubaiislamic: {
-        name: "Dubai Islamic", network: "visa_light", light: false, bareLogo: false, edge: "#121d1a",
-        bg: "linear-gradient(180deg, #1b312b 0%, #12211d 52%, #0b1411 100%)",
+        name: "Dubai Islamic", network: "visa_dark", light: true, bareLogo: false, edge: "#94b0a1",
+        bg: "linear-gradient(180deg, #f7fbf9 0%, #e5f0ea 54%, #cde0d6 100%)",
         logoUrl: "/assets/logos/dubaiislamic.png"
       },
       nbp: {
-        name: "National Bank", network: "mastercard", light: false, bareLogo: false, edge: "#101c15",
-        bg: "linear-gradient(180deg, #182e21 0%, #101f16 52%, #09130d 100%)",
+        name: "National Bank", network: "mastercard", light: false, bareLogo: false, edge: "#031f0f",
+        bg: "linear-gradient(180deg, #147d45 0%, #0c542d 54%, #053018 100%)",
         logoUrl: "/assets/logos/nbp.png"
       },
       soneri: {
-        name: "Soneri Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#b5a684",
-        bg: "linear-gradient(180deg, #f5f0e4 0%, #e7dec8 52%, #d4c8aa 100%)",
+        name: "Soneri Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#b5a27a",
+        bg: "linear-gradient(180deg, #fcf7eb 0%, #f0e5cb 54%, #decba4 100%)",
         logoUrl: "/assets/logos/soneri.png"
       },
       albaraka: {
-        name: "Al Baraka Bank", network: "mastercard", light: false, bareLogo: false, edge: "#241913",
-        bg: "linear-gradient(180deg, #36241b 0%, #241812 52%, #150e0a 100%)",
+        name: "Al Baraka Bank", network: "mastercard", light: false, bareLogo: false, edge: "#331104",
+        bg: "linear-gradient(180deg, #bd5223 0%, #873714 54%, #4d1c08 100%)",
         logoUrl: "/assets/logos/albaraka.svg"
       },
       samba: {
-        name: "Samba Bank", network: "visa_light", light: false, bareLogo: true, edge: "#1c1524",
-        bg: "linear-gradient(180deg, #2d203a 0%, #1e1527 52%, #120c18 100%)",
+        name: "Samba Bank", network: "visa_light", light: false, bareLogo: true, edge: "#1b062e",
+        bg: "linear-gradient(180deg, #732ea8 0%, #4e1b78 54%, #2b0c45 100%)",
         logoUrl: "/assets/logos/samba.png"
       },
       silkbank: {
-        name: "Silkbank", network: "visa_light", light: false, bareLogo: false, edge: "#24131c",
-        bg: "linear-gradient(180deg, #371d2b 0%, #24131c 52%, #160b11 100%)",
+        name: "Silkbank", network: "visa_light", light: false, bareLogo: false, edge: "#040406",
+        bg: "linear-gradient(180deg, #1e1f26 0%, #101116 54%, #060609 100%)",
         logoUrl: "/assets/logos/silkbank.png"
       },
       summit: {
-        name: "Bank Makramah", network: "visa_light", light: false, bareLogo: false, edge: "#161a24",
-        bg: "linear-gradient(180deg, #232a3a 0%, #171c27 52%, #0e1118 100%)",
+        name: "Bank Makramah", network: "visa_light", light: false, bareLogo: false, edge: "#061326",
+        bg: "linear-gradient(180deg, #255b9e 0%, #173d6e 54%, #0b213d 100%)",
         logoUrl: "/assets/logos/summit.jpg"
       },
       bok: {
-        name: "Bank of Khyber", network: "visa_light", light: false, bareLogo: false, edge: "#121b18",
-        bg: "linear-gradient(180deg, #1b2c27 0%, #121d1a 52%, #0b1210 100%)",
+        name: "Bank of Khyber", network: "visa_light", light: false, bareLogo: false, edge: "#031a12",
+        bg: "linear-gradient(180deg, #157054 0%, #0d4a37 54%, #05291e 100%)",
         logoUrl: "/assets/logos/bok.png"
       },
       sindhbank: {
-        name: "Sindh Bank", network: "mastercard", light: false, bareLogo: false, edge: "#201715",
-        bg: "linear-gradient(180deg, #30221f 0%, #201715 52%, #130d0c 100%)",
+        name: "Sindh Bank", network: "mastercard", light: false, bareLogo: false, edge: "#300904",
+        bg: "linear-gradient(180deg, #b83725 0%, #822316 54%, #4a1109 100%)",
         logoUrl: "/assets/logos/sindhbank.png"
       },
       firstwomen: {
-        name: "First Women Bank", network: "visa_light", light: false, bareLogo: false, edge: "#241621",
-        bg: "linear-gradient(180deg, #382133 0%, #251622 52%, #160d14 100%)",
+        name: "First Women Bank", network: "visa_light", light: false, bareLogo: false, edge: "#29041b",
+        bg: "linear-gradient(180deg, #a32474 0%, #731550 54%, #40082b 100%)",
         logoUrl: "/assets/logos/firstwomen.png"
       },
       zindigi: {
-        name: "Zindigi", network: "mastercard", light: false, bareLogo: false, edge: "#151a24",
-        bg: "linear-gradient(180deg, #1f293b 0%, #141b27 52%, #0c1018 100%)",
+        name: "Zindigi", network: "mastercard", light: false, bareLogo: false, edge: "#090f33",
+        bg: "linear-gradient(180deg, #3148bf 0%, #1f3087 54%, #101a4f 100%)",
         logoUrl: "/assets/logos/zindigi.webp"
       },
       upaisa: {
-        name: "UPaisa", network: "wallet", light: false, bareLogo: false, edge: "#241811",
-        bg: "linear-gradient(180deg, #382419 0%, #251811 52%, #160e0a 100%)",
+        name: "UPaisa", network: "wallet", light: false, bareLogo: false, edge: "#451802",
+        bg: "linear-gradient(180deg, #e6661a 0%, #ad470c 54%, #662604 100%)",
         logoUrl: "/assets/logos/upaisa.jpg"
       },
       konnect: {
-        name: "HBL Konnect", network: "wallet", light: false, bareLogo: false, edge: "#0f1c19",
-        bg: "linear-gradient(180deg, #182e29 0%, #101f1b 52%, #091310 100%)",
+        name: "HBL Konnect", network: "wallet", light: false, bareLogo: false, edge: "#02241e",
+        bg: "linear-gradient(180deg, #0f8772 0%, #095c4d 54%, #04362d 100%)",
         logoUrl: "/assets/logos/konnect.png",
         logoText: "Konnect"
       },
       alfapay: {
-        name: "AlfaPay", network: "wallet", light: false, bareLogo: false, edge: "#261316",
-        bg: "linear-gradient(180deg, #3b1c21 0%, #271316 52%, #170b0d 100%)",
+        name: "AlfaPay", network: "wallet", light: false, bareLogo: false, edge: "#380308",
+        bg: "linear-gradient(180deg, #cc1f30 0%, #94111e 54%, #54060d 100%)",
         logoUrl: "/assets/logos/alfapay.jpg",
         logoText: "AlfaPay"
       },
       mashreq: {
-        name: "Mashreq Neo", network: "visa_light", light: false, bareLogo: false, edge: "#241612",
-        bg: "linear-gradient(180deg, #38221b 0%, #261712 52%, #170e0b 100%)",
+        name: "Mashreq Neo", network: "visa_light", light: false, bareLogo: false, edge: "#401103",
+        bg: "linear-gradient(180deg, #de531f 0%, #a13710 54%, #611d06 100%)",
         logoUrl: "/assets/logos/mashreq.png"
       },
       raast: {
-        name: "Raast ID", network: "wallet", light: true, bareLogo: true, edge: "#95aba1",
-        bg: "linear-gradient(180deg, #edf4f0 0%, #dae8e0 52%, #c5d9ce 100%)",
+        name: "Raast ID", network: "wallet", light: true, bareLogo: true, edge: "#90ae9e",
+        bg: "linear-gradient(180deg, #f3faf6 0%, #e1f0e8 54%, #c7e0d3 100%)",
         logoUrl: "/assets/logos/raast.svg"
       },
       wise: {
-        name: "Wise", network: "visa_dark", light: true, bareLogo: true, edge: "#98ad9f",
-        bg: "linear-gradient(180deg, #edf5ef 0%, #d8e7dc 52%, #c3d9c9 100%)",
+        name: "Wise", network: "visa_dark", light: true, bareLogo: true, edge: "#8cb57e",
+        bg: "linear-gradient(180deg, #f0fbe9 0%, #d8f2ce 54%, #bbe4ad 100%)",
         logoUrl: "/assets/logos/wise.svg"
       },
       payoneer: {
-        name: "Payoneer", network: "mastercard", light: false, bareLogo: false, edge: "#231d19",
-        bg: "linear-gradient(180deg, #2f2824 0%, #1d1916 52%, #120f0d 100%)",
+        name: "Payoneer", network: "mastercard", light: true, bareLogo: false, edge: "#b5aeaa",
+        bg: "linear-gradient(180deg, #ffffff 0%, #f4f2f1 54%, #e5e0dd 100%)",
         logoUrl: "/assets/logos/payoneer.png"
       },
       revolut: {
-        name: "Revolut", network: "visa_light", light: false, bareLogo: false, edge: "#161821",
-        bg: "linear-gradient(180deg, #222634 0%, #161923 52%, #0d0f15 100%)",
+        name: "Revolut", network: "visa_light", light: false, bareLogo: false, edge: "#070e2b",
+        bg: "linear-gradient(180deg, #2b46a8 0%, #1b2e75 54%, #0c1742 100%)",
         logoUrl: "/assets/logos/revolut.svg"
       },
       paypal: {
-        name: "PayPal", network: "mastercard", light: false, bareLogo: false, edge: "#121a29",
-        bg: "linear-gradient(180deg, #1b2840 0%, #121b2b 52%, #0b101a 100%)",
+        name: "PayPal", network: "mastercard", light: false, bareLogo: false, edge: "#02183b",
+        bg: "linear-gradient(180deg, #1168d9 0%, #0a4799 54%, #042759 100%)",
         logoUrl: "/assets/logos/paypal.svg"
       },
       chase: {
-        name: "Chase", network: "visa_light", light: false, bareLogo: false, edge: "#101a28",
-        bg: "linear-gradient(180deg, #192940 0%, #111c2c 52%, #0a101a 100%)",
+        name: "Chase", network: "visa_light", light: false, bareLogo: false, edge: "#031636",
+        bg: "linear-gradient(180deg, #1763d1 0%, #0e4494 54%, #062454 100%)",
         logoUrl: "/assets/logos/chase.svg"
       },
       amex: {
-        name: "American Express", network: "amex", light: false, bareLogo: true, edge: "#181d22",
-        bg: "linear-gradient(180deg, #2b333c 0%, #1d2329 52%, #111519 100%)",
+        name: "Titanium American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: true, bareLogo: true, edge: "#959ca8",
+        bg: "linear-gradient(180deg, #f3f5f8 0%, #dfe3e9 50%, #c4cbd4 100%)",
+        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
+        logoUrl: "/assets/logos/amex.svg"
+      },
+      amex_centurion: {
+        name: "Black Card American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: false, bareLogo: true, edge: "#040507",
+        bg: "linear-gradient(180deg, #1b1c20 0%, #0d0e11 52%, #050507 100%)",
+        plateUrl: "/src/assets/images/amex_black_botanical_plate_1797191744949.jpg",
+        logoUrl: "/assets/logos/amex.svg"
+      },
+      amex_gold: {
+        name: "Yellow American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: true, bareLogo: true, edge: "#9a7a33",
+        bg: "linear-gradient(180deg, #f7e6b7 0%, #e3c57f 52%, #be9846 100%)",
+        plateUrl: "/src/assets/images/amex_gold_plate_1797191744529.jpg",
+        logoUrl: "/assets/logos/amex.svg"
+      },
+      amex_rosegold: {
+        name: "Yellow American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: true, bareLogo: true, edge: "#a47467",
+        bg: "linear-gradient(180deg, #f6dcd4 0%, #e4b7aa 52%, #c58f80 100%)",
+        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
+        plateTint: "linear-gradient(180deg, #f6dcd4 0%, #e4b7aa 52%, #c58f80 100%)",
+        logoUrl: "/assets/logos/amex.svg"
+      },
+      amex_blue: {
+        name: "Titanium American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: false, bareLogo: true, edge: "#041638",
+        bg: "linear-gradient(180deg, #1b65d1 0%, #0e4394 52%, #06214f 100%)",
+        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
+        plateTint: "linear-gradient(180deg, #1b65d1 0%, #0e4394 52%, #06214f 100%)",
+        logoUrl: "/assets/logos/amex.svg"
+      },
+      amex_green: {
+        name: "Titanium American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: false, bareLogo: true, edge: "#022113",
+        bg: "linear-gradient(180deg, #128752 0%, #095935 52%, #042e1b 100%)",
+        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
+        plateTint: "linear-gradient(180deg, #128752 0%, #095935 52%, #042e1b 100%)",
         logoUrl: "/assets/logos/amex.svg"
       },
       hsbc: {
-        name: "HSBC", network: "visa_dark", light: true, bareLogo: true, edge: "#a9acb2",
-        bg: "linear-gradient(180deg, #f4f5f7 0%, #e4e6eb 52%, #d1d4dc 100%)",
+        name: "HSBC", network: "visa_dark", light: true, bareLogo: true, edge: "#a6abb6",
+        bg: "linear-gradient(180deg, #ffffff 0%, #f0f2f6 54%, #dce0e8 100%)",
         logoUrl: "/assets/logos/hsbc.svg"
       },
       citi: {
-        name: "Citibank", network: "mastercard", light: false, bareLogo: false, edge: "#131b26",
-        bg: "linear-gradient(180deg, #1d2b3d 0%, #131d29 52%, #0b1119 100%)",
+        name: "Citibank", network: "mastercard", light: false, bareLogo: false, edge: "#031733",
+        bg: "linear-gradient(180deg, #1566bf 0%, #0c4587 54%, #05254d 100%)",
         logoUrl: "/assets/logos/citi.svg"
       },
       barclays: {
-        name: "Barclays", network: "visa_light", light: false, bareLogo: false, edge: "#101b24",
-        bg: "linear-gradient(180deg, #172b3a 0%, #101d28 52%, #091118 100%)",
+        name: "Barclays", network: "visa_light", light: false, bareLogo: false, edge: "#022138",
+        bg: "linear-gradient(180deg, #0c82cf 0%, #075b94 54%, #033457 100%)",
         logoUrl: "/assets/logos/barclays.png"
       },
       monzo: {
-        name: "Monzo", network: "mastercard", light: false, bareLogo: false, edge: "#241518",
-        bg: "linear-gradient(180deg, #3a2026 0%, #271519 52%, #170c0f 100%)",
+        name: "Monzo", network: "mastercard", light: false, bareLogo: false, edge: "#591208",
+        bg: "linear-gradient(180deg, #f05139 0%, #c93923 54%, #851e0f 100%)",
         logoUrl: "/assets/logos/monzo.svg"
       },
       n26: {
-        name: "N26", network: "mastercard", light: false, bareLogo: false, edge: "#151a1c",
-        bg: "linear-gradient(180deg, #222a2e 0%, #171d20 52%, #0e1113 100%)",
+        name: "N26", network: "mastercard", light: false, bareLogo: false, edge: "#030304",
+        bg: "linear-gradient(180deg, #1d1f22 0%, #0f1013 54%, #050608 100%)",
         logoUrl: "/assets/logos/n26.svg"
       },
       mercury: {
-        name: "Mercury", network: "mastercard", light: false, bareLogo: false, edge: "#181920",
-        bg: "linear-gradient(180deg, #272936 0%, #1a1b24 52%, #101117 100%)",
+        name: "Mercury", network: "mastercard", light: false, bareLogo: false, edge: "#040508",
+        bg: "linear-gradient(180deg, #21232d 0%, #12141c 54%, #07080d 100%)",
         logoUrl: "/assets/logos/mercury.svg",
         logoText: "Mercury"
       },
       emiratesnbd: {
-        name: "Emirates NBD", network: "visa_light", light: false, bareLogo: true, edge: "#121a26",
-        bg: "linear-gradient(180deg, #1c283b 0%, #131b28 52%, #0b1018 100%)",
+        name: "Emirates NBD", network: "visa_light", light: false, bareLogo: true, edge: "#03122b",
+        bg: "linear-gradient(180deg, #1555b5 0%, #0c397d 54%, #051e45 100%)",
         logoUrl: "/assets/logos/emiratesnbd.jpg"
       },
       adcb: {
-        name: "ADCB", network: "visa_light", light: false, bareLogo: false, edge: "#221518",
-        bg: "linear-gradient(180deg, #331f24 0%, #221518 52%, #140c0e 100%)",
+        name: "ADCB", network: "visa_light", light: false, bareLogo: false, edge: "#30030a",
+        bg: "linear-gradient(180deg, #b81c35 0%, #821022 54%, #4a0611 100%)",
         logoUrl: "/assets/logos/adcb.svg"
       },
       alrajhi: {
-        name: "Al Rajhi Bank", network: "visa_light", light: false, bareLogo: false, edge: "#121828",
-        bg: "linear-gradient(180deg, #1b243c 0%, #121829 52%, #0b0e19 100%)",
+        name: "Al Rajhi Bank", network: "visa_light", light: false, bareLogo: false, edge: "#040f33",
+        bg: "linear-gradient(180deg, #1e49c4 0%, #123087 54%, #08194d 100%)",
         logoUrl: "/assets/logos/alrajhi.svg"
       },
       custom: {
-        name: "Natural Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#1b1d22",
-        bg: "linear-gradient(180deg, #444542 0%, #2d2e2c 52%, #1c1d1b 100%)",
+        name: "Natural Titanium", network: "visa_light", cardStyle: "titanium", chipTone: "silver", light: false, bareLogo: true, edge: "#363532",
+        bg: "linear-gradient(180deg, #8b8a84 0%, #63625d 52%, #3d3c38 100%)",
         logoUrl: "/assets/logos/titanium_white.svg"
       },
       titanium_black: {
-        name: "Black Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#141518",
-        bg: "linear-gradient(180deg, #26272b 0%, #18191c 52%, #0d0e10 100%)",
+        name: "Black Titanium", network: "visa_light", cardStyle: "titanium", chipTone: "silver", light: false, bareLogo: true, edge: "#050507",
+        bg: "linear-gradient(180deg, #222328 0%, #111216 52%, #050507 100%)",
         logoUrl: "/assets/logos/titanium_white.svg"
       },
       titanium_gold: {
-        name: "Desert Titanium", network: "visa_dark", light: true, bareLogo: true, edge: "#b4a38d",
-        bg: "linear-gradient(180deg, #efe7dc 0%, #dfd1bf 52%, #ccbba4 100%)",
+        name: "Desert Titanium", network: "visa_dark", cardStyle: "titanium", chipTone: "gold", light: true, bareLogo: true, edge: "#b09c82",
+        bg: "linear-gradient(180deg, #f8f0e6 0%, #e7d8c4 52%, #d2bda2 100%)",
         logoUrl: "/assets/logos/titanium_dark.svg"
       },
       titanium_blue: {
-        name: "Blue Titanium", network: "visa_light", light: false, bareLogo: true, edge: "#141c28",
-        bg: "linear-gradient(180deg, #243347 0%, #182332 52%, #0f1620 100%)",
+        name: "Blue Titanium", network: "visa_light", cardStyle: "titanium", chipTone: "silver", light: false, bareLogo: true, edge: "#061526",
+        bg: "linear-gradient(180deg, #245b99 0%, #153b69 52%, #091f3b 100%)",
+        logoUrl: "/assets/logos/titanium_white.svg"
+      },
+      titanium_rose: {
+        name: "Rose Titanium", network: "visa_dark", cardStyle: "titanium", chipTone: "gold", light: true, bareLogo: true, edge: "#ad8073",
+        bg: "linear-gradient(180deg, #f6dfd8 0%, #e3bcb1 52%, #c99789 100%)",
+        logoUrl: "/assets/logos/titanium_dark.svg"
+      },
+      royal_sovereign: {
+        name: "Royal Sovereign", network: "visa_light", cardStyle: "royal", chipTone: "gold", light: false, bareLogo: true, edge: "#070604",
+        bg: "linear-gradient(180deg, #1d1b18 0%, #100e0b 52%, #050403 100%)",
+        logoUrl: "/assets/logos/titanium_white.svg"
+      },
+      royal_gold: {
+        name: "Royal Sovereign Gold", network: "visa_dark", cardStyle: "royal", chipTone: "gold", light: true, bareLogo: true, edge: "#987933",
+        bg: "linear-gradient(180deg, #f7e6b7 0%, #e3c57f 52%, #bd9846 100%)",
+        logoUrl: "/assets/logos/titanium_dark.svg"
+      },
+      royal_emerald: {
+        name: "Royal Emerald Reserve", network: "visa_light", cardStyle: "royal", chipTone: "gold", light: false, bareLogo: true, edge: "#021c12",
+        bg: "linear-gradient(180deg, #0d6947 0%, #074730 52%, #032619 100%)",
         logoUrl: "/assets/logos/titanium_white.svg"
       }
     };
+
+    const CARD_COLOR_PRESETS = {
+      silver: {
+        label: "Platinum",
+        swatch: "linear-gradient(145deg, #f5f7fa 0%, #bcc4cf 100%)",
+        bg: "linear-gradient(180deg, #f3f5f8 0%, #dfe3e9 50%, #c4cbd4 100%)",
+        edge: "#959ca8",
+        light: true,
+        chipTone: "silver"
+      },
+      black: {
+        label: "Black",
+        swatch: "linear-gradient(145deg, #2c2e34 0%, #0c0d10 100%)",
+        bg: "linear-gradient(180deg, #1c1d21 0%, #0e0f12 54%, #050507 100%)",
+        edge: "#030304",
+        light: false,
+        chipTone: "gold"
+      },
+      blue: {
+        label: "Blue",
+        swatch: "linear-gradient(145deg, #2b79e8 0%, #0c3d8a 100%)",
+        bg: "linear-gradient(180deg, #1660cf 0%, #0d4294 54%, #062254 100%)",
+        edge: "#031536",
+        light: false,
+        chipTone: "silver"
+      },
+      white: {
+        label: "White",
+        swatch: "linear-gradient(145deg, #ffffff 0%, #dce3ee 100%)",
+        bg: "linear-gradient(180deg, #ffffff 0%, #f1f5f9 54%, #dde4ee 100%)",
+        edge: "#9ea8b8",
+        light: true,
+        chipTone: "silver"
+      },
+      green: {
+        label: "Emerald",
+        swatch: "linear-gradient(145deg, #1aa667 0%, #085432 100%)",
+        bg: "linear-gradient(180deg, #108752 0%, #095c37 54%, #04331d 100%)",
+        edge: "#022113",
+        light: false,
+        chipTone: "gold"
+      },
+      red: {
+        label: "Crimson",
+        swatch: "linear-gradient(145deg, #dc283d 0%, #7d0c19 100%)",
+        bg: "linear-gradient(180deg, #c21b2e 0%, #8a0f1e 54%, #4f060e 100%)",
+        edge: "#360308",
+        light: false,
+        chipTone: "silver"
+      },
+      gold: {
+        label: "24K Gold",
+        swatch: "linear-gradient(145deg, #f8e9be 0%, #c19b47 100%)",
+        bg: "linear-gradient(180deg, #f7e6b7 0%, #e3c57f 52%, #be9846 100%)",
+        edge: "#9a7a33",
+        light: true,
+        chipTone: "gold"
+      },
+      rosegold: {
+        label: "Rose Gold",
+        swatch: "linear-gradient(145deg, #f7ded6 0%, #c68f81 100%)",
+        bg: "linear-gradient(180deg, #f6dcd4 0%, #e4b7aa 52%, #c58f80 100%)",
+        edge: "#a47467",
+        light: true,
+        chipTone: "gold"
+      }
+    };
+
+    function splitCardKey(rawKey) {
+      const [baseKey, colorOverride] = String(rawKey || "custom").split("|");
+      return {
+        baseKey: BANKS[baseKey] ? baseKey : "custom",
+        colorOverride: CARD_COLOR_PRESETS[colorOverride] ? colorOverride : ""
+      };
+    }
+
+    function resolveCardBrand(rawKey) {
+      const { baseKey, colorOverride } = splitCardKey(rawKey);
+      const base = BANKS[baseKey] || BANKS.custom;
+      if (!colorOverride) return base;
+      const preset = CARD_COLOR_PRESETS[colorOverride];
+      let logoUrl = base.logoUrl;
+      let bareLogo = base.bareLogo;
+      if (logoUrl && (logoUrl.endsWith("titanium_white.svg") || logoUrl.endsWith("titanium_dark.svg"))) {
+        logoUrl = preset.light ? "/assets/logos/titanium_dark.svg" : "/assets/logos/titanium_white.svg";
+      } else if (bareLogo && !preset.light && base.light && base.cardStyle !== "amex") {
+        bareLogo = false;
+      }
+      const network = (base.network === "visa_light" || base.network === "visa_dark")
+        ? (preset.light ? "visa_dark" : "visa_light")
+        : base.network;
+      let bg = preset.bg;
+      let edge = preset.edge;
+      let plateUrl = base.plateUrl;
+      let plateTint = "";
+      let light = preset.light;
+      if (base.cardStyle === "amex") {
+        if (colorOverride === "black") {
+          plateUrl = BANKS.amex_centurion.plateUrl;
+          bg = BANKS.amex_centurion.bg;
+          edge = BANKS.amex_centurion.edge;
+          light = false;
+        } else if (colorOverride === "gold") {
+          plateUrl = BANKS.amex_gold.plateUrl;
+          bg = BANKS.amex_gold.bg;
+          edge = BANKS.amex_gold.edge;
+          light = true;
+        } else if (colorOverride === "silver" || colorOverride === "white") {
+          plateUrl = BANKS.amex.plateUrl;
+          bg = BANKS.amex.bg;
+          edge = BANKS.amex.edge;
+          light = true;
+        } else {
+          plateUrl = BANKS.amex.plateUrl;
+          plateTint = preset.bg;
+          light = preset.light;
+        }
+      }
+      return {
+        ...base,
+        bg,
+        edge,
+        light,
+        plateUrl,
+        plateTint,
+        chipTone: base.cardStyle === "amex" ? "silver" : (preset.chipTone || base.chipTone),
+        bareLogo,
+        logoUrl,
+        network
+      };
+    }
+
+    function renderCardColorDots(prefix, bankKey, activeColor) {
+      const fieldEl = document.getElementById(`${prefix}ColorField`);
+      const rowEl = document.getElementById(`${prefix}ColorRow`);
+      const hiddenEl = document.getElementById(`${prefix}Color`);
+      const labelEl = document.getElementById(`${prefix}ColorLabel`);
+      if (!rowEl || !hiddenEl) return;
+      const bank = BANKS[bankKey] || BANKS.custom;
+      const isAmex = bank.cardStyle === "amex";
+      if (fieldEl) fieldEl.style.display = isAmex ? "" : "none";
+      if (!isAmex) {
+        hiddenEl.value = "";
+        rowEl.innerHTML = "";
+        if (labelEl) labelEl.textContent = "Bank Default";
+        return;
+      }
+      const validActive = CARD_COLOR_PRESETS[activeColor] ? activeColor : "";
+      hiddenEl.value = validActive;
+      if (labelEl) {
+        labelEl.textContent = validActive ? CARD_COLOR_PRESETS[validActive].label : "Bank Default";
+      }
+      const options = [
+        { key: "", title: `${bank.name} Default`, bg: bank.bg },
+        ...Object.entries(CARD_COLOR_PRESETS).map(([k, p]) => ({ key: k, title: p.label, bg: p.swatch }))
+      ];
+      rowEl.innerHTML = options.map(opt => `
+        <button
+          type="button"
+          class="card-color-dot${opt.key === validActive ? " active" : ""}"
+          title="${esc(opt.title)}"
+          aria-label="${esc(opt.title)}"
+          style="background:${opt.bg};"
+          onclick="selectCardColor('${prefix}', '${opt.key}')"
+        ></button>
+      `).join("");
+    }
+
+    function selectCardColor(prefix, colorKey) {
+      const bankSel = document.getElementById(`${prefix}Key`);
+      const bankKey = bankSel ? bankSel.value : "custom";
+      renderCardColorDots(prefix, bankKey, colorKey);
+    }
 
     const NETWORK_HTML = {
       visa_light: `<img class="network-img" decoding="async" src="/assets/logos/net_visa_light.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;&quot;>VISA</span>'">`,
@@ -5118,6 +5954,8 @@
     let appBgStyle = safeStore.getItem("wallet_bg_style") || "carbon";
     let cardOrientation = safeStore.getItem("wallet_orientation") || "vertical";
     let appWalletColor = safeStore.getItem("wallet_pouch_color") || "blue";
+    let appWalletTexture = safeStore.getItem("wallet_pouch_texture") || "saffiano";
+    let appWalletDesign = safeStore.getItem("wallet_pouch_design") || "classic";
     let lockActionMenuOpen = false;
 
     let activeIdx = 0;
@@ -5265,7 +6103,7 @@
             },
             {
               title: "Your Cards Cannot Be Stolen",
-              body: "Blinga Wallets never shares your data with third parties, never stores card numbers in plain text, and protects your session behind a mandatory 4-digit PIN, 4×4 security pattern, or text password."
+              body: "Blinga Wallets never shares your data with third parties, never stores card numbers in plain text, and protects your session behind a mandatory 4-digit PIN, 3×3–8×8 security pattern, or text password."
             }
           ]
         },
@@ -5278,7 +6116,7 @@
             },
             {
               title: "3-Layer Dual Lock Protection",
-              body: "Protect your vault with a mandatory PIN, 4×4 pattern, or text password — and optionally add a second password layer in Account & Security."
+              body: "Protect your vault with a mandatory PIN, customizable 3×3 to 8×8 pattern, or text password — and optionally add a second password layer in Account & Security."
             },
             {
               title: "Zero-Access Encryption",
@@ -5295,7 +6133,7 @@
             },
             {
               title: "2. Enable Dual Passwords",
-              body: "Open Account & Security inside your wallet to add a second password layer (for example, 4×4 Pattern followed by a Text Password)."
+              body: "Open Account & Security inside your wallet to add a second password layer (for example, a 6×6 Pattern followed by a Text Password)."
             },
             {
               title: "3. Add, Flip & Copy Cards",
@@ -5439,18 +6277,30 @@
       return { primaryHash: cur, envelope };
     }
 
+    const PATTERN_GRID_SIZES = [3, 4, 5, 6, 7, 8];
+    function normalizePatternGridSize(val) {
+      const n = Number(val);
+      return PATTERN_GRID_SIZES.includes(n) ? n : 4;
+    }
+
     function buildLockConfigFromProfile(profile) {
       if (!profile?.lock_type || !profile?.lock_hash) return null;
-      const { primaryHash } = extractPlainLockHash(profile.lock_hash);
+      const { primaryHash, envelope } = extractPlainLockHash(profile.lock_hash);
       if (!primaryHash) return null;
+      const primaryLength = profile.lock_type === "pattern"
+        ? normalizePatternGridSize(profile.lock_length ?? envelope?.g)
+        : (profile.lock_length || null);
+      const secLength = profile.secondary_lock_type === "pattern"
+        ? normalizePatternGridSize(profile.secondary_lock_length ?? envelope?.s?.length)
+        : (profile.secondary_lock_length || null);
       return {
         method: profile.lock_type,
         hash: primaryHash,
-        length: profile.lock_length || null,
+        length: primaryLength,
         secondary: (profile.secondary_lock_type && profile.secondary_lock_hash) ? {
           method: profile.secondary_lock_type,
           hash: profile.secondary_lock_hash,
-          length: profile.secondary_lock_length || null
+          length: secLength
         } : null
       };
     }
@@ -5477,6 +6327,9 @@
         return {
           ...row,
           lock_hash: primaryHash,
+          lock_length: row.lock_type === "pattern"
+            ? normalizePatternGridSize(row.lock_length)
+            : (row.lock_length ?? null),
           _hasV2Envelope: false
         };
       }
@@ -5487,11 +6340,18 @@
       const sec = isValidLockSub(envelope.s) ? {
         method: envelope.s.method,
         hash: envelope.s.hash,
-        length: envelope.s.length || null
+        length: envelope.s.method === "pattern"
+          ? normalizePatternGridSize(envelope.s.length)
+          : (envelope.s.length || null)
       } : null;
+      const envGrid = envelope.g != null ? normalizePatternGridSize(envelope.g) : null;
+      const resolvedPrimaryLength = row.lock_type === "pattern"
+        ? normalizePatternGridSize(envGrid ?? row.lock_length)
+        : (row.lock_length ?? null);
       return {
         ...row,
         lock_hash: primaryHash,
+        lock_length: resolvedPrimaryLength,
         phone_number: phone || "",
         secondary_lock_type: row.secondary_lock_type || sec?.method || null,
         secondary_lock_hash: row.secondary_lock_hash || sec?.hash || null,
@@ -5518,12 +6378,17 @@
       const rawLockHash = overrides.lock_hash !== undefined ? overrides.lock_hash : (merged.lock_hash || localCfg?.hash || "");
       merged.lock_hash = extractPlainLockHash(rawLockHash).primaryHash;
       merged.lock_type = overrides.lock_type !== undefined ? overrides.lock_type : (merged.lock_type || localCfg?.method || null);
-      merged.lock_length = overrides.lock_length !== undefined ? overrides.lock_length : (merged.lock_length ?? localCfg?.length ?? null);
+      const rawLength = overrides.lock_length !== undefined ? overrides.lock_length : (merged.lock_length ?? localCfg?.length ?? null);
+      merged.lock_length = merged.lock_type === "pattern"
+        ? normalizePatternGridSize(rawLength)
+        : rawLength;
 
       if (overrides.secondary_lock_hash === undefined && !merged.secondary_lock_hash && localCfg?.secondary) {
         merged.secondary_lock_type = localCfg.secondary.method;
         merged.secondary_lock_hash = localCfg.secondary.hash;
-        merged.secondary_lock_length = localCfg.secondary.length || null;
+        merged.secondary_lock_length = localCfg.secondary.method === "pattern"
+          ? normalizePatternGridSize(localCfg.secondary.length)
+          : (localCfg.secondary.length || null);
       }
       delete merged._hasV2Envelope;
       return merged;
@@ -5535,13 +6400,19 @@
       const sec = (profile?.secondary_lock_type && profile?.secondary_lock_hash) ? {
         method: profile.secondary_lock_type,
         hash: profile.secondary_lock_hash,
-        length: profile.secondary_lock_length || null
+        length: profile.secondary_lock_type === "pattern"
+          ? normalizePatternGridSize(profile.secondary_lock_length)
+          : (profile.secondary_lock_length || null)
       } : null;
       const plainPhone = String(profile?.phone_number || "").trim();
       const encPhone = plainPhone ? await encryptVaultField(plainPhone, uid) : "";
       const noticeSeen = Boolean(profile?.security_notice_v2_seen || (uid && safeStore.getItem(secNoticeKey(uid)) === "1"));
+      const gridSize = profile?.lock_type === "pattern"
+        ? normalizePatternGridSize(profile?.lock_length)
+        : null;
       return `v2:${JSON.stringify({
         h: primaryHash,
+        g: gridSize,
         s: sec,
         p: encPhone,
         n: noticeSeen
@@ -5560,6 +6431,22 @@
 
       if (!sb) return false;
 
+      const writeRow = async rowToSave => {
+        if (rowToSave.full_name && rowToSave.dob) {
+          const { error } = await sb
+            .from("device_profiles")
+            .upsert(rowToSave, { onConflict: "device_ip" });
+          if (!error) return true;
+        }
+        const updateCols = { ...rowToSave };
+        delete updateCols.device_ip;
+        const { error: updErr } = await sb
+          .from("device_profiles")
+          .update(updateCols)
+          .eq("device_ip", handle);
+        return !updErr;
+      };
+
       try {
         const packedHash = await packLockHashEnvelope(merged, resolvedUid);
         const nowIso = new Date().toISOString();
@@ -5574,20 +6461,12 @@
           updated_at: nowIso
         };
 
-        if (coreRow.full_name && coreRow.dob) {
-          const { error } = await sb
-            .from("device_profiles")
-            .upsert(coreRow, { onConflict: "device_ip" });
-          if (!error) return true;
-        }
+        if (await writeRow(coreRow)) return true;
 
-        const updateCols = { ...coreRow };
-        delete updateCols.device_ip;
-        const { error: updErr } = await sb
-          .from("device_profiles")
-          .update(updateCols)
-          .eq("device_ip", handle);
-        return !updErr;
+        if (merged.lock_type === "pattern" && coreRow.lock_length !== null) {
+          return await writeRow({ ...coreRow, lock_length: null });
+        }
+        return false;
       } catch {
         return false;
       }
@@ -5997,11 +6876,15 @@
           return {
             method: parsed.method,
             hash: parsed.hash,
-            length: parsed.length || null,
+            length: parsed.method === "pattern"
+              ? normalizePatternGridSize(parsed.length)
+              : (parsed.length || null),
             secondary: isValidLockSub(parsed.secondary) ? {
               method: parsed.secondary.method,
               hash: parsed.secondary.hash,
-              length: parsed.secondary.length || null
+              length: parsed.secondary.method === "pattern"
+                ? normalizePatternGridSize(parsed.secondary.length)
+                : (parsed.secondary.length || null)
             } : null
           };
         }
@@ -6078,11 +6961,19 @@
       return (h >>> 0).toString(16);
     }
 
-    function createPatternController(wrapEl, onComplete) {
+    function createPatternController(wrapEl, onComplete, gridSize = 4) {
+      const grid = normalizePatternGridSize(gridSize || wrapEl?.dataset?.grid);
+      const totalNodes = grid * grid;
+      const cell = 264 / grid;
+      const hitRadius = cell * 0.36;
+      const tapRadius = cell * 0.40;
+      const hitRadiusSq = hitRadius * hitRadius;
+      const tapRadiusSq = tapRadius * tapRadius;
+
       const svg = wrapEl.querySelector(".pattern-svg");
       const nodes = [...wrapEl.querySelectorAll(".pattern-node")];
       let seq = [];
-      const activeFlags = new Uint8Array(16);
+      const activeFlags = new Uint8Array(totalNodes);
       let dragging = false;
       let pointerPos = null;
       let prevPos = null;
@@ -6094,22 +6985,22 @@
       const trailEl = svg.querySelector(".pattern-trail");
       const SVG_NS = "http://www.w3.org/2000/svg";
 
-      const NODE_CENTERS = Array.from({ length: 16 }, (_, idx) => ({
-        x: 33 + (idx % 4) * 66,
-        y: 33 + Math.floor(idx / 4) * 66
+      const NODE_CENTERS = Array.from({ length: totalNodes }, (_, idx) => ({
+        x: ((idx % grid) + 0.5) * cell,
+        y: (Math.floor(idx / grid) + 0.5) * cell
       }));
 
       const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 
       const bridgeNodes = (a, b) => {
-        const ar = Math.floor(a / 4), ac = a % 4;
-        const br = Math.floor(b / 4), bc = b % 4;
+        const ar = Math.floor(a / grid), ac = a % grid;
+        const br = Math.floor(b / grid), bc = b % grid;
         const dr = br - ar, dc = bc - ac;
         const g = gcd(Math.abs(dr), Math.abs(dc));
         if (g <= 1) return [];
         const mids = [];
         for (let k = 1; k < g; k++) {
-          mids.push((ar + (dr / g) * k) * 4 + (ac + (dc / g) * k));
+          mids.push((ar + (dr / g) * k) * grid + (ac + (dc / g) * k));
         }
         return mids;
       };
@@ -6186,7 +7077,7 @@
         pointerPos = { x, y };
 
         const hits = [];
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < totalNodes; i++) {
           if (activeFlags[i]) continue;
           const c = NODE_CENTERS[i];
           if (segLenSq > 1) {
@@ -6194,10 +7085,10 @@
             const px = ax + t * vx;
             const py = ay + t * vy;
             const distSq = (c.x - px) * (c.x - px) + (c.y - py) * (c.y - py);
-            if (distSq <= 576) hits.push({ i, t });
+            if (distSq <= hitRadiusSq) hits.push({ i, t });
           } else {
             const dx = x - c.x, dy = y - c.y;
-            if (dx * dx + dy * dy <= 625) hits.push({ i, t: 0 });
+            if (dx * dx + dy * dy <= tapRadiusSq) hits.push({ i, t: 0 });
           }
         }
         if (hits.length > 1) hits.sort((u, v) => u.t - v.t);
@@ -6393,13 +7284,26 @@
       el.classList.toggle("show", Boolean(e.getModifierState("CapsLock")));
     }
 
-    function patternGridMarkup(id = "patternPad") {
+    function patternGridMarkup(id = "patternPad", gridSize = 4) {
+      const grid = normalizePatternGridSize(gridSize);
+      const total = grid * grid;
       return `
-        <div class="pattern-wrap" id="${id}">
+        <div class="pattern-wrap" id="${id}" data-grid="${grid}">
           <svg class="pattern-svg" viewBox="0 0 264 264"></svg>
-          <div class="pattern-grid">
-            ${Array.from({ length: 16 }, (_, i) => `<div class="pattern-node" data-idx="${i}"><span class="pattern-dot"></span></div>`).join("")}
+          <div class="pattern-grid" style="grid-template-columns:repeat(${grid},1fr);grid-template-rows:repeat(${grid},1fr);">
+            ${Array.from({ length: total }, (_, i) => `<div class="pattern-node" data-idx="${i}"><span class="pattern-dot"></span></div>`).join("")}
           </div>
+        </div>
+      `;
+    }
+
+    function patternSizeSelectorMarkup(activeSize, handlerName, tabsId) {
+      const grid = normalizePatternGridSize(activeSize);
+      const idx = Math.max(0, PATTERN_GRID_SIZES.indexOf(grid));
+      return `
+        <div class="auth-tabs six-col sub-tabs has-thumb" id="${tabsId}" data-idx="${idx}" style="margin-bottom:12px;">
+          <span class="auth-tab-thumb" aria-hidden="true"></span>
+          ${PATTERN_GRID_SIZES.map((s, i) => `<button type="button" class="auth-tab ${i === idx ? "active" : ""}" onclick="${handlerName}(${s})">${s}&times;${s}</button>`).join("")}
         </div>
       `;
     }
@@ -6420,7 +7324,8 @@
       if (!sub) return "Enter your lock";
       if (sub.method === "pin") return `Enter ${sub.length || 4}-digit PIN`;
       if (sub.method === "password") return "Enter your text password";
-      return "Draw your 4\u00d74 unlock pattern";
+      const grid = normalizePatternGridSize(sub.length);
+      return `Draw your ${grid}\u00d7${grid} unlock pattern`;
     }
 
     function openLockView(customStatus = "", preserveStage = false) {
@@ -6496,8 +7401,9 @@
       }
 
       const activeSub = lockStage === "layer2" ? cfg.secondary : cfg;
+      const activePatternGrid = activeSub.method === "pattern" ? normalizePatternGridSize(activeSub.length) : 4;
       const defaultPrompt = lockStage === "layer2"
-        ? `Enter secondary ${activeSub.method === "pin" ? `${activeSub.length || 4}-digit PIN` : activeSub.method === "password" ? "password" : "pattern"}`
+        ? `Enter secondary ${activeSub.method === "pin" ? `${activeSub.length || 4}-digit PIN` : activeSub.method === "password" ? "password" : `${activePatternGrid}\u00d7${activePatternGrid} pattern`}`
         : describeLockPrompt(activeSub);
       const statusText = customStatus || defaultPrompt;
 
@@ -6525,7 +7431,7 @@
           </form>
         `;
       } else {
-        inputHTML = patternGridMarkup("patternPad");
+        inputHTML = patternGridMarkup("patternPad", activePatternGrid);
       }
 
       const stageMetaHTML = hasDual
@@ -6562,7 +7468,7 @@
             ctrl.flashError();
             handleLockStageFailure("Incorrect pattern");
           }
-        });
+        }, activePatternGrid);
       }
     }
 
@@ -6860,7 +7766,7 @@
       toast("Blinga Wallets locked");
     }
 
-    /* MANDATORY @HANDLE LOCK SETUP (4-DIGIT PIN, 4x4 PATTERN, OR TEXT PASS) */
+    /* MANDATORY @HANDLE LOCK SETUP (4-DIGIT PIN, 3x3–8x8 PATTERN, OR TEXT PASS) */
     let onboardState = {
       step: 2,
       handle: "",
@@ -6868,6 +7774,7 @@
       dob: "",
       phoneNumber: "",
       lockType: "pin", // "pin" | "pattern" | "password"
+      patternGrid: 4,
       lockStep: 1,
       firstSecret: "",
       pinBuffer: ""
@@ -6889,6 +7796,7 @@
         dob: preDob,
         phoneNumber: prePhone,
         lockType: "pin",
+        patternGrid: 4,
         lockStep: 1,
         firstSecret: "",
         pinBuffer: ""
@@ -6903,6 +7811,53 @@
       onboardState.firstSecret = "";
       onboardState.pinBuffer = "";
       renderOnboardingView();
+    }
+
+    function attachOnboardPatternController(wrapEl, grid) {
+      if (!wrapEl) return;
+      createPatternController(wrapEl, async (seq, ctrl) => {
+        const promptEl = document.getElementById("onboardLockPrompt");
+        if (seq.length < 4) {
+          if (promptEl) { promptEl.textContent = "Connect at least 4 dots"; promptEl.classList.add("err-txt"); }
+          ctrl.flashError();
+          return;
+        }
+        const code = seq.join("-");
+        if (onboardState.lockStep === 1) {
+          onboardState.firstSecret = code;
+          onboardState.lockStep = 2;
+          ctrl.reset();
+          if (promptEl) { promptEl.textContent = "Draw the same pattern again to confirm"; promptEl.classList.remove("err-txt"); }
+        } else if (code === onboardState.firstSecret) {
+          await completeMandatoryOnboarding("pattern", code, grid);
+        } else {
+          onboardState.lockStep = 1;
+          onboardState.firstSecret = "";
+          ctrl.flashError();
+          if (promptEl) { promptEl.textContent = "Patterns didn't match — draw again"; promptEl.classList.add("err-txt"); }
+        }
+      }, grid);
+    }
+
+    function setOnboardPatternGrid(size) {
+      const grid = normalizePatternGridSize(size);
+      onboardState.patternGrid = grid;
+      onboardState.lockStep = 1;
+      onboardState.firstSecret = "";
+      const tabsEl = document.getElementById("onboardPatternSizeTabs");
+      const promptEl = document.getElementById("onboardLockPrompt");
+      const padEl = document.getElementById("onboardPatternPad");
+      if (tabsEl && promptEl && padEl) {
+        const idx = Math.max(0, PATTERN_GRID_SIZES.indexOf(grid));
+        tabsEl.setAttribute("data-idx", String(idx));
+        tabsEl.querySelectorAll(".auth-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
+        promptEl.textContent = `Draw a ${grid}\u00d7${grid} pattern (at least 4 dots)`;
+        promptEl.classList.remove("err-txt");
+        padEl.outerHTML = patternGridMarkup("onboardPatternPad", grid);
+        attachOnboardPatternController(document.getElementById("onboardPatternPad"), grid);
+      } else {
+        renderOnboardingView();
+      }
     }
 
     function backToOnboardProfileStep() {
@@ -6971,10 +7926,15 @@
       if (!currentUser) return;
       const uid = currentUser.id;
       const hash = await hashVaultSecret(secret, uid);
+      const normalizedLength = method === "pin"
+        ? (length || 4)
+        : method === "pattern"
+          ? normalizePatternGridSize(length)
+          : null;
       const lockCfg = {
         method,
         hash,
-        length: method === "pin" ? (length || 4) : null,
+        length: normalizedLength,
         secondary: null
       };
 
@@ -7064,11 +8024,13 @@
           </form>
         `;
       } else {
+        const grid = normalizePatternGridSize(onboardState.patternGrid);
         lockBody = `
-          <p class="auth-sub" style="margin-bottom:14px;" id="onboardLockPrompt">
-            ${onboardState.lockStep === 1 ? "Draw a 4\u00d74 pattern (at least 4 dots)" : "Draw the same pattern again to confirm"}
+          ${patternSizeSelectorMarkup(grid, "setOnboardPatternGrid", "onboardPatternSizeTabs")}
+          <p class="auth-sub" style="margin-bottom:12px;" id="onboardLockPrompt">
+            ${onboardState.lockStep === 1 ? `Draw a ${grid}\u00d7${grid} pattern (at least 4 dots)` : "Draw the same pattern again to confirm"}
           </p>
-          ${patternGridMarkup("onboardPatternPad")}
+          ${patternGridMarkup("onboardPatternPad", grid)}
         `;
       }
 
@@ -7085,7 +8047,7 @@
           <div class="auth-tabs three-col has-thumb" id="onboardLockTabs" data-idx="${tabIdx}" style="margin-bottom:18px;">
             <span class="auth-tab-thumb" aria-hidden="true"></span>
             <button type="button" class="auth-tab ${tabIdx === 0 ? "active" : ""}" onclick="setOnboardLockType('pin')">4-Digit PIN</button>
-            <button type="button" class="auth-tab ${tabIdx === 1 ? "active" : ""}" onclick="setOnboardLockType('pattern')">4&times;4 Pattern</button>
+            <button type="button" class="auth-tab ${tabIdx === 1 ? "active" : ""}" onclick="setOnboardLockType('pattern')">Pattern</button>
             <button type="button" class="auth-tab ${tabIdx === 2 ? "active" : ""}" onclick="setOnboardLockType('password')">Password</button>
           </div>
           <div id="onboardLockBody" style="width:100%;"></div>
@@ -7106,29 +8068,8 @@
       bodyEl.innerHTML = lockBody;
 
       if (onboardState.lockType === "pattern") {
-        const wrap = card.querySelector("#onboardPatternPad");
-        createPatternController(wrap, async (seq, ctrl) => {
-          const promptEl = document.getElementById("onboardLockPrompt");
-          if (seq.length < 4) {
-            if (promptEl) { promptEl.textContent = "Connect at least 4 dots"; promptEl.classList.add("err-txt"); }
-            ctrl.flashError();
-            return;
-          }
-          const code = seq.join("-");
-          if (onboardState.lockStep === 1) {
-            onboardState.firstSecret = code;
-            onboardState.lockStep = 2;
-            ctrl.reset();
-            if (promptEl) { promptEl.textContent = "Draw the same pattern again to confirm"; promptEl.classList.remove("err-txt"); }
-          } else if (code === onboardState.firstSecret) {
-            await completeMandatoryOnboarding("pattern", code, null);
-          } else {
-            onboardState.lockStep = 1;
-            onboardState.firstSecret = "";
-            ctrl.flashError();
-            if (promptEl) { promptEl.textContent = "Patterns didn't match — draw again"; promptEl.classList.add("err-txt"); }
-          }
-        });
+        const grid = normalizePatternGridSize(onboardState.patternGrid);
+        attachOnboardPatternController(card.querySelector("#onboardPatternPad"), grid);
       }
     }
 
@@ -7153,6 +8094,7 @@
       target: "primary", // "primary" | "secondary"
       type: "pin",       // "pin" | "pattern" | "password"
       pinLen: 4,
+      patternGrid: 4,
       step: 1,
       firstSecret: ""
     };
@@ -7170,7 +8112,8 @@
           : refCfg?.method === "password"
             ? "password"
             : (isSecondary ? "password" : "pin"),
-        pinLen: refCfg?.length || 4,
+        pinLen: refCfg?.method === "pin" ? (refCfg?.length || 4) : 4,
+        patternGrid: refCfg?.method === "pattern" ? normalizePatternGridSize(refCfg?.length) : 4,
         step: 1,
         firstSecret: ""
       };
@@ -7191,6 +8134,53 @@
       setupState.firstSecret = "";
       setupPinBuffer = "";
       renderLockSetupModal();
+    }
+
+    function attachSetupPatternController(wrapEl, grid) {
+      if (!wrapEl) return;
+      createPatternController(wrapEl, async (seq, ctrl) => {
+        const promptEl = document.getElementById("setupPatternPrompt");
+        if (seq.length < 4) {
+          if (promptEl) { promptEl.textContent = "Connect at least 4 dots"; promptEl.classList.add("err-txt"); }
+          ctrl.flashError();
+          return;
+        }
+        const code = seq.join("-");
+        if (setupState.step === 1) {
+          setupState.firstSecret = code;
+          setupState.step = 2;
+          ctrl.reset();
+          if (promptEl) { promptEl.textContent = "Draw the same pattern again to confirm"; promptEl.classList.remove("err-txt"); }
+        } else if (code === setupState.firstSecret) {
+          await finalizeVaultLockSetup("pattern", code, grid);
+        } else {
+          setupState.step = 1;
+          setupState.firstSecret = "";
+          ctrl.flashError();
+          if (promptEl) { promptEl.textContent = "Patterns didn't match — draw again"; promptEl.classList.add("err-txt"); }
+        }
+      }, grid);
+    }
+
+    function setSetupPatternGrid(size) {
+      const grid = normalizePatternGridSize(size);
+      setupState.patternGrid = grid;
+      setupState.step = 1;
+      setupState.firstSecret = "";
+      const tabsEl = document.getElementById("setupPatternSizeTabs");
+      const promptEl = document.getElementById("setupPatternPrompt");
+      const padEl = document.getElementById("patternPad");
+      if (tabsEl && promptEl && padEl) {
+        const idx = Math.max(0, PATTERN_GRID_SIZES.indexOf(grid));
+        tabsEl.setAttribute("data-idx", String(idx));
+        tabsEl.querySelectorAll(".auth-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
+        promptEl.textContent = `Draw your ${grid}\u00d7${grid} unlock pattern (at least 4 dots)`;
+        promptEl.classList.remove("err-txt");
+        padEl.outerHTML = patternGridMarkup("patternPad", grid);
+        attachSetupPatternController(document.getElementById("patternPad"), grid);
+      } else {
+        renderLockSetupModal();
+      }
     }
 
     function setSetupPinLength(len) {
@@ -7220,6 +8210,7 @@
       const uid = activeLockUid();
       const existing = getVaultLockConfig(uid);
       const isSecondary = setupState.target === "secondary";
+      const grid = normalizePatternGridSize(setupState.patternGrid);
 
       const cardsMarkup = `
         <div class="lock-option-grid">
@@ -7228,8 +8219,8 @@
             <span>4 or 6 digits</span>
           </button>
           <button type="button" class="lock-option-card ${setupState.type === "pattern" ? "selected" : ""}" onclick="selectLockSetupType('pattern')">
-            <strong>4&times;4 Pattern</strong>
-            <span>16-dot grid</span>
+            <strong>Pattern</strong>
+            <span>3&times;3 to 8&times;8</span>
           </button>
           <button type="button" class="lock-option-card ${setupState.type === "password" ? "selected" : ""}" onclick="selectLockSetupType('password')">
             <strong>Text Pass</strong>
@@ -7283,10 +8274,11 @@
         `;
       } else {
         bodyMarkup = `
+          ${patternSizeSelectorMarkup(grid, "setSetupPatternGrid", "setupPatternSizeTabs")}
           <p class="auth-sub" style="text-align:center; margin-bottom:10px;" id="setupPatternPrompt">
-            ${setupState.step === 1 ? "Draw your 4\u00d74 unlock pattern (at least 4 dots)" : "Draw the same pattern again to confirm"}
+            ${setupState.step === 1 ? `Draw your ${grid}\u00d7${grid} unlock pattern (at least 4 dots)` : "Draw the same pattern again to confirm"}
           </p>
-          ${patternGridMarkup("patternPad")}
+          ${patternGridMarkup("patternPad", grid)}
         `;
       }
 
@@ -7307,29 +8299,7 @@
       `;
 
       if (setupState.type === "pattern") {
-        const wrap = sheet.querySelector("#patternPad");
-        createPatternController(wrap, async (seq, ctrl) => {
-          const promptEl = document.getElementById("setupPatternPrompt");
-          if (seq.length < 4) {
-            if (promptEl) { promptEl.textContent = "Connect at least 4 dots"; promptEl.classList.add("err-txt"); }
-            ctrl.flashError();
-            return;
-          }
-          const code = seq.join("-");
-          if (setupState.step === 1) {
-            setupState.firstSecret = code;
-            setupState.step = 2;
-            ctrl.reset();
-            if (promptEl) { promptEl.textContent = "Draw the same pattern again to confirm"; promptEl.classList.remove("err-txt"); }
-          } else if (code === setupState.firstSecret) {
-            await finalizeVaultLockSetup("pattern", code, undefined);
-          } else {
-            setupState.step = 1;
-            setupState.firstSecret = "";
-            ctrl.flashError();
-            if (promptEl) { promptEl.textContent = "Patterns didn't match — draw again"; promptEl.classList.add("err-txt"); }
-          }
-        });
+        attachSetupPatternController(sheet.querySelector("#patternPad"), grid);
       }
     }
 
@@ -7407,10 +8377,15 @@
       if (!uid) return;
       const hash = await hashVaultSecret(secret, uid);
       const existing = resolveBestLockConfig(uid, currentProfile) || {};
+      const normalizedLength = method === "pin"
+        ? (length || 4)
+        : method === "pattern"
+          ? normalizePatternGridSize(length)
+          : null;
       const subObj = {
         method,
         hash,
-        length: method === "pin" ? (length || 4) : null
+        length: normalizedLength
       };
 
       const lockCfg = setupState.target === "secondary"
@@ -7521,7 +8496,7 @@
         <div class="info-sheet-body">
           <div class="info-card-block">
             <strong>Dual Passwords (2-Step Unlock)</strong>
-            <p>Combine your primary PIN or 4&times;4 pattern with a secondary password in Account &amp; Security.</p>
+            <p>Combine your primary PIN or 3&times;3&ndash;8&times;8 pattern with a secondary password in Account &amp; Security.</p>
           </div>
           <div class="info-card-block">
             <strong>4-Attempt Lockout Guard</strong>
@@ -7802,11 +8777,19 @@
       toast(SoundFX.enabled ? "Card sounds on" : "Card sounds muted");
     }
 
-    function lightGoldChipSVG(uid) {
-      const baseId = `chipBase_${uid}`;
-      const sheenId = `chipSheen_${uid}`;
-      const rimId = `chipRim_${uid}`;
-      const clipId = `chipClip_${uid}`;
+    function lightGoldChipSVG(uid, tone = "gold") {
+      const isSilver = tone === "silver";
+      const baseId = `chipBase_${uid}_${tone}`;
+      const sheenId = `chipSheen_${uid}_${tone}`;
+      const rimId = `chipRim_${uid}_${tone}`;
+      const clipId = `chipClip_${uid}_${tone}`;
+      const stops = isSilver
+        ? ["#F8FAFC", "#E5EAF0", "#C8D0DB", "#E8EDF3", "#9EA7B5"]
+        : ["#F6EEDD", "#E5D2AE", "#CFB78A", "#E7D8B9", "#BA9F6F"];
+      const padStroke = isSilver ? "rgba(42,48,58,0.52)" : "rgba(72,52,20,0.48)";
+      const padSubStroke = isSilver ? "rgba(42,48,58,0.24)" : "rgba(72,52,20,0.22)";
+      const padHi = isSilver ? "rgba(255,255,255,0.78)" : "rgba(255,250,236,0.62)";
+      const rimEnd = isSilver ? "#556070" : "#6B5329";
       const padPath = [
         "M16.2 1.2V10.5",
         "M31.8 1.2V10.5",
@@ -7822,42 +8805,37 @@
         <svg class="emv-svg" viewBox="0 0 48 36" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="${baseId}" x1="0" y1="0" x2="0" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F6EEDD"/>
-              <stop offset="22%" stop-color="#E5D2AE"/>
-              <stop offset="52%" stop-color="#CFB78A"/>
-              <stop offset="78%" stop-color="#E7D8B9"/>
-              <stop offset="100%" stop-color="#BA9F6F"/>
+              <stop offset="0%" stop-color="${stops[0]}"/>
+              <stop offset="22%" stop-color="${stops[1]}"/>
+              <stop offset="52%" stop-color="${stops[2]}"/>
+              <stop offset="78%" stop-color="${stops[3]}"/>
+              <stop offset="100%" stop-color="${stops[4]}"/>
             </linearGradient>
             <linearGradient id="${sheenId}" x1="0" y1="0" x2="48" y2="24" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
-              <stop offset="36%" stop-color="#FFFDF7" stop-opacity="0.34"/>
-              <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.05"/>
-              <stop offset="100%" stop-color="#4A3818" stop-opacity="0.14"/>
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+              <stop offset="36%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+              <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#1E2430" stop-opacity="0.14"/>
             </linearGradient>
             <linearGradient id="${rimId}" x1="0" y1="0" x2="0" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.92"/>
-              <stop offset="50%" stop-color="#E6D8BC" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#6B5329" stop-opacity="0.58"/>
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+              <stop offset="50%" stop-color="${stops[1]}" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="${rimEnd}" stop-opacity="0.62"/>
             </linearGradient>
             <clipPath id="${clipId}">
               <rect x="1" y="1" width="46" height="34" rx="5.6"/>
             </clipPath>
           </defs>
-          <!-- Recessed milled socket -->
           <rect x="0.3" y="0.3" width="47.4" height="35.4" rx="6.2" fill="rgba(0,0,0,0.28)"/>
-          <!-- Brushed champagne-gold metal wafer -->
           <g clip-path="url(#${clipId})">
             <rect x="1" y="1" width="46" height="34" rx="5.6" fill="url(#${baseId})"/>
             <rect x="1" y="1" width="46" height="34" rx="5.6" fill="url(#${sheenId})"/>
-            <!-- Subtle horizontal brushed grain hairlines -->
-            <path d="M1 6.5H47M1 14.5H47M1 21.5H47M1 29.5H47" stroke="rgba(255,252,244,0.22)" stroke-width="0.45"/>
-            <path d="M1 9.5H47M1 17.5H47M1 26.5H47" stroke="rgba(90,68,30,0.08)" stroke-width="0.45"/>
-            <!-- Dual-etched ISO 7816 contact pad grooves (highlight + milled shadow) -->
-            <path d="${padPath}" transform="translate(0.45, 0.55)" stroke="rgba(255,250,236,0.62)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="${padPath}" stroke="rgba(72,52,20,0.48)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M21.2 9.8V26.2M26.8 9.8V26.2" stroke="rgba(72,52,20,0.22)" stroke-width="0.75"/>
+            <path d="M1 6.5H47M1 14.5H47M1 21.5H47M1 29.5H47" stroke="rgba(255,255,255,0.26)" stroke-width="0.45"/>
+            <path d="M1 9.5H47M1 17.5H47M1 26.5H47" stroke="rgba(40,40,40,0.09)" stroke-width="0.45"/>
+            <path d="${padPath}" transform="translate(0.45, 0.55)" stroke="${padHi}" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${padPath}" stroke="${padStroke}" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21.2 9.8V26.2M26.8 9.8V26.2" stroke="${padSubStroke}" stroke-width="0.75"/>
           </g>
-          <!-- Precision chamfered bezel -->
           <rect x="1" y="1" width="46" height="34" rx="5.6" stroke="url(#${rimId})" stroke-width="0.95"/>
         </svg>`;
     }
@@ -7922,7 +8900,31 @@
         lipShadow: "rgba(4, 8, 18, 0.56)",
         lipRim: "rgba(196, 222, 255, 0.34)",
         stitchShadow: "rgba(3, 6, 14, 0.58)",
-        stitchThread: "rgba(186, 212, 252, 0.28)"
+        stitchThread: "rgba(186, 212, 252, 0.28)",
+        metal0: "#eef2f9",
+        metal1: "#9ea8ba",
+        metal2: "#505868",
+        metalStroke: "rgba(255, 255, 255, 0.45)",
+        metalText: "#131926"
+      },
+      black: {
+        label: "Black",
+        swatch: "linear-gradient(155deg, #2c2e34 0%, #17181c 55%, #0a0b0e 100%)",
+        lip0: "#24262b",
+        lip1: "#17181c",
+        lip2: "#0b0c0f",
+        hi0: "rgba(255, 255, 255, 0.11)",
+        hi1: "rgba(255, 255, 255, 0)",
+        relief: "#d8dce6",
+        lipShadow: "rgba(0, 0, 0, 0.72)",
+        lipRim: "rgba(255, 255, 255, 0.26)",
+        stitchShadow: "rgba(0, 0, 0, 0.72)",
+        stitchThread: "rgba(220, 224, 232, 0.26)",
+        metal0: "#eceef2",
+        metal1: "#9aa0aa",
+        metal2: "#484c56",
+        metalStroke: "rgba(255, 255, 255, 0.42)",
+        metalText: "#111216"
       },
       red: {
         label: "Red",
@@ -7936,7 +8938,12 @@
         lipShadow: "rgba(18, 3, 6, 0.60)",
         lipRim: "rgba(255, 194, 202, 0.34)",
         stitchShadow: "rgba(16, 2, 5, 0.62)",
-        stitchThread: "rgba(252, 202, 208, 0.30)"
+        stitchThread: "rgba(252, 202, 208, 0.30)",
+        metal0: "#faebc0",
+        metal1: "#cea34f",
+        metal2: "#7d5b1f",
+        metalStroke: "rgba(255, 240, 198, 0.50)",
+        metalText: "#281506"
       },
       yellow: {
         label: "Yellow",
@@ -7950,7 +8957,12 @@
         lipShadow: "rgba(48, 28, 3, 0.52)",
         lipRim: "rgba(255, 244, 196, 0.44)",
         stitchShadow: "rgba(42, 24, 2, 0.56)",
-        stitchThread: "rgba(255, 242, 194, 0.42)"
+        stitchThread: "rgba(255, 242, 194, 0.42)",
+        metal0: "#fff3cc",
+        metal1: "#d6ab52",
+        metal2: "#825f1b",
+        metalStroke: "rgba(255, 246, 212, 0.56)",
+        metalText: "#2d1d04"
       },
       brown: {
         label: "Brown",
@@ -7964,27 +8976,576 @@
         lipShadow: "rgba(20, 10, 4, 0.58)",
         lipRim: "rgba(242, 208, 178, 0.34)",
         stitchShadow: "rgba(18, 8, 3, 0.62)",
-        stitchThread: "rgba(240, 206, 176, 0.32)"
+        stitchThread: "rgba(240, 206, 176, 0.32)",
+        metal0: "#f8e8be",
+        metal1: "#c99d4a",
+        metal2: "#7a581c",
+        metalStroke: "rgba(255, 238, 190, 0.50)",
+        metalText: "#261407"
       }
     };
 
+    const WALLET_POUCH_DESIGNS = {
+      classic: {
+        label: "Classic",
+        lipClip: "M 0,10 L 102,10 C 122,10 133,34 167,34 C 201,34 212,10 232,10 L 334,10 L 334,142 A 32,32 0 0,1 302,174 L 32,174 A 32,32 0 0,1 0,142 Z",
+        lipShadow: "M 0,12 L 102,12 C 122,12 133,36 167,36 C 201,36 212,12 232,12 L 334,12",
+        lipRim: "M 0,10.5 L 102,10.5 C 122,10.5 133,34.5 167,34.5 C 201,34.5 212,10.5 232,10.5 L 334,10.5",
+        stitchShadow: "M 8,18.8 L 100,18.8 C 120,18.8 131,42.8 167,42.8 C 203,42.8 214,18.8 234,18.8 L 326,18.8 L 326,142.8 A 24,24 0 0,1 302,166.8 L 32,166.8 A 24,24 0 0,1 8,142.8 Z",
+        stitchThread: "M 8,18 L 100,18 C 120,18 131,42 167,42 C 203,42 214,18 234,18 L 326,18 L 326,142 A 24,24 0 0,1 302,166 L 32,166 A 24,24 0 0,1 8,142 Z",
+        layer2: null,
+        hardware: () => "",
+        thumb: `<path d="M 3,18 L 17,18 C 21,18 23,23 29,23 C 35,23 37,18 41,18 L 55,18 L 55,35 A 4,4 0 0,1 51,39 L 7,39 A 4,4 0 0,1 3,35 Z" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/><path d="M 6,21 L 16,21 C 20,21 22,26 29,26 C 36,26 38,21 42,21 L 52,21" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.7" stroke-dasharray="1.8 1.8"/>`
+      },
+      chevron: {
+        label: "V-Cut",
+        lipClip: "M 0,2 L 62,2 C 102,2 138,44 167,44 C 196,44 232,2 272,2 L 334,2 L 334,142 A 32,32 0 0,1 302,174 L 32,174 A 32,32 0 0,1 0,142 Z",
+        lipShadow: "M 0,4 L 62,4 C 102,4 138,46 167,46 C 196,46 232,4 272,4 L 334,4",
+        lipRim: "M 0,2.5 L 62,2.5 C 102,2.5 138,44.5 167,44.5 C 196,44.5 232,2.5 272,2.5 L 334,2.5",
+        stitchShadow: "M 8,10.8 L 60,10.8 C 98,10.8 135,52.8 167,52.8 C 199,52.8 236,10.8 274,10.8 L 326,10.8 L 326,142.8 A 24,24 0 0,1 302,166.8 L 32,166.8 A 24,24 0 0,1 8,142.8 Z",
+        stitchThread: "M 8,10 L 60,10 C 98,10 135,52 167,52 C 199,52 236,10 274,10 L 326,10 L 326,142 A 24,24 0 0,1 302,166 L 32,166 A 24,24 0 0,1 8,142 Z",
+        layer2: {
+          clip: "M 0,94 L 94,94 C 126,94 144,114 167,114 C 190,114 208,94 240,94 L 334,94 L 334,174 L 0,174 Z",
+          shadow: "M 0,92.5 L 94,92.5 C 126,92.5 144,112.5 167,112.5 C 190,112.5 208,92.5 240,92.5 L 334,92.5",
+          rim: "M 0,94.5 L 94,94.5 C 126,94.5 144,114.5 167,114.5 C 190,114.5 208,94.5 240,94.5 L 334,94.5",
+          stitchShadow: "M 8,102.8 L 92,102.8 C 122,102.8 142,122.8 167,122.8 C 192,122.8 212,102.8 242,102.8 L 326,102.8",
+          stitchThread: "M 8,102 L 92,102 C 122,102 142,122 167,122 C 192,122 212,102 242,102 L 326,102"
+        },
+        hardware: (t) => `
+          <rect x="122" y="131" width="90" height="20" rx="5.5" fill="rgba(0,0,0,0.48)" transform="translate(0, 1.5)"/>
+          <rect x="122" y="131" width="90" height="20" rx="5.5" fill="url(#pouchMetalGrad)" stroke="${t.metalStroke}" stroke-width="0.9"/>
+          <rect x="124.5" y="133.5" width="85" height="15" rx="3.8" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="0.65"/>
+          <circle cx="130" cy="141" r="1.4" fill="rgba(0,0,0,0.42)"/>
+          <circle cx="204" cy="141" r="1.4" fill="rgba(0,0,0,0.42)"/>
+          <text x="167" y="144" text-anchor="middle" font-size="8.2" font-weight="800" letter-spacing="2.4" fill="${t.metalText}">BLINGA</text>
+        `,
+        thumb: `<path d="M 3,15 L 12,15 C 18,15 24,25 29,25 C 34,25 40,15 46,15 L 55,15 L 55,35 A 4,4 0 0,1 51,39 L 7,39 A 4,4 0 0,1 3,35 Z" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/><path d="M 3,28 L 19,28 C 24,28 26,31 29,31 C 32,31 34,28 39,28 L 55,28" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.8"/><rect x="21" y="32.5" width="16" height="4" rx="1.2" fill="rgba(255,255,255,0.80)"/>`
+      },
+      diagonal: {
+        label: "Slash",
+        lipClip: "M 0,40 C 84,40 188,2 334,2 L 334,142 A 32,32 0 0,1 302,174 L 32,174 A 32,32 0 0,1 0,142 Z",
+        lipShadow: "M 0,42 C 84,42 188,4 334,4",
+        lipRim: "M 0,40.5 C 84,40.5 188,2.5 334,2.5",
+        stitchShadow: "M 8,48.8 C 90,48.8 190,10.8 326,10.8 L 326,142.8 A 24,24 0 0,1 302,166.8 L 32,166.8 A 24,24 0 0,1 8,142.8 Z",
+        stitchThread: "M 8,48 C 90,48 190,10 326,10 L 326,142 A 24,24 0 0,1 302,166 L 32,166 A 24,24 0 0,1 8,142 Z",
+        layer2: {
+          clip: "M 0,104 C 98,104 202,60 334,52 L 334,174 L 0,174 Z",
+          shadow: "M 0,102.5 C 98,102.5 202,58.5 334,50.5",
+          rim: "M 0,104.5 C 98,104.5 202,60.5 334,52.5",
+          stitchShadow: "M 8,112.8 C 102,112.8 204,68.8 326,60.8",
+          stitchThread: "M 8,112 C 102,112 204,68 326,60"
+        },
+        hardware: (t) => `
+          <path d="M 304,13.5 L 320,13.5 C 322,13.5 323,14.5 323,16.5 L 323,32.5" fill="none" stroke="url(#pouchMetalGrad)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="319" cy="17.5" r="1.5" fill="${t.metal0}"/>
+        `,
+        thumb: `<path d="M 3,24 C 18,24 34,14 55,14 L 55,35 A 4,4 0 0,1 51,39 L 7,39 A 4,4 0 0,1 3,35 Z" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/><path d="M 3,33 C 20,33 36,24 55,22" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="0.9"/>`
+      },
+      clasp: {
+        label: "Clasp",
+        lipClip: "M 0,14 C 92,8 242,8 334,14 L 334,142 A 32,32 0 0,1 302,174 L 32,174 A 32,32 0 0,1 0,142 Z",
+        lipShadow: "M 0,16 C 92,10 242,10 334,16",
+        lipRim: "M 0,14.5 C 92,8.5 242,8.5 334,14.5",
+        stitchShadow: "M 8,22.8 C 96,16.8 238,16.8 326,22.8 L 326,142.8 A 24,24 0 0,1 302,166.8 L 32,166.8 A 24,24 0 0,1 8,142.8 Z",
+        stitchThread: "M 8,22 C 96,16 238,16 326,22 L 326,142 A 24,24 0 0,1 302,166 L 32,166 A 24,24 0 0,1 8,142 Z",
+        layer2: null,
+        hardware: () => "",
+        thumb: `<path d="M 3,18 C 18,16 40,16 55,18 L 55,35 A 4,4 0 0,1 51,39 L 7,39 A 4,4 0 0,1 3,35 Z" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/><path d="M 24,4 L 34,4 L 34,24 A 5,5 0 0,1 24,24 Z" fill="rgba(0,0,0,0.48)" stroke="rgba(255,255,255,0.52)" stroke-width="0.9"/><circle cx="29" cy="23.5" r="2.6" fill="rgba(255,255,255,0.88)"/>`
+      },
+      tiered: {
+        label: "Twin-Slot",
+        lipClip: "M 0,8 L 76,8 C 94,8 102,28 122,28 L 212,28 C 232,28 240,8 258,8 L 334,8 L 334,142 A 32,32 0 0,1 302,174 L 32,174 A 32,32 0 0,1 0,142 Z",
+        lipShadow: "M 0,10 L 76,10 C 94,10 102,30 122,30 L 212,30 C 232,30 240,10 258,10 L 334,10",
+        lipRim: "M 0,8.5 L 76,8.5 C 94,8.5 102,28.5 122,28.5 L 212,28.5 C 232,28.5 240,8.5 258,8.5 L 334,8.5",
+        stitchShadow: "M 8,16.8 L 74,16.8 C 90,16.8 99,36.8 120,36.8 L 214,36.8 C 235,36.8 244,16.8 260,16.8 L 326,16.8 L 326,142.8 A 24,24 0 0,1 302,166.8 L 32,166.8 A 24,24 0 0,1 8,142.8 Z",
+        stitchThread: "M 8,16 L 74,16 C 90,16 99,36 120,36 L 214,36 C 235,36 244,16 260,16 L 326,16 L 326,142 A 24,24 0 0,1 302,166 L 32,166 A 24,24 0 0,1 8,142 Z",
+        layer2: {
+          clip: "M 0,82 C 74,82 122,96 167,96 C 212,96 260,82 334,82 L 334,174 L 0,174 Z",
+          shadow: "M 0,80.5 C 74,80.5 122,94.5 167,94.5 C 212,94.5 260,80.5 334,80.5",
+          rim: "M 0,82.5 C 74,82.5 122,96.5 167,96.5 C 212,96.5 260,82.5 334,82.5",
+          stitchShadow: "M 8,90.8 C 76,90.8 122,104.8 167,104.8 C 212,104.8 258,90.8 326,90.8 M 167,96 L 167,166",
+          stitchThread: "M 8,90 C 76,90 122,104 167,104 C 212,104 258,90 326,90 M 166.2,96 L 166.2,166"
+        },
+        hardware: (t) => `
+          <text x="167" y="65" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="2.8" fill="rgba(0,0,0,0.68)">BLINGA</text>
+          <text x="167" y="64" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="2.8" fill="rgba(255,255,255,0.16)">BLINGA</text>
+          <path d="M 3,138 L 3,144 A 29,29 0 0,0 32,171 L 40,171" fill="none" stroke="url(#pouchMetalGrad)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M 331,138 L 331,144 A 29,29 0 0,1 302,171 L 294,171" fill="none" stroke="url(#pouchMetalGrad)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="167" cy="100" r="2.2" fill="url(#pouchMetalGrad)" stroke="${t.metalStroke}" stroke-width="0.6"/>
+        `,
+        thumb: `<path d="M 3,17 L 13,17 C 16,17 18,22 22,22 L 36,22 C 40,22 42,17 45,17 L 55,17 L 55,35 A 4,4 0 0,1 51,39 L 7,39 A 4,4 0 0,1 3,35 Z" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/><path d="M 3,28 C 14,28 22,31 29,31 C 36,31 44,28 55,28 M 29,31 L 29,39" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="0.9"/>`
+      }
+    };
+
+    const WALLET_POUCH_TEXTURES = {
+      saffiano: {
+        label: "Saffiano",
+        sw: "tx-saffiano",
+        pattern: "url(#pouchSaffianoSheen)",
+        reliefFilter: "url(#pouchLeatherRelief)",
+        reliefOpacity: "0.22"
+      },
+      croc: {
+        label: "Crocodile",
+        sw: "tx-croc",
+        pattern: "url(#pouchCrocPattern)",
+        reliefFilter: "url(#pouchLeatherRelief)",
+        reliefOpacity: "0"
+      },
+      pebbled: {
+        label: "Leather",
+        sw: "tx-pebbled",
+        pattern: "url(#pouchPebbledPattern)",
+        reliefFilter: "url(#pouchLeatherRelief)",
+        reliefOpacity: "0"
+      },
+      boxy: {
+        label: "Boxy",
+        sw: "tx-boxy",
+        pattern: "url(#pouchBoxyPattern)",
+        reliefFilter: "url(#pouchLeatherRelief)",
+        reliefOpacity: "0"
+      },
+      woven: {
+        label: "Woven",
+        sw: "tx-woven",
+        pattern: "url(#pouchWovenPattern)",
+        reliefFilter: "url(#pouchLeatherRelief)",
+        reliefOpacity: "0.10"
+      }
+    };
+
+    const POUCH_TEXTURE_URLS = {};
+    let pouchTextureBuilder = null;
+
+    function getPouchTextureBuilder() {
+      if (pouchTextureBuilder) return pouchTextureBuilder;
+      function hash2i(ix, iy, seed) {
+        let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(seed, 1442695041);
+        n = (n ^ (n >>> 13)) >>> 0;
+        n = Math.imul(n, 1274126177) >>> 0;
+        return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+      }
+      function periodicNoise(x, y, W, H, px, py, seed) {
+        const fx = (x / W) * px;
+        const fy = (y / H) * py;
+        const ix0 = ((Math.floor(fx) % px) + px) % px;
+        const iy0 = ((Math.floor(fy) % py) + py) % py;
+        const ix1 = (ix0 + 1) % px;
+        const iy1 = (iy0 + 1) % py;
+        const tx = fx - Math.floor(fx);
+        const ty = fy - Math.floor(fy);
+        const sx = tx * tx * (3 - 2 * tx);
+        const sy = ty * ty * (3 - 2 * ty);
+        const v00 = hash2i(ix0, iy0, seed);
+        const v10 = hash2i(ix1, iy0, seed);
+        const v01 = hash2i(ix0, iy1, seed);
+        const v11 = hash2i(ix1, iy1, seed);
+        const a = v00 + (v10 - v00) * sx;
+        const b = v01 + (v11 - v01) * sx;
+        return a + (b - a) * sy;
+      }
+      function shadeHeightmapToPng(W, H, hArr, cArr, opts) {
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const ctx = c.getContext("2d");
+        if (!ctx) return "";
+        const img = ctx.createImageData(W, H);
+        const out = img.data;
+        const lx = -0.5403, ly = -0.7604, lz = 0.3602;
+        const hx = -0.3672, hy = -0.5168, hz = 0.7727;
+        const bump = opts.bump;
+        const diffStr = opts.diffStrength;
+        const specStr = opts.specStrength;
+        const shin = opts.shininess;
+        const crevStr = opts.creviceStrength;
+        const aoStr = opts.aoStrength;
+        const maxHi = opts.maxHi;
+        const maxSh = opts.maxSh;
+        for (let y = 0; y < H; y++) {
+          const ym = (y - 1 + H) % H;
+          const yp = (y + 1) % H;
+          const row = y * W;
+          const rowM = ym * W;
+          const rowP = yp * W;
+          for (let x = 0; x < W; x++) {
+            const xm = (x - 1 + W) % W;
+            const xp = (x + 1) % W;
+            const idx = row + x;
+            const gx = (hArr[row + xp] - hArr[row + xm]) * 0.5 * bump;
+            const gy = (hArr[rowP + x] - hArr[rowM + x]) * 0.5 * bump;
+            const invLen = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+            const nx = -gx * invLen;
+            const ny = -gy * invLen;
+            const nz = invLen;
+            const ndotl = Math.max(0, nx * lx + ny * ly + nz * lz);
+            const ndoth = Math.max(0, nx * hx + ny * hy + nz * hz);
+            const spec = Math.pow(ndoth, shin) * specStr;
+            const diff = (ndotl - lz) * diffStr;
+            const delta = diff + spec - cArr[idx] * crevStr + (hArr[idx] - 0.65) * aoStr;
+            const p = idx * 4;
+            if (delta >= 0) {
+              out[p] = 255;
+              out[p + 1] = 255;
+              out[p + 2] = 255;
+              out[p + 3] = Math.min(255, Math.round(Math.min(maxHi, delta) * 255));
+            } else {
+              out[p] = 0;
+              out[p + 1] = 0;
+              out[p + 2] = 0;
+              out[p + 3] = Math.min(255, Math.round(Math.min(maxSh, -delta) * 255));
+            }
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        return c.toDataURL("image/png");
+      }
+      function buildSpatialBuckets(seedsX, seedsY, W, H, cellSz) {
+        const cols = Math.ceil(W / cellSz);
+        const rows = Math.ceil(H / cellSz);
+        const buckets = Array.from({ length: cols * rows }, () => []);
+        for (let i = 0; i < seedsX.length; i++) {
+          const bx = ((Math.floor(seedsX[i] / cellSz) % cols) + cols) % cols;
+          const by = ((Math.floor(seedsY[i] / cellSz) % rows) + rows) % rows;
+          buckets[by * cols + bx].push(i);
+        }
+        return { cols, rows, cellSz, buckets };
+      }
+      function evalVoronoi(W, H, seedsX, seedsY, seedsR, grid, warpAmp, warpPx, warpPy, warpSeed, outH, outC, opts) {
+        const halfW = W * 0.5;
+        const halfH = H * 0.5;
+        const { cols, rows, cellSz, buckets } = grid;
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const wx = (periodicNoise(x, y, W, H, warpPx, warpPy, warpSeed) - 0.5) * warpAmp;
+            const wy = (periodicNoise(x, y, W, H, warpPx, warpPy, warpSeed + 7) - 0.5) * warpAmp;
+            let px = (x + wx) % W; if (px < 0) px += W;
+            let py = (y + wy) % H; if (py < 0) py += H;
+            const bx0 = Math.floor(px / cellSz);
+            const by0 = Math.floor(py / cellSz);
+            let d1 = 1e9, d2 = 1e9, best = 0;
+            for (let oy = -1; oy <= 1; oy++) {
+              const by = ((by0 + oy) % rows + rows) % rows;
+              const rowOff = by * cols;
+              for (let ox = -1; ox <= 1; ox++) {
+                const bx = ((bx0 + ox) % cols + cols) % cols;
+                const list = buckets[rowOff + bx];
+                for (let k = 0; k < list.length; k++) {
+                  const si = list[k];
+                  let dx = seedsX[si] - px;
+                  if (dx > halfW) dx -= W; else if (dx < -halfW) dx += W;
+                  let dy = seedsY[si] - py;
+                  if (dy > halfH) dy -= H; else if (dy < -halfH) dy += H;
+                  const dist = Math.sqrt(dx * dx + dy * dy);
+                  if (dist < d1) {
+                    d2 = d1;
+                    d1 = dist;
+                    best = si;
+                  } else if (dist < d2) {
+                    d2 = dist;
+                  }
+                }
+              }
+            }
+            const edge = d2 - d1;
+            const idx = y * W + x;
+            const crev = Math.exp(-(edge * edge) / (opts.crevWidth * opts.crevWidth));
+            let dome = Math.pow(Math.min(1, edge / opts.domeEdge), opts.domePow);
+            dome *= (0.90 + 0.11 * seedsR[best]);
+            const micro1 = periodicNoise(x, y, W, H, opts.microPx, opts.microPy, opts.microSeed);
+            const micro2 = periodicNoise(x, y, W, H, opts.microPx2, opts.microPy2, opts.microSeed + 19);
+            const micro = micro1 * 0.6 + micro2 * 0.4;
+            let extraCrev = 0;
+            if (opts.crocCracks) {
+              const ridge = 1 - Math.abs(2 * periodicNoise(px, py, W, H, 68, 36, 419) - 1);
+              extraCrev = 0.28 * dome * Math.pow(ridge, 10);
+              const archCr = 1 - Math.abs(2 * periodicNoise(px, py, W, H, 40, 22, 521) - 1);
+              extraCrev += 0.18 * dome * Math.pow(archCr, 11);
+            }
+            if (opts.pebbledVeins) {
+              const vein = 1 - Math.abs(2 * periodicNoise(px, py, W, H, 8, 8, 313) - 1);
+              extraCrev = 0.34 * Math.pow(vein, 14);
+            }
+            outH[idx] = Math.max(0, Math.min(1, dome + (micro - 0.5) * opts.microAmp - extraCrev * 0.4));
+            outC[idx] = Math.min(1, crev + extraCrev);
+          }
+        }
+      }
+      function bindTexture(key, url, cssVar, svgId) {
+        if (!url) return;
+        POUCH_TEXTURE_URLS[key] = url;
+        document.documentElement.style.setProperty(cssVar, `url("${url}")`);
+        const el = document.getElementById(svgId);
+        if (el) {
+          el.setAttribute("href", url);
+          el.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", url);
+        }
+      }
+      pouchTextureBuilder = function buildOne(key) {
+        if (POUCH_TEXTURE_URLS[key]) return;
+        try {
+          if (key === "croc") {
+            const W = 668, H = 352, nRows = 10, rowH = H / nRows;
+            const sx = [], sy = [], sr = [];
+            for (let r = 0; r < nRows; r++) {
+              let x = 12 + (r % 2) * 10;
+              let col = 0;
+              while (x < W - 14) {
+                const u = x / W;
+                const centerProx = Math.exp(-Math.pow((u - 0.5) / 0.19, 2));
+                const arch = 11.0 * Math.sin(u * Math.PI * 2) - 6.0 * Math.cos(u * Math.PI * 2);
+                const baseY = ((r + 0.5) * rowH + arch + (hash2i(r, col, 21) - 0.5) * (5.2 + 3.6 * centerProx) + H) % H;
+                if (centerProx > 0.44 && hash2i(r, col, 37) > 0.36) {
+                  sx.push((x + (hash2i(r, col, 41) - 0.5) * 5.0 + W) % W);
+                  sy.push((baseY - 7.6 + H) % H);
+                  sr.push(hash2i(r, col, 51));
+                  sx.push((x + (hash2i(r, col, 43) - 0.5) * 5.0 + W) % W);
+                  sy.push((baseY + 7.6 + H) % H);
+                  sr.push(hash2i(r, col, 53));
+                } else {
+                  sx.push(x);
+                  sy.push(baseY);
+                  sr.push(hash2i(r, col, 61));
+                }
+                const step = 45.0 - 23.6 * centerProx + (hash2i(r, col, 71) - 0.5) * 8.4;
+                x += step;
+                col++;
+              }
+            }
+            const grid = buildSpatialBuckets(sx, sy, W, H, 48);
+            const hArr = new Float32Array(W * H);
+            const cArr = new Float32Array(W * H);
+            evalVoronoi(W, H, sx, sy, sr, grid, 5.0, 28, 16, 101, hArr, cArr, {
+              crevWidth: 1.55,
+              domeEdge: 3.8,
+              domePow: 0.28,
+              microPx: 210,
+              microPy: 112,
+              microPx2: 360,
+              microPy2: 192,
+              microSeed: 149,
+              microAmp: 0.10,
+              crocCracks: true,
+              pebbledVeins: false
+            });
+            const url = shadeHeightmapToPng(W, H, hArr, cArr, {
+              bump: 8.8,
+              diffStrength: 0.56,
+              specStrength: 0.44,
+              shininess: 32,
+              creviceStrength: 0.92,
+              aoStrength: 0.06,
+              maxHi: 0.38,
+              maxSh: 0.88
+            });
+            bindTexture("croc", url, "--pouch-tx-croc", "pouchCrocImg");
+          } else if (key === "pebbled") {
+            const W = 288, H = 288, gN = 22, cell = W / gN;
+            const sx = [], sy = [], sr = [];
+            for (let gy = 0; gy < gN; gy++) {
+              for (let gx = 0; gx < gN; gx++) {
+                const jx = (hash2i(gx, gy, 211) - 0.5) * cell * 0.84;
+                const jy = (hash2i(gx, gy, 223) - 0.5) * cell * 0.84;
+                sx.push(((gx + 0.5) * cell + jx + W) % W);
+                sy.push(((gy + 0.5) * cell + jy + H) % H);
+                sr.push(hash2i(gx, gy, 227));
+              }
+            }
+            const grid = buildSpatialBuckets(sx, sy, W, H, 24);
+            const hArr = new Float32Array(W * H);
+            const cArr = new Float32Array(W * H);
+            evalVoronoi(W, H, sx, sy, sr, grid, 3.4, 24, 24, 251, hArr, cArr, {
+              crevWidth: 1.15,
+              domeEdge: 2.7,
+              domePow: 0.30,
+              microPx: 120,
+              microPy: 120,
+              microPx2: 210,
+              microPy2: 210,
+              microSeed: 263,
+              microAmp: 0.085,
+              crocCracks: false,
+              pebbledVeins: true
+            });
+            const url = shadeHeightmapToPng(W, H, hArr, cArr, {
+              bump: 8.2,
+              diffStrength: 0.54,
+              specStrength: 0.28,
+              shininess: 22,
+              creviceStrength: 0.82,
+              aoStrength: 0.07,
+              maxHi: 0.28,
+              maxSh: 0.82
+            });
+            bindTexture("pebbled", url, "--pouch-tx-pebbled", "pouchPebbledImg");
+          } else if (key === "boxy") {
+            const W = 288, H = 288, P = 72, edgeLen = P * Math.SQRT1_2;
+            const hArr = new Float32Array(W * H);
+            const cArr = new Float32Array(W * H);
+            const nRibs = 15;
+            const nStitches = 7;
+            for (let y = 0; y < H; y++) {
+              for (let x = 0; x < W; x++) {
+                const s = (x + y) / P;
+                const t = (x - y + 576) / P;
+                const u = s - Math.floor(s);
+                const v = t - Math.floor(t);
+                const du = Math.min(u, 1 - u);
+                const dv = Math.min(v, 1 - v);
+                const dSeam = Math.min(du, dv) * edgeLen;
+                const cushion = Math.pow(Math.max(0, Math.sin(Math.PI * u) * Math.sin(Math.PI * v)), 0.46);
+                const ru = Math.cos(2 * Math.PI * nRibs * u);
+                const rv = Math.cos(2 * Math.PI * nRibs * v);
+                const riu = Math.pow(0.5 + 0.5 * ru, 1.35);
+                const riv = Math.pow(0.5 + 0.5 * rv, 1.35);
+                const weave = 0.50 * riu + 0.50 * riv + 0.22 * (ru * rv);
+                const weaveMask = Math.min(1, Math.max(0, (dSeam - 1.9) / 3.2));
+                const grain = (periodicNoise(x, y, W, H, 192, 192, 617) - 0.5) * 0.03;
+                let hVal = cushion * 0.84 + weave * weaveMask * 0.15 + grain;
+                let crev = Math.exp(-(dSeam * dSeam) / 3.8) * 0.94;
+                let thread = 0;
+                const dU = du * edgeLen;
+                if (dU < 1.55) {
+                  const ph = (v * nStitches) % 1;
+                  if (ph < 0.58) {
+                    thread = Math.max(thread, Math.sin(Math.PI * (ph / 0.58)) * Math.exp(-(dU * dU) / 0.65));
+                  } else if (ph < 0.72) {
+                    crev = Math.min(1, crev + 0.18 * Math.exp(-(dU * dU) / 0.7));
+                  }
+                }
+                const dV = dv * edgeLen;
+                if (dV < 1.55) {
+                  const ph = (u * nStitches) % 1;
+                  if (ph < 0.58) {
+                    thread = Math.max(thread, Math.sin(Math.PI * (ph / 0.58)) * Math.exp(-(dV * dV) / 0.65));
+                  } else if (ph < 0.72) {
+                    crev = Math.min(1, crev + 0.18 * Math.exp(-(dV * dV) / 0.7));
+                  }
+                }
+                hVal = Math.min(1, hVal + thread * 0.19);
+                crev *= (1 - thread * 0.52);
+                const idx = y * W + x;
+                hArr[idx] = Math.max(0, Math.min(1, hVal));
+                cArr[idx] = crev;
+              }
+            }
+            const url = shadeHeightmapToPng(W, H, hArr, cArr, {
+              bump: 10.5,
+              diffStrength: 0.64,
+              specStrength: 0.28,
+              shininess: 24,
+              creviceStrength: 0.90,
+              aoStrength: 0.14,
+              maxHi: 0.34,
+              maxSh: 0.88
+            });
+            bindTexture("boxy", url, "--pouch-tx-boxy", "pouchBoxyImg");
+          }
+        } catch (e) {
+          console.warn("Procedural wallet texture init failed:", e);
+        }
+      };
+      return pouchTextureBuilder;
+    }
+
+    function initWalletProceduralTextures(allNow = false) {
+      const buildOne = getPouchTextureBuilder();
+      if (allNow) {
+        buildOne("croc");
+        buildOne("pebbled");
+        buildOne("boxy");
+        return;
+      }
+      if (appWalletTexture === "croc" || appWalletTexture === "pebbled" || appWalletTexture === "boxy") {
+        buildOne(appWalletTexture);
+      }
+      if (!POUCH_TEXTURE_URLS.scheduled) {
+        POUCH_TEXTURE_URLS.scheduled = true;
+        setTimeout(() => {
+          buildOne("croc");
+          buildOne("pebbled");
+          buildOne("boxy");
+        }, 60);
+      }
+    }
+
     function applyWalletColorTheme() {
+      initWalletProceduralTextures(false);
       if (!WALLET_POUCH_THEMES[appWalletColor]) {
         appWalletColor = "blue";
         safeStore.setItem("wallet_pouch_color", appWalletColor);
       }
+      if (!WALLET_POUCH_TEXTURES[appWalletTexture]) {
+        appWalletTexture = "saffiano";
+        safeStore.setItem("wallet_pouch_texture", appWalletTexture);
+      }
+      if (!WALLET_POUCH_DESIGNS[appWalletDesign]) {
+        appWalletDesign = "classic";
+        safeStore.setItem("wallet_pouch_design", appWalletDesign);
+      }
       document.documentElement.dataset.walletColor = appWalletColor;
+      document.documentElement.dataset.walletTexture = appWalletTexture;
+      document.documentElement.dataset.walletDesign = appWalletDesign;
       const t = WALLET_POUCH_THEMES[appWalletColor];
+      const tx = WALLET_POUCH_TEXTURES[appWalletTexture];
+      const d = WALLET_POUCH_DESIGNS[appWalletDesign];
+
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--pouch-metal-0", t.metal0);
+      rootStyle.setProperty("--pouch-metal-1", t.metal1);
+      rootStyle.setProperty("--pouch-metal-2", t.metal2);
+      rootStyle.setProperty("--pouch-metal-stroke", t.metalStroke);
+
       document.getElementById("pouchStop0")?.setAttribute("stop-color", t.lip0);
       document.getElementById("pouchStop1")?.setAttribute("stop-color", t.lip1);
       document.getElementById("pouchStop2")?.setAttribute("stop-color", t.lip2);
       document.getElementById("pouchHilite0")?.setAttribute("stop-color", t.hi0);
       document.getElementById("pouchHilite1")?.setAttribute("stop-color", t.hi1);
+      document.getElementById("pouchMetalStop0")?.setAttribute("stop-color", t.metal0);
+      document.getElementById("pouchMetalStop1")?.setAttribute("stop-color", t.metal1);
+      document.getElementById("pouchMetalStop2")?.setAttribute("stop-color", t.metal2);
       document.getElementById("pouchReliefLight")?.setAttribute("lighting-color", t.relief);
+      document.getElementById("pouchPebbledLight")?.setAttribute("lighting-color", t.relief);
+      document.getElementById("pouchTextureRect")?.setAttribute("fill", tx.pattern);
+      document.getElementById("pouchLayer2TextureRect")?.setAttribute("fill", tx.pattern);
+
+      document.getElementById("pouchLipClipPath")?.setAttribute("d", d.lipClip);
+      document.getElementById("pouchLipShadowPath")?.setAttribute("d", d.lipShadow);
       document.getElementById("pouchLipShadowPath")?.setAttribute("stroke", t.lipShadow);
+      document.getElementById("pouchLipRimPath")?.setAttribute("d", d.lipRim);
       document.getElementById("pouchLipRimPath")?.setAttribute("stroke", t.lipRim);
+      document.getElementById("pouchStitchShadowPath")?.setAttribute("d", d.stitchShadow);
       document.getElementById("pouchStitchShadowPath")?.setAttribute("stroke", t.stitchShadow);
+      document.getElementById("pouchStitchThreadPath")?.setAttribute("d", d.stitchThread);
       document.getElementById("pouchStitchThreadPath")?.setAttribute("stroke", t.stitchThread);
+
+      const l2Group = document.getElementById("pouchLayer2Group");
+      if (l2Group) {
+        if (d.layer2) {
+          l2Group.style.display = "";
+          document.getElementById("pouchLayer2ClipPath")?.setAttribute("d", d.layer2.clip);
+          document.getElementById("pouchLayer2ShadowPath")?.setAttribute("d", d.layer2.shadow);
+          document.getElementById("pouchLayer2RimPath")?.setAttribute("d", d.layer2.rim);
+          document.getElementById("pouchLayer2RimPath")?.setAttribute("stroke", t.lipRim);
+          document.getElementById("pouchLayer2StitchShadowPath")?.setAttribute("d", d.layer2.stitchShadow);
+          document.getElementById("pouchLayer2StitchShadowPath")?.setAttribute("stroke", t.stitchShadow);
+          document.getElementById("pouchLayer2StitchThreadPath")?.setAttribute("d", d.layer2.stitchThread);
+          document.getElementById("pouchLayer2StitchThreadPath")?.setAttribute("stroke", t.stitchThread);
+        } else {
+          l2Group.style.display = "none";
+        }
+      }
+      const hwGroup = document.getElementById("pouchDesignHardware");
+      if (hwGroup) {
+        hwGroup.innerHTML = typeof d.hardware === "function" ? d.hardware(t) : "";
+      }
+
+      const reliefEl = document.getElementById("pouchReliefRect");
+      if (reliefEl) {
+        reliefEl.setAttribute("filter", tx.reliefFilter);
+        reliefEl.setAttribute("opacity", tx.reliefOpacity);
+      }
     }
 
     function applyAppearancePreferences() {
@@ -8032,6 +9593,24 @@
       renderSettingsModal();
     }
 
+    function setWalletTexture(texture) {
+      if (!WALLET_POUCH_TEXTURES[texture]) return;
+      SoundFX.playMetalClick();
+      appWalletTexture = texture;
+      safeStore.setItem("wallet_pouch_texture", appWalletTexture);
+      applyAppearancePreferences();
+      renderSettingsModal();
+    }
+
+    function setWalletDesign(design) {
+      if (!WALLET_POUCH_DESIGNS[design]) return;
+      SoundFX.playMetalClick();
+      appWalletDesign = design;
+      safeStore.setItem("wallet_pouch_design", appWalletDesign);
+      applyAppearancePreferences();
+      renderSettingsModal();
+    }
+
     function setCardOrientation(orient) {
       exitCardFocus(true, true);
       cancelWheelGlide();
@@ -8074,6 +9653,7 @@
 
     function openSettingsModal() {
       closeLockActionMenu();
+      initWalletProceduralTextures(true);
       renderSettingsModal();
       document.getElementById("settingsModal").classList.add("open");
     }
@@ -8094,8 +9674,12 @@
         { id: "grid",   label: "Fine Grid",  sw: "sw-grid" },
         { id: "carbon", label: "Carbon",     sw: "sw-carbon" }
       ];
-      const walletColorOptions = ["blue", "red", "yellow", "brown"];
+      const walletColorOptions = ["blue", "black", "red", "yellow", "brown"];
+      const walletTextureOptions = ["saffiano", "croc", "pebbled", "boxy", "woven"];
+      const walletDesignOptions = ["classic", "chevron", "diagonal", "clasp", "tiered"];
       const activeWalletTheme = WALLET_POUCH_THEMES[appWalletColor] || WALLET_POUCH_THEMES.blue;
+      const activeWalletTexture = WALLET_POUCH_TEXTURES[appWalletTexture] || WALLET_POUCH_TEXTURES.saffiano;
+      const activeWalletDesign = WALLET_POUCH_DESIGNS[appWalletDesign] || WALLET_POUCH_DESIGNS.classic;
       const activeBgObj = bgOptions.find(o => o.id === appBgStyle) || bgOptions[0];
       const checkSvg = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
       const vertGlyph = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="5" rx="1.5" opacity="0.45"/><rect x="3" y="10" width="18" height="6" rx="1.5"/><rect x="4" y="18" width="16" height="4" rx="1.5" opacity="0.45"/></svg>`;
@@ -8130,6 +9714,31 @@
 
         <div class="settings-row-block">
           <div class="settings-section-lbl">
+            <span>Wallet Design</span>
+            <span class="settings-section-val">${esc(activeWalletDesign.label)}</span>
+          </div>
+          <div class="wallet-design-grid" role="group" aria-label="Wallet Design">
+            ${walletDesignOptions.map(did => {
+              const dCfg = WALLET_POUCH_DESIGNS[did];
+              return `
+                <button type="button" class="wallet-design-btn ${appWalletDesign === did ? "selected" : ""}" onclick="setWalletDesign('${did}')">
+                  <div class="wallet-design-swatch" style="background: ${activeWalletTheme.swatch};">
+                    <svg viewBox="0 0 58 40" preserveAspectRatio="none" aria-hidden="true">
+                      <rect x="8" y="9" width="42" height="14" rx="2.5" fill="rgba(255,255,255,0.22)"/>
+                      <rect x="11" y="6" width="36" height="12" rx="2" fill="rgba(255,255,255,0.14)"/>
+                      ${dCfg.thumb}
+                    </svg>
+                    <span class="bg-swatch-check">${checkSvg}</span>
+                  </div>
+                  <span>${esc(dCfg.label)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="settings-row-block">
+          <div class="settings-section-lbl">
             <span>Wallet Color</span>
             <span class="settings-section-val">${esc(activeWalletTheme.label)}</span>
           </div>
@@ -8142,6 +9751,26 @@
                     <span class="bg-swatch-check">${checkSvg}</span>
                   </div>
                   <span>${esc(cfg.label)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="settings-row-block">
+          <div class="settings-section-lbl">
+            <span>Wallet Texture</span>
+            <span class="settings-section-val">${esc(activeWalletTexture.label)}</span>
+          </div>
+          <div class="wallet-texture-grid" role="group" aria-label="Wallet Texture">
+            ${walletTextureOptions.map(tid => {
+              const txCfg = WALLET_POUCH_TEXTURES[tid];
+              return `
+                <button type="button" class="wallet-texture-btn ${appWalletTexture === tid ? "selected" : ""}" onclick="setWalletTexture('${tid}')">
+                  <div class="wallet-texture-swatch ${txCfg.sw}" style="background: ${activeWalletTheme.swatch};">
+                    <span class="bg-swatch-check">${checkSvg}</span>
+                  </div>
+                  <span>${esc(txCfg.label)}</span>
                 </button>
               `;
             }).join("")}
@@ -8200,6 +9829,9 @@
     }
 
     function bankLogoHTML(b, lazy = false) {
+      if (b.cardStyle === "royal") {
+        return `<span class="logo-pill" style="background:linear-gradient(145deg,#1d1b18,#0a0907);border:1px solid rgba(235,209,144,0.45);padding:5px 9px;">${royalCrownSVG(false)}</span>`;
+      }
       const cls = b.bareLogo ? "logo-pill bare" : "logo-pill";
       const txtCls = b.light ? "logo-fallback" : "logo-fallback light-txt";
       if (!b.logoUrl) return `<span class="${cls}"><span class="${txtCls}">${esc(b.name)}</span></span>`;
@@ -8221,8 +9853,158 @@
         </div>`;
     }
 
+    function amexGuillocheSVG(uid, isLight) {
+      const ink = isLight ? "#181a1f" : "#efe9da";
+      const op = isLight ? "0.11" : "0.12";
+      const patId = `amexGuil_${uid}`;
+      return `
+        <svg class="amex-guilloche-bg" viewBox="0 0 376 239" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="${patId}" width="48" height="48" patternUnits="userSpaceOnUse">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="${ink}" stroke-width="0.55" opacity="${op}"/>
+              <circle cx="24" cy="24" r="13" fill="none" stroke="${ink}" stroke-width="0.45" stroke-dasharray="2.2 1.6" opacity="${op}"/>
+              <ellipse cx="24" cy="24" rx="19" ry="9" fill="none" stroke="${ink}" stroke-width="0.45" opacity="${op}"/>
+              <ellipse cx="24" cy="24" rx="9" ry="19" fill="none" stroke="${ink}" stroke-width="0.45" opacity="${op}"/>
+              <path d="M0 24Q12 14 24 24T48 24M24 0Q14 12 24 24T24 48" fill="none" stroke="${ink}" stroke-width="0.45" opacity="${op}"/>
+              <circle cx="0" cy="0" r="12" fill="none" stroke="${ink}" stroke-width="0.4" opacity="${op}"/>
+              <circle cx="48" cy="0" r="12" fill="none" stroke="${ink}" stroke-width="0.4" opacity="${op}"/>
+              <circle cx="0" cy="48" r="12" fill="none" stroke="${ink}" stroke-width="0.4" opacity="${op}"/>
+              <circle cx="48" cy="48" r="12" fill="none" stroke="${ink}" stroke-width="0.4" opacity="${op}"/>
+            </pattern>
+          </defs>
+          <rect width="376" height="239" fill="url(#${patId})"/>
+        </svg>`;
+    }
+
+    function amexBorderSVG(uid, isLight) {
+      const ink = isLight ? "#15171c" : "#dfd4ba";
+      const cornerId = `amexCorner_${uid}`;
+      const chainHId = `amexChainH_${uid}`;
+      const chainVId = `amexChainV_${uid}`;
+      return `
+        <svg class="amex-border-svg" viewBox="0 0 376 239" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="${chainHId}" width="10" height="8" patternUnits="userSpaceOnUse">
+              <path d="M0 4C2.5 0.8 5 0.8 5 4C5 7.2 7.5 7.2 10 4" fill="none" stroke="${ink}" stroke-width="0.85" opacity="0.72"/>
+              <path d="M0 4C2.5 7.2 5 7.2 5 4C5 0.8 7.5 0.8 10 4" fill="none" stroke="${ink}" stroke-width="0.65" opacity="0.45"/>
+              <circle cx="5" cy="4" r="0.85" fill="${ink}" opacity="0.62"/>
+            </pattern>
+            <pattern id="${chainVId}" width="8" height="10" patternUnits="userSpaceOnUse">
+              <path d="M4 0C0.8 2.5 0.8 5 4 5C7.2 5 7.2 7.5 4 10" fill="none" stroke="${ink}" stroke-width="0.85" opacity="0.72"/>
+              <path d="M4 0C7.2 2.5 7.2 5 4 5C0.8 5 0.8 7.5 4 10" fill="none" stroke="${ink}" stroke-width="0.65" opacity="0.45"/>
+              <circle cx="4" cy="5" r="0.85" fill="${ink}" opacity="0.62"/>
+            </pattern>
+            <g id="${cornerId}">
+              <path d="M0 24V6C0 2.7 2.7 0 6 0H24" fill="none" stroke="${ink}" stroke-width="1.3"/>
+              <path d="M4 21V8C4 5.8 5.8 4 8 4H21" fill="none" stroke="${ink}" stroke-width="0.85" opacity="0.82"/>
+              <path d="M2 16C5 16 7 14 7 11C7 8 10 6 13 6C15.5 6 16.5 4.2 16.5 2" fill="none" stroke="${ink}" stroke-width="1" stroke-linecap="round"/>
+              <path d="M3 11C6.5 11.5 9 9.5 11 6C12.2 3.8 14.5 2.5 19 2.5" fill="none" stroke="${ink}" stroke-width="0.75" opacity="0.75"/>
+              <circle cx="6.2" cy="6.2" r="2.2" fill="${ink}" opacity="0.85"/>
+              <circle cx="11.5" cy="11.5" r="1.2" fill="${ink}" opacity="0.65"/>
+              <path d="M5 19C8 19 10 17 10 14.5C10 12 12 10 14.5 10C17 10 19 8 19 5" fill="none" stroke="${ink}" stroke-width="0.8" opacity="0.68"/>
+            </g>
+          </defs>
+          <!-- Outer and inner engraved borders -->
+          <rect x="6" y="6" width="364" height="227" rx="11" fill="none" stroke="${ink}" stroke-width="1.05" opacity="0.78"/>
+          <rect x="12.5" y="12.5" width="351" height="214" rx="7" fill="none" stroke="${ink}" stroke-width="0.7" opacity="0.58"/>
+          <!-- Braided guilloche border channels -->
+          <rect x="26" y="5.5" width="324" height="8" fill="url(#${chainHId})"/>
+          <rect x="26" y="225.5" width="324" height="8" fill="url(#${chainHId})"/>
+          <rect x="5.5" y="26" width="8" height="187" fill="url(#${chainVId})"/>
+          <rect x="362.5" y="26" width="8" height="187" fill="url(#${chainVId})"/>
+          <!-- Ornate baroque corner flourishes -->
+          <use href="#${cornerId}" x="5.5" y="5.5"/>
+          <use href="#${cornerId}" transform="translate(370.5, 5.5) scale(-1, 1)"/>
+          <use href="#${cornerId}" transform="translate(5.5, 233.5) scale(1, -1)"/>
+          <use href="#${cornerId}" transform="translate(370.5, 233.5) scale(-1, -1)"/>
+          <!-- Micro copyright -->
+          <text x="275" y="222" fill="${ink}" font-size="4.6" font-weight="700" letter-spacing="0.5" opacity="0.58">© AMEX</text>
+          <text x="346" y="220" fill="${ink}" font-size="5.2" font-weight="700" opacity="0.65">®</text>
+        </svg>`;
+    }
+
+    function amexCenturionSVG(uid, isLight) {
+      const ink = isLight ? "#14161a" : "#efe8d4";
+      const plateGradId = `centPlate_${uid}`;
+      const ringGradId = `centRing_${uid}`;
+      const plateStops = isLight
+        ? ["#f8fafc", "#dde2ea", "#b8c0cc"]
+        : ["#2e3038", "#17181d", "#090a0d"];
+      return `
+        <svg class="amex-centurion-svg" viewBox="0 0 96 116" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="${plateGradId}" cx="42%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="${plateStops[0]}"/>
+              <stop offset="60%" stop-color="${plateStops[1]}"/>
+              <stop offset="100%" stop-color="${plateStops[2]}"/>
+            </radialGradient>
+            <linearGradient id="${ringGradId}" x1="0" y1="0" x2="96" y2="116" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${ink}" stop-opacity="0.92"/>
+              <stop offset="50%" stop-color="${ink}" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="${ink}" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer oval frame -->
+          <ellipse cx="48" cy="58" rx="42" ry="52" fill="url(#${plateGradId})" stroke="url(#${ringGradId})" stroke-width="2.1"/>
+          <ellipse cx="48" cy="58" rx="38.5" ry="48.5" fill="none" stroke="${ink}" stroke-width="0.9" stroke-dasharray="2.2 1.6" opacity="0.72"/>
+          <ellipse cx="48" cy="58" rx="35.5" ry="45.2" fill="none" stroke="${ink}" stroke-width="1.2" opacity="0.88"/>
+
+          <!-- Roman Centurion Helmet & Profile Bust -->
+          <g stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Flowing Plume Crest -->
+            <path d="M35 16C20 24 16 44 19 64C22 72 26 78 29 82L34 74C29 63 29 43 37 26Z" fill="${ink}" fill-opacity="0.16" stroke-width="1.25"/>
+            <path d="M33 21C23 31 20 48 23 65M31 27C25 37 23 51 26 67M29 34C26 44 26 56 29 69" stroke-width="0.75" opacity="0.78"/>
+            <path d="M35 16C43 13 54 14 61 21C66 26 67 34 65 40C59 34 49 32 39 36C36 28 34 22 35 16Z" fill="${ink}" fill-opacity="0.22" stroke-width="1.2"/>
+            <!-- Helmet Dome & Brow Band -->
+            <path d="M36 39C38 26 49 20 60 25C68 29 70 39 67 46C61 42 52 41 44 45Z" fill="${ink}" fill-opacity="0.12" stroke-width="1.35"/>
+            <path d="M40 43C48 38 60 39 68 45L66 49C58 45 48 45 40 49Z" fill="${ink}" fill-opacity="0.30" stroke-width="1.15"/>
+            <!-- Hinged Cheek Guard (Buccula) -->
+            <path d="M41 49L53 49C53 58 50 67 45 72C40 70 38 61 41 49Z" fill="${ink}" fill-opacity="0.18" stroke-width="1.25"/>
+            <path d="M44 53L49 53M43 58L49 58M43 63L48 63" stroke-width="0.7" opacity="0.65"/>
+            <!-- Classical Profile (Nose, Lips, Chin, Eye) -->
+            <path d="M64 47L68 57L65 59L66 63L63 65L65 69C62 74 56 75 51 73" fill="none" stroke-width="1.45"/>
+            <path d="M58 53C60 52 63 52.5 64 54" stroke-width="1.1"/>
+            <circle cx="60.5" cy="54.2" r="1.05" fill="${ink}"/>
+            <!-- Neck & Sculpted Armor Shoulders -->
+            <path d="M40 71L33 88C43 96 59 96 71 86L63 72" fill="${ink}" fill-opacity="0.14" stroke-width="1.35"/>
+            <path d="M36 81C46 86 58 85 67 79M39 87C48 91 58 90 66 85" stroke-width="0.85" opacity="0.72"/>
+            <!-- Ornamental Laurel & Ring Accents -->
+            <path d="M45 27C52 25 60 28 64 34" stroke-width="0.8" opacity="0.65"/>
+          </g>
+        </svg>`;
+    }
+
+    function amexMemberSinceSVG(yearText, isLight) {
+      const ink = isLight ? "#16181d" : "#efe8d4";
+      return `
+        <svg class="amex-member-svg" viewBox="0 0 92 42" fill="none" aria-hidden="true">
+          <path d="M7 17C28 7 64 7 85 17L82 26C62 17 30 17 10 26Z" fill="none" stroke="${ink}" stroke-width="0.95" opacity="0.82"/>
+          <text x="46" y="18.5" text-anchor="middle" fill="${ink}" font-size="6.4" font-weight="800" letter-spacing="0.95" opacity="0.9">MEMBER SINCE</text>
+          <text x="46" y="38" text-anchor="middle" fill="${ink}" font-size="13" font-weight="700" letter-spacing="1.2" opacity="0.92">${esc(yearText)}</text>
+        </svg>`;
+    }
+
+    function royalBorderSVG(uid, isLight) {
+      const gold = isLight ? "#4d3808" : "#ebd190";
+      return `
+        <svg class="royal-border-svg" viewBox="0 0 376 239" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="8" y="8" width="360" height="223" rx="10" fill="none" stroke="${gold}" stroke-width="1" opacity="0.52"/>
+          <rect x="13" y="13" width="350" height="213" rx="7" fill="none" stroke="${gold}" stroke-width="0.6" opacity="0.34"/>
+          <path d="M16 8V16H8M360 8V16H368M16 231V223H8M360 231V223H368" fill="none" stroke="${gold}" stroke-width="1.35" opacity="0.8"/>
+        </svg>`;
+    }
+
+    function royalCrownSVG(isLight) {
+      const gold = isLight ? "#3a2906" : "#f1d899";
+      return `
+        <svg width="20" height="16" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+          <path d="M3 15L2 6L7.5 10.5L12 3.5L16.5 10.5L22 6L21 15H3Z" stroke="${gold}" stroke-width="1.5" stroke-linejoin="round" fill="${gold}" fill-opacity="0.18"/>
+          <path d="M4 18H20" stroke="${gold}" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>`;
+    }
+
     function frontHTML(c, idx) {
-      const b = BANKS[c.key] || BANKS.custom;
+      const b = resolveCardBrand(c.key);
       const stroke = b.light ? "#14161a" : "#ffffff";
       const isShown = revealedIds.has(c.id);
       const isWallet = b.network === "wallet";
@@ -8230,6 +10012,110 @@
         ${isShown ? ICONS.eyeOff : ICONS.eye}
         <span>${isShown ? "Hide" : "Show"}</span>
       </button>`;
+
+      if (b.cardStyle === "amex") {
+        const cleanDigits = String(c.num || "").replace(/\D/g, "");
+        const last4 = cleanDigits.slice(-4) || "7997";
+        const expMatch = String(c.exp || "").match(/(\d{2})\s*$/);
+        const memberYr = expMatch ? expMatch[1] : "25";
+        const amexStroke = b.light ? "#14161a" : "#efe4c8";
+        return `
+          <div class="amex-plate-wrap">
+            <img class="amex-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
+            ${b.plateTint ? `<div class="amex-plate-tint" style="background:${b.plateTint};"></div>` : ""}
+          </div>
+          ${titaniumOverlayHTML()}
+          <div class="amex-front-shell">
+            <div class="amex-chip-pos">
+              ${lightGoldChipSVG(idx, "silver")}
+            </div>
+            <div class="amex-cid-pos">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${amexStroke}" stroke-opacity="0.78" stroke-width="2.15" stroke-linecap="round">
+                <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
+              </svg>
+              <span data-reveal="cid">${esc(isShown ? last4 : "••••")}</span>
+            </div>
+            <div class="amex-since-year">${esc(memberYr)}</div>
+            <div class="amex-bottom-row">
+              <div class="amex-bottom-left">
+                <div class="card-num amex-card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
+                <div class="card-holder amex-card-holder">${esc(c.holder)}</div>
+              </div>
+              ${eyeBtn}
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.cardStyle === "titanium") {
+        return `
+          ${titaniumOverlayHTML()}
+          <div class="titanium-diamond-frame"></div>
+          <div class="card-layer card-top">
+            <div class="titanium-brand-etched">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="25" height="25" rx="6.5" stroke="${stroke}" stroke-opacity="0.48" stroke-width="1.4"/>
+                <path d="M9 9h6a3.6 3.6 0 0 1 0 7.2H9V9Zm0 5.4h6.6a3.5 3.5 0 0 1 0 7H9v-7Z" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+              <span class="titanium-wordmark">TITANIUM</span>
+            </div>
+            <span class="card-nick-label">${esc(c.nick)}</span>
+          </div>
+          <div class="card-layer card-mid">
+            <div class="chip-nfc-group">
+              ${lightGoldChipSVG(idx, b.chipTone || "silver")}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round">
+                <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-layer card-bottom">
+            <div class="card-num-row">
+              <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
+              ${eyeBtn}
+            </div>
+            <div class="card-bottom-meta">
+              <div class="card-holder">${esc(c.holder)} &bull; ${esc(c.exp)}</div>
+              <div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.cardStyle === "royal") {
+        return `
+          ${titaniumOverlayHTML()}
+          ${amexGuillocheSVG(idx, b.light)}
+          ${royalBorderSVG(idx, b.light)}
+          <div class="royal-head-center">
+            <div class="royal-brand-cluster">
+              ${royalCrownSVG(b.light)}
+              <span class="royal-wordmark">SOVEREIGN</span>
+            </div>
+            <span class="card-nick-label">${esc(c.nick)}</span>
+          </div>
+          <div class="card-layer card-mid">
+            <div class="chip-nfc-group">
+              ${lightGoldChipSVG(idx, "gold")}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-opacity="0.52" stroke-width="2" stroke-linecap="round">
+                <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
+              </svg>
+            </div>
+            <span class="royal-badge-seal">PRIVATE RESERVE</span>
+          </div>
+          <div class="card-layer card-bottom">
+            <div class="card-num-row">
+              <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
+              ${eyeBtn}
+            </div>
+            <div class="card-bottom-meta">
+              <div class="card-holder">${esc(c.holder)} &bull; ${esc(c.exp)}</div>
+              <div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>
+            </div>
+          </div>
+        `;
+      }
+
       return `
         ${titaniumOverlayHTML()}
         <div class="card-layer card-top">
@@ -8238,7 +10124,7 @@
         </div>
         <div class="card-layer card-mid">
           <div class="chip-nfc-group">
-            ${lightGoldChipSVG(idx)}
+            ${lightGoldChipSVG(idx, b.chipTone || "gold")}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round">
               <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
             </svg>
@@ -8483,24 +10369,54 @@
       track.classList.toggle("dense-stack", m > 5);
 
       track.innerHTML = visible.map((c, idx) => {
-        const b = BANKS[c.key] || BANKS.custom;
+        const b = resolveCardBrand(c.key);
         const z = m - idx;
         const t = m > 1 ? idx / (m - 1) : 0;
         const liftPx = (t * maxLift).toFixed(2);
         const scaleVal = (1 - t * maxShrink).toFixed(4);
         const boostK = (m <= 4 ? idx * 0.28 : t * 0.72).toFixed(3);
+        const styleClass = b.cardStyle ? ` card-style-${b.cardStyle}` : "";
+        let topInner = `
+          <div class="pouch-mini-top">
+            ${bankLogoHTML(b)}
+            <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
+          </div>`;
+        if (b.cardStyle === "amex") {
+          topInner = `
+            <img class="pouch-amex-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
+            ${b.plateTint ? `<div class="pouch-amex-plate-tint" style="background:${b.plateTint};"></div>` : ""}`;
+        } else if (b.cardStyle === "titanium") {
+          const stroke = b.light ? "#14161a" : "#ffffff";
+          topInner = `
+            <div class="pouch-mini-top">
+              <span class="titanium-brand-etched">
+                <svg width="15" height="15" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <rect x="1.5" y="1.5" width="25" height="25" rx="6.5" stroke="${stroke}" stroke-opacity="0.52" stroke-width="1.6"/>
+                  <path d="M9 9h6a3.6 3.6 0 0 1 0 7.2H9V9Zm0 5.4h6.6a3.5 3.5 0 0 1 0 7H9v-7Z" stroke="${stroke}" stroke-width="1.9" stroke-linejoin="round"/>
+                </svg>
+                <span class="titanium-wordmark" style="font-size:10.5px;letter-spacing:0.2em;">TITANIUM</span>
+              </span>
+              <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
+            </div>`;
+        } else if (b.cardStyle === "royal") {
+          topInner = `
+            <div class="pouch-mini-top">
+              <span class="royal-brand-cluster">
+                ${royalCrownSVG(b.light)}
+                <span class="royal-wordmark" style="font-size:10.5px;letter-spacing:0.17em;">SOVEREIGN</span>
+              </span>
+              <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
+            </div>`;
+        }
         return `
           <div
-            class="pouch-mini-card${b.light ? " light-card" : ""}"
+            class="pouch-mini-card${b.light ? " light-card" : ""}${styleClass}"
             data-lift="${liftPx}"
             data-scale="${scaleVal}"
             style="--card-lift:${liftPx}px; --card-scale:${scaleVal}; --card-boost-k:${boostK}; --metal-bg:${b.bg}; z-index:${z};"
           >
             ${titaniumOverlayHTML()}
-            <div class="pouch-mini-top">
-              ${bankLogoHTML(b)}
-              <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
-            </div>
+            ${topInner}
           </div>
         `;
       }).join("");
@@ -8561,7 +10477,7 @@
       });
 
       cards.forEach((c, idx) => {
-        const b = BANKS[c.key] || BANKS.custom;
+        const b = resolveCardBrand(c.key);
         const isFlipped = flippedIds.has(c.id);
 
         const slot = document.createElement("div");
@@ -8587,14 +10503,15 @@
         const edgeRight = document.createElement("div");
         edgeRight.className = "card-edge-right";
 
+        const styleClass = b.cardStyle ? ` card-style-${b.cardStyle}` : "";
         const front = document.createElement("div");
-        front.className = "card-face card-front" + (b.light ? " light-card" : "");
+        front.className = "card-face card-front" + (b.light ? " light-card" : "") + styleClass;
         front.style.setProperty("--metal-bg", b.bg);
         front.style.setProperty("--metal-edge", b.edge);
         front.innerHTML = frontHTML(c, idx);
 
         const back = document.createElement("div");
-        back.className = "card-face card-back" + (b.light ? " light-card" : "");
+        back.className = "card-face card-back" + (b.light ? " light-card" : "") + styleClass;
         back.style.setProperty("--metal-bg", b.bg);
         back.style.setProperty("--metal-edge", b.edge);
         back.innerHTML = backHTML(c);
@@ -9779,8 +11696,10 @@
 
     async function saveNewCard(e) {
       e.preventDefault();
-      const k = document.getElementById("fKey").value;
-      const b = BANKS[k];
+      const baseK = document.getElementById("fKey").value;
+      const colorK = BANKS[baseK]?.cardStyle === "amex" ? (document.getElementById("fColor")?.value || "") : "";
+      const k = colorK ? `${baseK}|${colorK}` : baseK;
+      const b = resolveCardBrand(k);
       const nick = document.getElementById("fNick").value.trim() || b.name;
       const num = formatCardNum(document.getElementById("fNum").value.trim() || "0300 0000000");
       const iban = document.getElementById("fIban").value.trim() || "Not added";
@@ -9863,7 +11782,12 @@
       const idx = cards.findIndex(x => x.id === detailCardId);
       if (idx === -1 || !currentUser) return;
 
+      const baseK = document.getElementById("edKey")?.value || splitCardKey(cards[idx].key).baseKey;
+      const colorK = BANKS[baseK]?.cardStyle === "amex" ? (document.getElementById("edColor")?.value || "") : "";
+      const nextKey = colorK ? `${baseK}|${colorK}` : baseK;
+
       const plainUpdated = {
+        key: nextKey,
         nick: document.getElementById("edNick").value.trim() || cards[idx].nick,
         num: formatCardNum(document.getElementById("edNum").value.trim() || cards[idx].num),
         iban: document.getElementById("edIban").value.trim() || cards[idx].iban,
@@ -9884,6 +11808,7 @@
 
       const rows = readLocalVaultRows(handle).map(r => r.id === detailCardId ? {
         ...r,
+        bank_key: nextKey,
         nick: plainUpdated.nick,
         card_num: encNum,
         iban: encIban,
@@ -9898,6 +11823,7 @@
           await sb
             .from("device_cards")
             .update({
+              bank_key: nextKey,
               nick: plainUpdated.nick,
               card_num: encNum,
               iban: encIban,
@@ -9991,7 +11917,8 @@
       const sheet = document.getElementById("detailsSheet");
       const c = cards.find(x => x.id === detailCardId);
       if (!c) return closeDetailsModal();
-      const b = BANKS[c.key] || BANKS.custom;
+      const b = resolveCardBrand(c.key);
+      const { baseKey, colorOverride } = splitCardKey(c.key);
 
       const isShown = revealedIds.has(c.id);
       const header = `
@@ -10016,9 +11943,19 @@
       `;
 
       if (detailEditing) {
+        const bankOptsHTML = document.getElementById("fKey")?.innerHTML || "";
         sheet.innerHTML = `
           ${header}
           <form onsubmit="saveDetailEdit(event)">
+            <div class="field">
+              <label>Bank / Mobile Wallet</label>
+              <select id="edKey" onchange="renderCardColorDots('ed', this.value, document.getElementById('edColor')?.value || '')">${bankOptsHTML}</select>
+            </div>
+            <div class="field" id="edColorField" style="${BANKS[baseKey]?.cardStyle === "amex" ? "" : "display:none;"}">
+              <label>Card Color <span id="edColorLabel" style="color:var(--text);font-weight:600;margin-left:4px;">Bank Default</span></label>
+              <input id="edColor" type="hidden" value="${esc(colorOverride)}" />
+              <div class="card-color-row" id="edColorRow"></div>
+            </div>
             <div class="field">
               <label>Card Name (Nickname)</label>
               <input id="edNick" type="text" value="${esc(c.nick)}" />
@@ -10051,6 +11988,9 @@
             </div>
           </form>
         `;
+        const edSel = document.getElementById("edKey");
+        if (edSel) edSel.value = baseKey;
+        renderCardColorDots("ed", baseKey, colorOverride);
         return;
       }
 
@@ -10118,7 +12058,10 @@
     function describeLockConfigShort(sub) {
       if (!sub) return "Not Set";
       if (sub.method === "pin") return `${sub.length || 4}-Digit PIN`;
-      if (sub.method === "pattern") return "4\u00d74 Pattern Lock";
+      if (sub.method === "pattern") {
+        const grid = normalizePatternGridSize(sub.length);
+        return `${grid}\u00d7${grid} Pattern Lock`;
+      }
       if (sub.method === "password") return "Text Password";
       return "Enabled";
     }
@@ -10303,6 +12246,11 @@
             el.textContent = mask(c.num, nowShown);
             triggerReveal(el);
           });
+          slot.querySelectorAll('[data-reveal="cid"]').forEach(el => {
+            const d4 = String(c.num || "").replace(/\D/g, "").slice(-4) || "7997";
+            el.textContent = nowShown ? d4 : "••••";
+            triggerReveal(el);
+          });
           slot.querySelectorAll('[data-reveal="cvv"]').forEach(el => {
             el.textContent = `CVV ${nowShown ? c.cvv : "•••"}`;
             triggerReveal(el);
@@ -10455,6 +12403,8 @@
 
     function openAddModal() {
       closeLockActionMenu();
+      const fColorEl = document.getElementById("fColor");
+      if (fColorEl) fColorEl.value = "";
       syncFormPreset();
       if (!document.getElementById("fHolder").value && currentProfile?.full_name) {
         document.getElementById("fHolder").value = currentProfile.full_name.toUpperCase();
@@ -10468,7 +12418,8 @@
     }
     function syncFormPreset() {
       const k = document.getElementById("fKey").value;
-      document.getElementById("fNick").value = "My " + BANKS[k].name;
+      document.getElementById("fNick").value = "My " + (BANKS[k]?.name || "Card");
+      renderCardColorDots("f", k, "");
     }
 
     const TOAST_DURATION_MS = 3500;
