@@ -2469,6 +2469,76 @@
       object-position: center;
       transform: scale(1.014);
     }
+    .pouch-mini-card.pouch-full-front {
+      justify-content: space-between;
+      text-align: left;
+      padding: 18px 20px;
+    }
+    .pouch-mini-card.pouch-full-front.card-style-amex {
+      padding: 0;
+    }
+    .pouch-mini-card.pouch-full-front.card-style-royal {
+      padding: 16px 20px;
+    }
+    .pouch-mini-card.pouch-full-front .titanium-surface {
+      border-radius: 15px;
+    }
+    .pouch-mini-card.pouch-full-front.card-style-amex .titanium-sheen {
+      opacity: 0.35;
+    }
+    .pouch-mini-card.pouch-full-front.card-style-titanium .titanium-brushed {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px),
+        radial-gradient(125% 80% at 30% 0%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 48%, transparent 74%),
+        linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 45%, rgba(0,0,0,0.20) 100%);
+    }
+    .pouch-mini-card.pouch-full-front .amex-plate-img {
+      object-position: center;
+      transform: scale(1.018);
+    }
+    .pouch-mini-card.pouch-full-front .logo-pill {
+      height: 31px;
+      padding: 3px 10px;
+    }
+    .pouch-mini-card.pouch-full-front .bank-logo-img {
+      height: 21px;
+      max-width: 118px;
+    }
+    .pouch-mini-card.pouch-full-front .emv-svg {
+      width: 40px;
+      height: 29px;
+    }
+    .pouch-mini-card.pouch-full-front .amex-chip-pos .emv-svg {
+      width: clamp(30px, 8.6vw, 37px);
+      height: auto;
+    }
+    .pouch-mini-card.pouch-full-front .card-num {
+      font-size: clamp(12.5px, 3.35vw, 15.8px);
+    }
+    .pouch-mini-card.pouch-full-front .amex-card-num {
+      font-size: clamp(10px, 2.7vw, 12px);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      opacity: 0.92;
+      color: #efe4c8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+    }
+    .pouch-mini-card.pouch-full-front.light-card .amex-card-num {
+      color: #14161a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
+    .pouch-mini-card.pouch-full-front .amex-card-holder {
+      font-size: clamp(10px, 2.75vw, 12px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0.92;
+      color: #efe4c8;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+    }
+    .pouch-mini-card.pouch-full-front.light-card .amex-card-holder {
+      color: #14161a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.68);
+    }
     #walletView.hide-wallet .pouch-mini-card.light-card {
       box-shadow:
         0 -5px 16px -4px rgba(0, 0, 0, 0.28),
@@ -12266,6 +12336,7 @@
       SoundFX.playMetalClick();
       appHideWallet = !appHideWallet;
       safeStore.setItem("wallet_hide_pouch", appHideWallet ? "1" : "0");
+      renderPouchCards();
       syncWalletPouchClass();
       renderSettingsModal();
     }
@@ -12695,12 +12766,14 @@
         </svg>`;
     }
 
-    function frontHTML(c, idx) {
+    function frontHTML(c, idx, opts = {}) {
       const b = resolveCardBrand(c.key);
       const stroke = b.light ? "#14161a" : "#ffffff";
-      const isShown = revealedIds.has(c.id);
+      const isPreview = Boolean(opts && opts.preview);
+      const svgUid = isPreview ? `pouch_${idx}` : idx;
+      const isShown = !isPreview && revealedIds.has(c.id);
       const isWallet = b.network === "wallet";
-      const eyeBtn = `<button type="button" class="card-eye-btn" title="${isShown ? "Hide details" : "Show details"}" onclick="event.stopPropagation(); toggleCardReveal('${esc(c.id)}')">
+      const eyeBtn = isPreview ? "" : `<button type="button" class="card-eye-btn" title="${isShown ? "Hide details" : "Show details"}" onclick="event.stopPropagation(); toggleCardReveal('${esc(c.id)}')">
         ${isShown ? ICONS.eyeOff : ICONS.eye}
         <span>${isShown ? "Hide" : "Show"}</span>
       </button>`;
@@ -12719,11 +12792,9 @@
           ${titaniumOverlayHTML()}
           <div class="amex-front-shell">
             <div class="amex-chip-pos">
-              ${lightGoldChipSVG(idx, "silver")}
+              ${lightGoldChipSVG(svgUid, "silver")}
             </div>
-            <div class="amex-eye-pos">
-              ${eyeBtn}
-            </div>
+            ${eyeBtn ? `<div class="amex-eye-pos">${eyeBtn}</div>` : ""}
             <div class="amex-cid-pos">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${amexStroke}" stroke-opacity="0.78" stroke-width="2.15" stroke-linecap="round">
                 <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
@@ -12757,7 +12828,7 @@
           </div>
           <div class="card-layer card-mid">
             <div class="chip-nfc-group">
-              ${lightGoldChipSVG(idx, b.chipTone || "silver")}
+              ${lightGoldChipSVG(svgUid, b.chipTone || "silver")}
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round">
                 <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
               </svg>
@@ -12779,8 +12850,8 @@
       if (b.cardStyle === "royal") {
         return `
           ${titaniumOverlayHTML()}
-          ${amexGuillocheSVG(idx, b.light)}
-          ${royalBorderSVG(idx, b.light)}
+          ${amexGuillocheSVG(svgUid, b.light)}
+          ${royalBorderSVG(svgUid, b.light)}
           <div class="royal-head-center">
             <div class="royal-brand-cluster">
               ${royalCrownSVG(b.light)}
@@ -12790,7 +12861,7 @@
           </div>
           <div class="card-layer card-mid">
             <div class="chip-nfc-group">
-              ${lightGoldChipSVG(idx, "gold")}
+              ${lightGoldChipSVG(svgUid, "gold")}
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-opacity="0.52" stroke-width="2" stroke-linecap="round">
                 <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
               </svg>
@@ -12813,12 +12884,12 @@
       return `
         ${titaniumOverlayHTML()}
         <div class="card-layer card-top">
-          ${bankLogoHTML(b, idx >= 8)}
+          ${bankLogoHTML(b, !isPreview && idx >= 8)}
           <span class="card-nick-label">${esc(c.nick)}</span>
         </div>
         <div class="card-layer card-mid">
           <div class="chip-nfc-group">
-            ${lightGoldChipSVG(idx, b.chipTone || "gold")}
+            ${lightGoldChipSVG(svgUid, b.chipTone || "gold")}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round">
               <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
             </svg>
@@ -13094,6 +13165,18 @@
         const scaleVal = (1 - t * maxShrink).toFixed(4);
         const boostK = (m <= 4 ? idx * 0.28 : t * 0.72).toFixed(3);
         const styleClass = b.cardStyle ? ` card-style-${b.cardStyle}` : "";
+        if (appHideWallet && idx === 0) {
+          return `
+            <div
+              class="pouch-mini-card pouch-full-front${b.light ? " light-card" : ""}${styleClass}"
+              data-lift="${liftPx}"
+              data-scale="${scaleVal}"
+              style="--card-lift:${liftPx}px; --card-scale:${scaleVal}; --card-boost-k:${boostK}; --metal-bg:${b.bg}; z-index:${z};"
+            >
+              ${frontHTML(c, idx, { preview: true })}
+            </div>
+          `;
+        }
         let topInner = `
           <div class="pouch-mini-top">
             ${bankLogoHTML(b)}
