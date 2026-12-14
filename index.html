@@ -2474,7 +2474,8 @@
       text-align: left;
       padding: 18px 20px;
     }
-    .pouch-mini-card.pouch-full-front.card-style-amex {
+    .pouch-mini-card.pouch-full-front.card-style-amex,
+    .pouch-mini-card.pouch-full-front.real-ubl {
       padding: 0;
     }
     .pouch-mini-card.pouch-full-front.card-style-royal {
@@ -2482,6 +2483,16 @@
     }
     .pouch-mini-card.pouch-full-front .titanium-surface {
       border-radius: 15px;
+    }
+    .pouch-mini-card.pouch-full-front.real-ubl .ubl-nick-pos {
+      top: 16px;
+      right: 18px;
+    }
+    .pouch-mini-card.pouch-full-front.real-ubl .ubl-bottom-left {
+      left: 18px;
+      right: 27%;
+      bottom: 16px;
+      gap: 5px;
     }
     .pouch-mini-card.pouch-full-front.card-style-amex .titanium-sheen {
       opacity: 0.35;
@@ -3453,6 +3464,23 @@
     }
     .pouch-mini-card.real-card {
       overflow: hidden;
+    }
+    .pouch-mini-card.real-ubl {
+      padding: 12px 16px;
+    }
+    .pouch-mini-card.real-ubl .titanium-surface {
+      z-index: 2;
+    }
+    .pouch-mini-card.real-ubl .pouch-ubl-plate-img {
+      position: absolute;
+      top: -4.2%;
+      left: -2.8%;
+      width: 105.6%;
+      height: 108.4%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      pointer-events: none;
     }
     .pouch-mini-card.real-card .real-card-art {
       z-index: 1;
@@ -5014,11 +5042,114 @@
     .card-face.real-card .titanium-sheen {
       opacity: 0.55;
     }
+    /* UBL Reference Plate + Titanium Texture Overlay */
+    .card-face.real-ubl {
+      padding: 0;
+    }
+    .ubl-plate-wrap {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ubl-plate-img {
+      position: absolute;
+      top: -4.2%;
+      left: -2.8%;
+      width: 105.6%;
+      height: 108.4%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+    }
+    .card-face.real-ubl .titanium-surface,
+    .pouch-mini-card.real-ubl .titanium-surface {
+      z-index: 2;
+    }
+    .card-face.real-ubl .titanium-brushed,
+    .pouch-mini-card.real-ubl .titanium-brushed {
+      opacity: 0.9;
+      mix-blend-mode: overlay;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.06) 0px,
+          rgba(255, 255, 255, 0.06) 1px,
+          rgba(0, 0, 0, 0.05) 1px,
+          rgba(0, 0, 0, 0.05) 2px,
+          transparent 2px,
+          transparent 4px
+        ),
+        radial-gradient(120% 75% at 50% 0%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 48%, transparent 74%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%, rgba(15, 23, 42, 0.14) 100%);
+    }
+    .card-face.real-ubl .titanium-grain,
+    .pouch-mini-card.real-ubl .titanium-grain {
+      opacity: 0.44;
+      mix-blend-mode: soft-light;
+    }
+    .card-face.real-ubl .anodized-bevel,
+    .pouch-mini-card.real-ubl .anodized-bevel {
+      opacity: 0.85;
+    }
+    .card-face.real-ubl .titanium-sheen,
+    .pouch-mini-card.real-ubl .titanium-sheen {
+      opacity: 0.72;
+      mix-blend-mode: screen;
+    }
+    .ubl-front-shell {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+    }
+    .ubl-nick-pos {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      text-align: right;
+    }
+    .ubl-eye-pos {
+      position: absolute;
+      right: 20px;
+      top: 40.5%;
+      z-index: 6;
+    }
+    .ubl-bottom-left {
+      position: absolute;
+      left: 20px;
+      right: 27%;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 0;
+    }
+    .card-face.real-ubl .card-num,
+    .pouch-mini-card.real-ubl .card-num {
+      color: #14161a;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.82),
+        0 -0.6px 0 rgba(0, 0, 0, 0.24);
+    }
+    .card-face.real-ubl .card-holder,
+    .pouch-mini-card.real-ubl .card-holder {
+      color: #181b20;
+      opacity: 0.86;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
     @media (max-width: 430px) {
       .real-meezan-premium { padding: 3px 8px; }
       .real-meezan-premium-top { font-size: 7.4px; }
       .real-meezan-premium-bot { font-size: 5.8px; }
       .real-meezan-corner-tri { left: 6px; bottom: 20px; border-top-width: 5px; border-bottom-width: 5px; border-right-width: 5px; }
+      .ubl-nick-pos { top: 15px; right: 17px; }
+      .ubl-eye-pos { right: 17px; top: 39.5%; }
+      .ubl-bottom-left { left: 17px; right: 27%; bottom: 15px; gap: 5px; }
     }
 
     @media (max-width: 430px) {
@@ -6585,7 +6716,8 @@
       },
       ubl: {
         name: "UBL", realTheme: "ubl", network: "mastercard", chipTone: "silver", light: true, bareLogo: true, edge: "#979ca5",
-        bg: "linear-gradient(135deg, #dfe1e5 0%, #c8cbd2 50%, #b1b5bd 100%)",
+        bg: "linear-gradient(135deg, #c6c8cc 0%, #bdbfc4 52%, #b2b5ba 100%)",
+        plateUrl: "/assets/aistudio/UBL-Mastercard-Premium-Debit-Card_74f9221e.png",
         logoUrl: "/assets/logos/ubl.png"
       },
       alfalah: {
@@ -6598,152 +6730,20 @@
         bg: "linear-gradient(135deg, #00929b 0%, #007680 54%, #005860 100%)",
         logoUrl: "/assets/logos/mcb.svg"
       },
-      abl: {
-        name: "Allied Bank", network: "visa_light", light: false, bareLogo: false, edge: "#041636",
-        bg: "linear-gradient(180deg, #1a61c9 0%, #10428f 54%, #072454 100%)",
-        logoUrl: "/assets/logos/abl.svg"
-      },
-      faysal: {
-        name: "Faysal Bank", network: "mastercard", light: false, bareLogo: false, edge: "#021d30",
-        bg: "linear-gradient(180deg, #0f74b5 0%, #095180 54%, #042d4a 100%)",
-        logoUrl: "/assets/logos/faysal.svg"
-      },
-      askari: {
-        name: "Askari Bank", network: "visa_light", light: false, bareLogo: false, edge: "#050e21",
-        bg: "linear-gradient(180deg, #1f4382 0%, #132c59 54%, #081733 100%)",
-        logoUrl: "/assets/logos/askari.svg"
-      },
-      bop: {
-        name: "Bank of Punjab", network: "mastercard", light: false, bareLogo: false, edge: "#2b1a03",
-        bg: "linear-gradient(180deg, #a87424 0%, #784f12 54%, #452b06 100%)",
-        logoUrl: "/assets/logos/bop.png"
-      },
-      scb: {
-        name: "Standard Chartered", network: "visa_light", light: false, bareLogo: false, edge: "#022030",
-        bg: "linear-gradient(180deg, #0c7db0 0%, #07577d 54%, #03314a 100%)",
-        logoUrl: "/assets/logos/scb.svg"
-      },
-      habibmetro: {
-        name: "HabibMetro", network: "visa_dark", light: true, bareLogo: false, edge: "#9ba6b5",
-        bg: "linear-gradient(180deg, #f8fafc 0%, #e8edf3 54%, #d3dbe6 100%)",
-        logoUrl: "/assets/logos/habibmetro.svg"
-      },
       alhabib: {
         name: "Bank AL Habib", realTheme: "alhabib", network: "visa_dark", subNetwork: "Debit", chipTone: "silver", light: true, bareLogo: true, edge: "#8f949c",
         bg: "linear-gradient(135deg, #dadadd 0%, #c6c9ce 48%, #b2b6bc 100%)",
         logoUrl: "/assets/logos/alhabib.svg"
-      },
-      jsbank: {
-        name: "JS Bank", network: "mastercard", light: false, bareLogo: false, edge: "#071136",
-        bg: "linear-gradient(180deg, #2950c7 0%, #1a368f 54%, #0d1d54 100%)",
-        logoUrl: "/assets/logos/jsbank.png"
-      },
-      dubaiislamic: {
-        name: "Dubai Islamic", network: "visa_dark", light: true, bareLogo: false, edge: "#94b0a1",
-        bg: "linear-gradient(180deg, #f7fbf9 0%, #e5f0ea 54%, #cde0d6 100%)",
-        logoUrl: "/assets/logos/dubaiislamic.png"
-      },
-      nbp: {
-        name: "National Bank", network: "mastercard", light: false, bareLogo: false, edge: "#031f0f",
-        bg: "linear-gradient(180deg, #147d45 0%, #0c542d 54%, #053018 100%)",
-        logoUrl: "/assets/logos/nbp.png"
-      },
-      soneri: {
-        name: "Soneri Bank", network: "visa_dark", light: true, bareLogo: true, edge: "#b5a27a",
-        bg: "linear-gradient(180deg, #fcf7eb 0%, #f0e5cb 54%, #decba4 100%)",
-        logoUrl: "/assets/logos/soneri.png"
-      },
-      albaraka: {
-        name: "Al Baraka Bank", network: "mastercard", light: false, bareLogo: false, edge: "#331104",
-        bg: "linear-gradient(180deg, #bd5223 0%, #873714 54%, #4d1c08 100%)",
-        logoUrl: "/assets/logos/albaraka.svg"
-      },
-      samba: {
-        name: "Samba Bank", network: "visa_light", light: false, bareLogo: true, edge: "#1b062e",
-        bg: "linear-gradient(180deg, #732ea8 0%, #4e1b78 54%, #2b0c45 100%)",
-        logoUrl: "/assets/logos/samba.png"
-      },
-      silkbank: {
-        name: "Silkbank", network: "visa_light", light: false, bareLogo: false, edge: "#040406",
-        bg: "linear-gradient(180deg, #1e1f26 0%, #101116 54%, #060609 100%)",
-        logoUrl: "/assets/logos/silkbank.png"
-      },
-      summit: {
-        name: "Bank Makramah", network: "visa_light", light: false, bareLogo: false, edge: "#061326",
-        bg: "linear-gradient(180deg, #255b9e 0%, #173d6e 54%, #0b213d 100%)",
-        logoUrl: "/assets/logos/summit.jpg"
-      },
-      bok: {
-        name: "Bank of Khyber", network: "visa_light", light: false, bareLogo: false, edge: "#031a12",
-        bg: "linear-gradient(180deg, #157054 0%, #0d4a37 54%, #05291e 100%)",
-        logoUrl: "/assets/logos/bok.png"
-      },
-      sindhbank: {
-        name: "Sindh Bank", network: "mastercard", light: false, bareLogo: false, edge: "#300904",
-        bg: "linear-gradient(180deg, #b83725 0%, #822316 54%, #4a1109 100%)",
-        logoUrl: "/assets/logos/sindhbank.png"
-      },
-      firstwomen: {
-        name: "First Women Bank", network: "visa_light", light: false, bareLogo: false, edge: "#29041b",
-        bg: "linear-gradient(180deg, #a32474 0%, #731550 54%, #40082b 100%)",
-        logoUrl: "/assets/logos/firstwomen.png"
       },
       zindigi: {
         name: "Zindigi", realTheme: "zindigi", network: "mastercard", chipTone: "gold", light: false, bareLogo: true, edge: "#023836",
         bg: "linear-gradient(150deg, #11a59f 0%, #08827e 54%, #035c59 100%)",
         logoUrl: "/assets/logos/zindigi.webp"
       },
-      upaisa: {
-        name: "UPaisa", network: "wallet", light: false, bareLogo: false, edge: "#451802",
-        bg: "linear-gradient(180deg, #e6661a 0%, #ad470c 54%, #662604 100%)",
-        logoUrl: "/assets/logos/upaisa.jpg"
-      },
-      konnect: {
-        name: "HBL Konnect", network: "wallet", light: false, bareLogo: false, edge: "#02241e",
-        bg: "linear-gradient(180deg, #0f8772 0%, #095c4d 54%, #04362d 100%)",
-        logoUrl: "/assets/logos/konnect.png",
-        logoText: "Konnect"
-      },
-      alfapay: {
-        name: "AlfaPay", network: "wallet", light: false, bareLogo: false, edge: "#380308",
-        bg: "linear-gradient(180deg, #cc1f30 0%, #94111e 54%, #54060d 100%)",
-        logoUrl: "/assets/logos/alfapay.jpg",
-        logoText: "AlfaPay"
-      },
-      mashreq: {
-        name: "Mashreq Neo", network: "visa_light", light: false, bareLogo: false, edge: "#401103",
-        bg: "linear-gradient(180deg, #de531f 0%, #a13710 54%, #611d06 100%)",
-        logoUrl: "/assets/logos/mashreq.png"
-      },
       raast: {
         name: "Raast ID", realTheme: "raast", network: "wallet", chipTone: "gold", light: true, bareLogo: true, edge: "#90ae9e",
         bg: "linear-gradient(145deg, #ffffff 0%, #edf6f1 54%, #d5eae0 100%)",
         logoUrl: "/assets/logos/raast.svg"
-      },
-      wise: {
-        name: "Wise", network: "visa_dark", light: true, bareLogo: true, edge: "#8cb57e",
-        bg: "linear-gradient(180deg, #f0fbe9 0%, #d8f2ce 54%, #bbe4ad 100%)",
-        logoUrl: "/assets/logos/wise.svg"
-      },
-      payoneer: {
-        name: "Payoneer", network: "mastercard", light: true, bareLogo: false, edge: "#b5aeaa",
-        bg: "linear-gradient(180deg, #ffffff 0%, #f4f2f1 54%, #e5e0dd 100%)",
-        logoUrl: "/assets/logos/payoneer.png"
-      },
-      revolut: {
-        name: "Revolut", network: "visa_light", light: false, bareLogo: false, edge: "#070e2b",
-        bg: "linear-gradient(180deg, #2b46a8 0%, #1b2e75 54%, #0c1742 100%)",
-        logoUrl: "/assets/logos/revolut.svg"
-      },
-      paypal: {
-        name: "PayPal", network: "mastercard", light: false, bareLogo: false, edge: "#02183b",
-        bg: "linear-gradient(180deg, #1168d9 0%, #0a4799 54%, #042759 100%)",
-        logoUrl: "/assets/logos/paypal.svg"
-      },
-      chase: {
-        name: "Chase", network: "visa_light", light: false, bareLogo: false, edge: "#031636",
-        bg: "linear-gradient(180deg, #1763d1 0%, #0e4494 54%, #062454 100%)",
-        logoUrl: "/assets/logos/chase.svg"
       },
       amex: {
         name: "Titanium American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: true, bareLogo: true, edge: "#959ca8",
@@ -6763,114 +6763,35 @@
         plateUrl: "/src/assets/images/amex_gold_plate_1797191744529.jpg",
         logoUrl: "/assets/logos/amex.svg"
       },
-      amex_rosegold: {
-        name: "Yellow American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: true, bareLogo: true, edge: "#a47467",
-        bg: "linear-gradient(180deg, #f6dcd4 0%, #e4b7aa 52%, #c58f80 100%)",
-        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
-        plateTint: "linear-gradient(180deg, #f6dcd4 0%, #e4b7aa 52%, #c58f80 100%)",
-        logoUrl: "/assets/logos/amex.svg"
-      },
-      amex_blue: {
-        name: "Titanium American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: false, bareLogo: true, edge: "#041638",
-        bg: "linear-gradient(180deg, #1b65d1 0%, #0e4394 52%, #06214f 100%)",
-        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
-        plateTint: "linear-gradient(180deg, #1b65d1 0%, #0e4394 52%, #06214f 100%)",
-        logoUrl: "/assets/logos/amex.svg"
-      },
-      amex_green: {
-        name: "Titanium American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: false, bareLogo: true, edge: "#022113",
-        bg: "linear-gradient(180deg, #128752 0%, #095935 52%, #042e1b 100%)",
-        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
-        plateTint: "linear-gradient(180deg, #128752 0%, #095935 52%, #042e1b 100%)",
-        logoUrl: "/assets/logos/amex.svg"
-      },
-      hsbc: {
-        name: "HSBC", network: "visa_dark", light: true, bareLogo: true, edge: "#a6abb6",
-        bg: "linear-gradient(180deg, #ffffff 0%, #f0f2f6 54%, #dce0e8 100%)",
-        logoUrl: "/assets/logos/hsbc.svg"
-      },
-      citi: {
-        name: "Citibank", network: "mastercard", light: false, bareLogo: false, edge: "#031733",
-        bg: "linear-gradient(180deg, #1566bf 0%, #0c4587 54%, #05254d 100%)",
-        logoUrl: "/assets/logos/citi.svg"
-      },
-      barclays: {
-        name: "Barclays", network: "visa_light", light: false, bareLogo: false, edge: "#022138",
-        bg: "linear-gradient(180deg, #0c82cf 0%, #075b94 54%, #033457 100%)",
-        logoUrl: "/assets/logos/barclays.png"
-      },
-      monzo: {
-        name: "Monzo", network: "mastercard", light: false, bareLogo: false, edge: "#591208",
-        bg: "linear-gradient(180deg, #f05139 0%, #c93923 54%, #851e0f 100%)",
-        logoUrl: "/assets/logos/monzo.svg"
-      },
-      n26: {
-        name: "N26", network: "mastercard", light: false, bareLogo: false, edge: "#030304",
-        bg: "linear-gradient(180deg, #1d1f22 0%, #0f1013 54%, #050608 100%)",
-        logoUrl: "/assets/logos/n26.svg"
-      },
-      mercury: {
-        name: "Mercury", network: "mastercard", light: false, bareLogo: false, edge: "#040508",
-        bg: "linear-gradient(180deg, #21232d 0%, #12141c 54%, #07080d 100%)",
-        logoUrl: "/assets/logos/mercury.svg",
-        logoText: "Mercury"
-      },
-      emiratesnbd: {
-        name: "Emirates NBD", network: "visa_light", light: false, bareLogo: true, edge: "#03122b",
-        bg: "linear-gradient(180deg, #1555b5 0%, #0c397d 54%, #051e45 100%)",
-        logoUrl: "/assets/logos/emiratesnbd.jpg"
-      },
-      adcb: {
-        name: "ADCB", network: "visa_light", light: false, bareLogo: false, edge: "#30030a",
-        bg: "linear-gradient(180deg, #b81c35 0%, #821022 54%, #4a0611 100%)",
-        logoUrl: "/assets/logos/adcb.svg"
-      },
-      alrajhi: {
-        name: "Al Rajhi Bank", network: "visa_light", light: false, bareLogo: false, edge: "#040f33",
-        bg: "linear-gradient(180deg, #1e49c4 0%, #123087 54%, #08194d 100%)",
-        logoUrl: "/assets/logos/alrajhi.svg"
-      },
       custom: {
         name: "Natural Titanium", network: "visa_light", cardStyle: "titanium", chipTone: "silver", light: false, bareLogo: true, edge: "#363532",
         bg: "linear-gradient(180deg, #8b8a84 0%, #63625d 52%, #3d3c38 100%)",
         logoUrl: "/assets/logos/titanium_white.svg"
-      },
-      titanium_black: {
-        name: "Black Titanium", network: "visa_light", cardStyle: "titanium", chipTone: "silver", light: false, bareLogo: true, edge: "#050507",
-        bg: "linear-gradient(180deg, #222328 0%, #111216 52%, #050507 100%)",
-        logoUrl: "/assets/logos/titanium_white.svg"
-      },
-      titanium_gold: {
-        name: "Desert Titanium", network: "visa_dark", cardStyle: "titanium", chipTone: "gold", light: true, bareLogo: true, edge: "#b09c82",
-        bg: "linear-gradient(180deg, #f8f0e6 0%, #e7d8c4 52%, #d2bda2 100%)",
-        logoUrl: "/assets/logos/titanium_dark.svg"
-      },
-      titanium_blue: {
-        name: "Blue Titanium", network: "visa_light", cardStyle: "titanium", chipTone: "silver", light: false, bareLogo: true, edge: "#061526",
-        bg: "linear-gradient(180deg, #245b99 0%, #153b69 52%, #091f3b 100%)",
-        logoUrl: "/assets/logos/titanium_white.svg"
-      },
-      titanium_rose: {
-        name: "Rose Titanium", network: "visa_dark", cardStyle: "titanium", chipTone: "gold", light: true, bareLogo: true, edge: "#ad8073",
-        bg: "linear-gradient(180deg, #f6dfd8 0%, #e3bcb1 52%, #c99789 100%)",
-        logoUrl: "/assets/logos/titanium_dark.svg"
-      },
-      royal_sovereign: {
-        name: "Royal Sovereign", network: "visa_light", cardStyle: "royal", chipTone: "gold", light: false, bareLogo: true, edge: "#070604",
-        bg: "linear-gradient(180deg, #1d1b18 0%, #100e0b 52%, #050403 100%)",
-        logoUrl: "/assets/logos/titanium_white.svg"
-      },
-      royal_gold: {
-        name: "Royal Sovereign Gold", network: "visa_dark", cardStyle: "royal", chipTone: "gold", light: true, bareLogo: true, edge: "#987933",
-        bg: "linear-gradient(180deg, #f7e6b7 0%, #e3c57f 52%, #bd9846 100%)",
-        logoUrl: "/assets/logos/titanium_dark.svg"
-      },
-      royal_emerald: {
-        name: "Royal Emerald Reserve", network: "visa_light", cardStyle: "royal", chipTone: "gold", light: false, bareLogo: true, edge: "#021c12",
-        bg: "linear-gradient(180deg, #0d6947 0%, #074730 52%, #032619 100%)",
-        logoUrl: "/assets/logos/titanium_white.svg"
       }
     };
+
+    const ACTIVE_BANK_KEYS = new Set([
+      "meezan", "hbl", "ubl", "alhabib", "mcb", "alfalah",
+      "jazzcash", "easypaisa", "sadapay", "nayapay", "zindigi", "raast",
+      "amex"
+    ]);
+    const LEGACY_AMEX_KEY_MAP = {
+      amex_centurion: "amex|black",
+      amex_gold: "amex|gold",
+      amex_rosegold: "amex|rosegold",
+      amex_blue: "amex|blue",
+      amex_green: "amex|green"
+    };
+    function normalizeActiveBankKey(rawKey) {
+      const s = String(rawKey || "").trim();
+      if (LEGACY_AMEX_KEY_MAP[s]) return LEGACY_AMEX_KEY_MAP[s];
+      return s;
+    }
+    function isActiveBankKey(rawKey) {
+      const normalized = normalizeActiveBankKey(rawKey);
+      const base = normalized.split("|")[0];
+      return ACTIVE_BANK_KEYS.has(base);
+    }
 
     const CARD_COLOR_PRESETS = {
       silver: {
@@ -9778,6 +9699,7 @@
       const uid = currentUser.id;
       const handle = currentUser.handle || currentHandle;
       let rows = null;
+      let loadedFromSupabase = false;
 
       if (sb && handle) {
         try {
@@ -9788,7 +9710,7 @@
             .order("created_at", { ascending: true });
           if (!error && Array.isArray(data)) {
             rows = data;
-            writeLocalVaultRows(handle, data);
+            loadedFromSupabase = true;
           }
         } catch {}
       }
@@ -9797,9 +9719,35 @@
         rows = readLocalVaultRows(handle);
       }
 
-      cards = await Promise.all((rows || []).map(async row => ({
+      const allRows = Array.isArray(rows) ? rows : [];
+      const removedIds = [];
+      const keptRows = [];
+      for (const row of allRows) {
+        if (isActiveBankKey(row?.bank_key)) {
+          const normKey = normalizeActiveBankKey(row.bank_key);
+          keptRows.push(normKey !== row.bank_key ? { ...row, bank_key: normKey } : row);
+        } else if (row?.id) {
+          removedIds.push(row.id);
+        }
+      }
+
+      if (handle) {
+        writeLocalVaultRows(handle, keptRows);
+      }
+
+      if (loadedFromSupabase && sb && handle && removedIds.length > 0) {
+        try {
+          await sb
+            .from("device_cards")
+            .delete()
+            .eq("device_ip", handle)
+            .in("id", removedIds);
+        } catch {}
+      }
+
+      cards = await Promise.all(keptRows.map(async row => ({
         id: row.id,
-        key: row.bank_key || "custom",
+        key: normalizeActiveBankKey(row.bank_key) || "custom",
         nick: row.nick,
         num: await decryptVaultField(row.card_num, uid),
         iban: await decryptVaultField(row.iban, uid),
@@ -9807,6 +9755,7 @@
         cvv: await decryptVaultField(row.cvv, uid),
         holder: await decryptVaultField(row.holder, uid)
       })));
+      activeIdx = Math.max(0, Math.min(activeIdx, Math.max(0, cards.length - 1)));
       renderCards();
     }
 
@@ -13119,36 +13068,7 @@
           </div>`;
       }
       if (theme === "ubl") {
-        const g1 = `ublBase_${uid}`;
-        const g2 = `ublMed_${uid}`;
-        const ringRadii = [56, 102, 148, 194, 240, 286, 332];
-        const rings = ringRadii.map(r => `
-          <circle cx="54" cy="30" r="${r}" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="2.4"/>
-          <circle cx="54" cy="30" r="${r + 1.5}" fill="none" stroke="rgba(58,64,76,0.34)" stroke-width="1.3"/>
-        `).join("");
-        return `
-          <div class="real-card-art">
-            <svg class="real-art-svg" viewBox="0 0 376 239" preserveAspectRatio="${par}" aria-hidden="true">
-              <defs>
-                <radialGradient id="${g1}" cx="15%" cy="14%" r="92%">
-                  <stop offset="0%" stop-color="#e7e9ed"/>
-                  <stop offset="28%" stop-color="#cfd2d8"/>
-                  <stop offset="62%" stop-color="#c0c3ca"/>
-                  <stop offset="100%" stop-color="#adb1ba"/>
-                </radialGradient>
-                <radialGradient id="${g2}" cx="45%" cy="38%" r="65%">
-                  <stop offset="0%" stop-color="#eceef1"/>
-                  <stop offset="72%" stop-color="#cfd2d8"/>
-                  <stop offset="100%" stop-color="#b4b8c0"/>
-                </radialGradient>
-              </defs>
-              <rect width="376" height="239" fill="url(#${g1})"/>
-              ${rings}
-              <circle cx="54" cy="30" r="55" fill="url(#${g2})"/>
-              <circle cx="54" cy="30" r="55.5" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="1.8"/>
-              <circle cx="54" cy="30" r="56.8" fill="none" stroke="rgba(48,54,65,0.38)" stroke-width="1.4"/>
-            </svg>
-          </div>`;
+        return "";
       }
       if (theme === "alhabib") {
         return `<div class="real-card-art"><div class="real-brushed-steel"></div></div>`;
@@ -13402,6 +13322,24 @@
             <div class="card-bottom-meta">
               <div class="card-holder">${esc(c.holder)} &bull; ${esc(c.exp)}</div>
               <div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.realTheme === "ubl") {
+        const customNick = c.nick && c.nick !== b.name ? c.nick : "";
+        return `
+          <div class="ubl-plate-wrap">
+            <img class="ubl-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
+          </div>
+          ${titaniumOverlayHTML()}
+          <div class="ubl-front-shell">
+            ${customNick ? `<span class="card-nick-label ubl-nick-pos">${esc(customNick)}</span>` : ""}
+            ${eyeBtn ? `<div class="ubl-eye-pos">${eyeBtn}</div>` : ""}
+            <div class="ubl-bottom-left">
+              <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
+              <div class="card-holder">${esc(c.holder)} &bull; ${esc(c.exp)}</div>
             </div>
           </div>
         `;
@@ -13794,6 +13732,25 @@
               </span>
               <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
             </div>`;
+        }
+        if (b.realTheme === "ubl") {
+          return `
+            <div
+              class="pouch-mini-card${b.light ? " light-card" : ""}${styleClass}"
+              data-lift="${liftPx}"
+              data-scale="${scaleVal}"
+              style="--card-lift:${liftPx}px; --card-scale:${scaleVal}; --card-boost-k:${boostK}; --metal-bg:${b.bg}; z-index:${z};"
+            >
+              <div class="ubl-plate-wrap">
+                <img class="pouch-ubl-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
+              </div>
+              ${titaniumOverlayHTML()}
+              <div class="pouch-mini-top">
+                <span aria-hidden="true"></span>
+                <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
+              </div>
+            </div>
+          `;
         }
         return `
           <div
