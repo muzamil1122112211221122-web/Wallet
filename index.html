@@ -36,10 +36,10 @@
       --radius: 9px;
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-liquid: cubic-bezier(0.22, 1.32, 0.36, 1);
-      --glass-blur: blur(34px) saturate(190%) brightness(1.06);
-      --glass-blur-heavy: blur(42px) saturate(200%) brightness(1.07);
-      --glass-tint: rgba(24, 26, 34, 0.38);
-      --glass-tint-strong: rgba(24, 26, 34, 0.54);
+      --glass-blur: blur(22px) saturate(180%);
+      --glass-blur-heavy: blur(28px) saturate(190%);
+      --glass-tint: rgba(24, 26, 34, 0.42);
+      --glass-tint-strong: rgba(24, 26, 34, 0.58);
       --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0.08) 100%);
       --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
     }
@@ -70,10 +70,10 @@
       --fade-solid: #f5f5f7;
       --fade-mid: rgba(245, 245, 247, 0.78);
       --fade-zero: rgba(245, 245, 247, 0);
-      --glass-blur: blur(34px) saturate(195%) brightness(1.04);
-      --glass-blur-heavy: blur(42px) saturate(205%) brightness(1.05);
-      --glass-tint: rgba(255, 255, 255, 0.48);
-      --glass-tint-strong: rgba(255, 255, 255, 0.62);
+      --glass-blur: blur(22px) saturate(185%);
+      --glass-blur-heavy: blur(28px) saturate(195%);
+      --glass-tint: rgba(255, 255, 255, 0.52);
+      --glass-tint-strong: rgba(255, 255, 255, 0.66);
       --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(226, 232, 240, 0.12) 100%);
       --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
     }
@@ -126,6 +126,9 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+      contain: strict;
+      transform: translateZ(0);
+      will-change: transform;
       transition: opacity 0.36s ease-out, background 0.35s ease;
     }
 
@@ -222,6 +225,497 @@
       background-position: 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
     }
 
+    /* === 20 MINIMAL BACKGROUNDS === */
+    [data-bg="slate-matte"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(148, 163, 184, 0.11), transparent 68%),
+        linear-gradient(180deg, #0b0e14 0%, #07090d 55%, #040508 100%);
+    }
+    [data-theme="light"][data-bg="slate-matte"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.9), transparent 68%),
+        linear-gradient(180deg, #eef1f6 0%, #e4e8f0 60%, #dce1eb 100%);
+    }
+
+    [data-bg="hairline"] .app-bg-layer {
+      background-color: #08090c;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 35%, rgba(255, 255, 255, 0.045), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.032) 0px, rgba(255, 255, 255, 0.032) 1px, transparent 1px, transparent 3px);
+    }
+    [data-theme="light"][data-bg="hairline"] .app-bg-layer {
+      background-color: #f0f1f4;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 35%, rgba(255, 255, 255, 0.65), transparent 70%),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.032) 0px, rgba(0, 0, 0, 0.032) 1px, transparent 1px, transparent 3px);
+    }
+
+    [data-bg="micro-dot"] .app-bg-layer {
+      background-color: #050608;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.04), transparent 62%),
+        radial-gradient(rgba(255, 255, 255, 0.22) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 10px 10px;
+    }
+    [data-theme="light"][data-bg="micro-dot"] .app-bg-layer {
+      background-color: #f4f5f7;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.025), transparent 62%),
+        radial-gradient(rgba(0, 0, 0, 0.16) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 10px 10px;
+    }
+
+    [data-bg="chalk-line"] .app-bg-layer {
+      background-color: #06070a;
+      background-image:
+        radial-gradient(circle at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.45) 100%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 20px);
+    }
+    [data-theme="light"][data-bg="chalk-line"] .app-bg-layer {
+      background-color: #f4f4f6;
+      background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.045) 0px, rgba(0, 0, 0, 0.045) 1px, transparent 1px, transparent 20px);
+    }
+
+    [data-bg="linen-weave"] .app-bg-layer {
+      background-color: #090a0d;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 4px);
+    }
+    [data-theme="light"][data-bg="linen-weave"] .app-bg-layer {
+      background-color: #f2f1ed;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.032) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.032) 0 1px, transparent 1px 4px);
+    }
+
+    [data-bg="obsidian-silk"] .app-bg-layer {
+      background:
+        radial-gradient(120% 70% at 50% 18%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 72%),
+        linear-gradient(160deg, #0b0c10 0%, #050608 55%, #0a0b0f 100%);
+    }
+    [data-theme="light"][data-bg="obsidian-silk"] .app-bg-layer {
+      background:
+        radial-gradient(120% 70% at 50% 18%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.3) 50%, transparent 74%),
+        linear-gradient(160deg, #edeff4 0%, #e4e7ee 55%, #eff1f6 100%);
+    }
+
+    [data-bg="sand-grain"] .app-bg-layer {
+      background-color: #0b0c0f;
+      background-image:
+        radial-gradient(ellipse 85% 65% at 50% 42%, rgba(255, 255, 255, 0.045), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+    }
+    [data-theme="light"][data-bg="sand-grain"] .app-bg-layer {
+      background-color: #ececef;
+      background-image:
+        radial-gradient(ellipse 85% 65% at 50% 42%, rgba(255, 255, 255, 0.55), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='80' height='80' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+
+    [data-bg="pinstripe"] .app-bg-layer {
+      background-color: #06070a;
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 16px);
+    }
+    [data-theme="light"][data-bg="pinstripe"] .app-bg-layer {
+      background-color: #f4f5f8;
+      background-image: repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.055) 0 1px, transparent 1px 16px);
+    }
+
+    [data-bg="cross-plus"] .app-bg-layer {
+      background-color: #050609;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 11v6M11 14h6' stroke='rgba(255,255,255,0.16)' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 28px 28px;
+    }
+    [data-theme="light"][data-bg="cross-plus"] .app-bg-layer {
+      background-color: #f5f6f8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 11v6M11 14h6' stroke='rgba(15,23,42,0.14)' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 28px 28px;
+    }
+
+    [data-bg="horizon-fade"] .app-bg-layer {
+      background: linear-gradient(180deg, #030407 0%, #0d131f 48%, #04060a 100%);
+    }
+    [data-theme="light"][data-bg="horizon-fade"] .app-bg-layer {
+      background: linear-gradient(180deg, #f8fafc 0%, #e4eaf3 50%, #f1f5f9 100%);
+    }
+
+    [data-bg="vignette-noir"] .app-bg-layer {
+      background: radial-gradient(circle at 50% 42%, #181b22 0%, #0b0c10 48%, #020203 100%);
+    }
+    [data-theme="light"][data-bg="vignette-noir"] .app-bg-layer {
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef0f4 55%, #dfe3ea 100%);
+    }
+
+    [data-bg="iso-ticks"] .app-bg-layer {
+      background-color: #06070a;
+      background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.042) 0 1px, transparent 1px 12px);
+    }
+    [data-theme="light"][data-bg="iso-ticks"] .app-bg-layer {
+      background-color: #f5f5f7;
+      background-image: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.042) 0 1px, transparent 1px 12px);
+    }
+
+    [data-bg="paper-press"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 40%, rgba(232, 224, 210, 0.055), transparent 72%),
+        linear-gradient(180deg, #0d0c0b 0%, #080706 100%);
+    }
+    [data-theme="light"][data-bg="paper-press"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 40%, rgba(255, 253, 248, 0.9), transparent 72%),
+        linear-gradient(180deg, #f5f2eb 0%, #eae5da 100%);
+    }
+
+    [data-bg="stepped-mono"] .app-bg-layer {
+      background-color: #07080b;
+      background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0px, rgba(255, 255, 255, 0.004) 24px, rgba(0, 0, 0, 0.22) 24px, transparent 36px);
+    }
+    [data-theme="light"][data-bg="stepped-mono"] .app-bg-layer {
+      background-color: #f2f3f6;
+      background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.1) 24px, rgba(15, 23, 42, 0.038) 24px, transparent 36px);
+    }
+
+    [data-bg="dot-matrix-2"] .app-bg-layer {
+      background-color: #050609;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.19) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.19) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+    [data-theme="light"][data-bg="dot-matrix-2"] .app-bg-layer {
+      background-color: #f4f5f8;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    [data-bg="chamfer-grid"] .app-bg-layer {
+      background-color: #050609;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M0 6V0h6M38 0h6v6M44 38v6h-6M6 44H0v-6' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 44px 44px;
+    }
+    [data-theme="light"][data-bg="chamfer-grid"] .app-bg-layer {
+      background-color: #f4f5f7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M0 6V0h6M38 0h6v6M44 38v6h-6M6 44H0v-6' fill='none' stroke='rgba(15,23,42,0.11)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 44px 44px;
+    }
+
+    [data-bg="titanium-mist"] .app-bg-layer {
+      background: linear-gradient(135deg, #171615 0%, #0d0d0e 45%, #151412 100%);
+    }
+    [data-theme="light"][data-bg="titanium-mist"] .app-bg-layer {
+      background: linear-gradient(135deg, #f3f1ed 0%, #e5e2dc 48%, #f0ede8 100%);
+    }
+
+    [data-bg="graphite-wash"] .app-bg-layer {
+      background:
+        radial-gradient(circle at 22% 24%, rgba(148, 163, 184, 0.11), transparent 52%),
+        radial-gradient(circle at 78% 76%, rgba(100, 116, 139, 0.09), transparent 55%),
+        #07080b;
+    }
+    [data-theme="light"][data-bg="graphite-wash"] .app-bg-layer {
+      background:
+        radial-gradient(circle at 22% 24%, rgba(148, 163, 184, 0.18), transparent 52%),
+        radial-gradient(circle at 78% 76%, rgba(100, 116, 139, 0.14), transparent 55%),
+        #f3f4f7;
+    }
+
+    [data-bg="ledger-rule"] .app-bg-layer {
+      background-color: #050609;
+      background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 35%),
+        repeating-linear-gradient(180deg, transparent 0 25px, rgba(255, 255, 255, 0.065) 25px 26px);
+    }
+    [data-theme="light"][data-bg="ledger-rule"] .app-bg-layer {
+      background-color: #f7f7f9;
+      background-image: repeating-linear-gradient(180deg, transparent 0 25px, rgba(15, 23, 42, 0.065) 25px 26px);
+    }
+
+    [data-bg="pearl-obsidian"] .app-bg-layer {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.025) 36%, transparent 66%),
+        #040406;
+    }
+    [data-theme="light"][data-bg="pearl-obsidian"] .app-bg-layer {
+      background:
+        radial-gradient(circle at 50% 38%, #ffffff 0%, #f1f2f6 44%, #e4e6ed 100%);
+    }
+
+    /* === 20 COMPLETELY UNIQUE BACKGROUNDS === */
+    [data-bg="aurora-veil"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 75% 50% at 20% 22%, rgba(16, 185, 129, 0.24), transparent 62%),
+        radial-gradient(ellipse 70% 55% at 82% 28%, rgba(56, 189, 248, 0.20), transparent 64%),
+        radial-gradient(ellipse 80% 55% at 50% 88%, rgba(99, 102, 241, 0.22), transparent 65%),
+        #04060c;
+    }
+    [data-theme="light"][data-bg="aurora-veil"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 75% 50% at 20% 22%, rgba(16, 185, 129, 0.18), transparent 62%),
+        radial-gradient(ellipse 70% 55% at 82% 28%, rgba(56, 189, 248, 0.18), transparent 64%),
+        radial-gradient(ellipse 80% 55% at 50% 88%, rgba(99, 102, 241, 0.15), transparent 65%),
+        #f2f6fa;
+    }
+
+    [data-bg="topo-contour"] .app-bg-layer {
+      background-color: #05070b;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.085)' stroke-width='1'%3E%3Cpath d='M-20 40Q30 10 80 40T180 40'/%3E%3Cpath d='M-20 75Q30 40 80 75T180 75'/%3E%3Cpath d='M-20 112Q35 72 80 112T180 112'/%3E%3Cpath d='M-20 148Q35 108 80 148T180 148'/%3E%3Ccircle cx='80' cy='78' r='22'/%3E%3Ccircle cx='80' cy='78' r='11'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+    [data-theme="light"][data-bg="topo-contour"] .app-bg-layer {
+      background-color: #f3f5f8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.085)' stroke-width='1'%3E%3Cpath d='M-20 40Q30 10 80 40T180 40'/%3E%3Cpath d='M-20 75Q30 40 80 75T180 75'/%3E%3Cpath d='M-20 112Q35 72 80 112T180 112'/%3E%3Cpath d='M-20 148Q35 108 80 148T180 148'/%3E%3Ccircle cx='80' cy='78' r='22'/%3E%3Ccircle cx='80' cy='78' r='11'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    [data-bg="guilloche-wave"] .app-bg-layer {
+      background-color: #06070b;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.09)' stroke-width='0.9'%3E%3Cpath d='M0 16Q16 0 32 16T64 16'/%3E%3Cpath d='M0 16Q16 32 32 16T64 16'/%3E%3Cpath d='M-16 0Q0 16 16 0T48 0T80 0'/%3E%3Cpath d='M-16 32Q0 16 16 32T48 32T80 32'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 32px;
+    }
+    [data-theme="light"][data-bg="guilloche-wave"] .app-bg-layer {
+      background-color: #f3f4f7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.085)' stroke-width='0.9'%3E%3Cpath d='M0 16Q16 0 32 16T64 16'/%3E%3Cpath d='M0 16Q16 32 32 16T64 16'/%3E%3Cpath d='M-16 0Q0 16 16 0T48 0T80 0'/%3E%3Cpath d='M-16 32Q0 16 16 32T48 32T80 32'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 32px;
+    }
+
+    [data-bg="prism-refract"] .app-bg-layer {
+      background:
+        linear-gradient(122deg, transparent 22%, rgba(56, 189, 248, 0.14) 34%, rgba(168, 85, 247, 0.13) 44%, rgba(255, 255, 255, 0.08) 50%, transparent 62%),
+        linear-gradient(58deg, transparent 35%, rgba(244, 114, 182, 0.09) 48%, rgba(45, 212, 191, 0.11) 58%, transparent 72%),
+        #05060a;
+    }
+    [data-theme="light"][data-bg="prism-refract"] .app-bg-layer {
+      background:
+        linear-gradient(122deg, transparent 20%, rgba(56, 189, 248, 0.16) 34%, rgba(168, 85, 247, 0.13) 44%, rgba(255, 255, 255, 0.72) 50%, transparent 62%),
+        linear-gradient(58deg, transparent 34%, rgba(244, 114, 182, 0.11) 48%, rgba(45, 212, 191, 0.12) 58%, transparent 72%),
+        #f2f5fa;
+    }
+
+    [data-bg="terrazzo-noir"] .app-bg-layer {
+      background-color: #0b0c10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpolygon points='14,18 26,12 22,28' fill='rgba(255,255,255,0.09)'/%3E%3Cpolygon points='62,16 78,22 68,32' fill='rgba(212,175,55,0.13)'/%3E%3Cpolygon points='96,42 110,36 108,52 94,48' fill='rgba(148,163,184,0.12)'/%3E%3Cpolygon points='28,64 42,60 36,78' fill='rgba(255,255,255,0.07)'/%3E%3Cpolygon points='72,76 86,68 92,84 76,88' fill='rgba(56,189,248,0.10)'/%3E%3Cpolygon points='18,98 30,94 26,110' fill='rgba(212,175,55,0.11)'/%3E%3Cpolygon points='54,102 64,96 68,112' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+    [data-theme="light"][data-bg="terrazzo-noir"] .app-bg-layer {
+      background-color: #f3f1ec;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpolygon points='14,18 26,12 22,28' fill='rgba(15,23,42,0.10)'/%3E%3Cpolygon points='62,16 78,22 68,32' fill='rgba(180,130,30,0.16)'/%3E%3Cpolygon points='96,42 110,36 108,52 94,48' fill='rgba(100,116,139,0.15)'/%3E%3Cpolygon points='28,64 42,60 36,78' fill='rgba(15,23,42,0.08)'/%3E%3Cpolygon points='72,76 86,68 92,84 76,88' fill='rgba(14,116,144,0.12)'/%3E%3Cpolygon points='18,98 30,94 26,110' fill='rgba(180,130,30,0.14)'/%3E%3Cpolygon points='54,102 64,96 68,112' fill='rgba(15,23,42,0.09)'/%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    [data-bg="carbon-forged"] .app-bg-layer {
+      background-color: #08090c;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.06) 0 18%, transparent 18% 52%, rgba(255, 255, 255, 0.04) 52% 68%, transparent 68%),
+        linear-gradient(35deg, rgba(0, 0, 0, 0.45) 0 24%, rgba(255, 255, 255, 0.05) 24% 38%, transparent 38%),
+        linear-gradient(215deg, rgba(255, 255, 255, 0.045) 0 16%, transparent 16% 60%, rgba(0, 0, 0, 0.4) 60%);
+      background-size: 56px 56px, 42px 42px, 68px 68px;
+    }
+    [data-theme="light"][data-bg="carbon-forged"] .app-bg-layer {
+      background-color: #e9ecf1;
+      background-image:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0 18%, transparent 18% 52%, rgba(15, 23, 42, 0.06) 52% 68%, transparent 68%),
+        linear-gradient(35deg, rgba(15, 23, 42, 0.06) 0 24%, rgba(255, 255, 255, 0.45) 24% 38%, transparent 38%),
+        linear-gradient(215deg, rgba(255, 255, 255, 0.45) 0 16%, transparent 16% 60%, rgba(15, 23, 42, 0.05) 60%);
+      background-size: 56px 56px, 42px 42px, 68px 68px;
+    }
+
+    [data-bg="celestial-orbit"] .app-bg-layer {
+      background-color: #05060b;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.07) 0, transparent 58%),
+        repeating-radial-gradient(circle at 50% 45%, transparent 0 46px, rgba(255, 255, 255, 0.075) 46px 47px, transparent 47px 92px);
+    }
+    [data-theme="light"][data-bg="celestial-orbit"] .app-bg-layer {
+      background-color: #f4f6fa;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 58%),
+        repeating-radial-gradient(circle at 50% 45%, transparent 0 46px, rgba(15, 23, 42, 0.075) 46px 47px, transparent 47px 92px);
+    }
+
+    [data-bg="japanese-seigaiha"] .app-bg-layer {
+      background-color: #07090e;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.095)' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='26'/%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Ccircle cx='0' cy='15' r='26'/%3E%3Ccircle cx='0' cy='15' r='18'/%3E%3Ccircle cx='0' cy='15' r='10'/%3E%3Ccircle cx='60' cy='15' r='26'/%3E%3Ccircle cx='60' cy='15' r='18'/%3E%3Ccircle cx='60' cy='15' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 60px 30px;
+    }
+    [data-theme="light"][data-bg="japanese-seigaiha"] .app-bg-layer {
+      background-color: #f2f4f8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.085)' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='26'/%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Ccircle cx='0' cy='15' r='26'/%3E%3Ccircle cx='0' cy='15' r='18'/%3E%3Ccircle cx='0' cy='15' r='10'/%3E%3Ccircle cx='60' cy='15' r='26'/%3E%3Ccircle cx='60' cy='15' r='18'/%3E%3Ccircle cx='60' cy='15' r='10'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 60px 30px;
+    }
+
+    [data-bg="circuit-trace"] .app-bg-layer {
+      background-color: #04070c;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba(56,189,248,0.16)' stroke-width='1.1'%3E%3Cpath d='M0 24h28l12 12h24M48 0v20l14 14v32l12 12h22M16 96V64l14-14H52'/%3E%3Ccircle cx='64' cy='36' r='2.5' fill='rgba(56,189,248,0.28)'/%3E%3Ccircle cx='28' cy='24' r='2'/%3E%3Ccircle cx='52' cy='50' r='2.5' fill='rgba(56,189,248,0.28)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+    [data-theme="light"][data-bg="circuit-trace"] .app-bg-layer {
+      background-color: #f1f5f9;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba(2,132,199,0.15)' stroke-width='1.1'%3E%3Cpath d='M0 24h28l12 12h24M48 0v20l14 14v32l12 12h22M16 96V64l14-14H52'/%3E%3Ccircle cx='64' cy='36' r='2.5' fill='rgba(2,132,199,0.26)'/%3E%3Ccircle cx='28' cy='24' r='2'/%3E%3Ccircle cx='52' cy='50' r='2.5' fill='rgba(2,132,199,0.26)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+
+    [data-bg="prism-facets"] .app-bg-layer {
+      background-color: #07080d;
+      background-image:
+        linear-gradient(30deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+        linear-gradient(30deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+        linear-gradient(60deg, rgba(255, 255, 255, 0.07) 25%, transparent 25.5%, transparent 75%, rgba(255, 255, 255, 0.07) 75%),
+        linear-gradient(60deg, rgba(255, 255, 255, 0.07) 25%, transparent 25.5%, transparent 75%, rgba(255, 255, 255, 0.07) 75%);
+      background-size: 48px 84px;
+      background-position: 0 0, 0 0, 24px 42px, 24px 42px, 0 0, 24px 42px;
+    }
+    [data-theme="light"][data-bg="prism-facets"] .app-bg-layer {
+      background-color: #eceff5;
+      background-image:
+        linear-gradient(30deg, rgba(15, 23, 42, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(15, 23, 42, 0.05) 87.5%),
+        linear-gradient(150deg, rgba(15, 23, 42, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(15, 23, 42, 0.05) 87.5%),
+        linear-gradient(30deg, rgba(15, 23, 42, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(15, 23, 42, 0.05) 87.5%),
+        linear-gradient(150deg, rgba(15, 23, 42, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(15, 23, 42, 0.05) 87.5%),
+        linear-gradient(60deg, rgba(255, 255, 255, 0.55) 25%, transparent 25.5%, transparent 75%, rgba(255, 255, 255, 0.55) 75%),
+        linear-gradient(60deg, rgba(255, 255, 255, 0.55) 25%, transparent 25.5%, transparent 75%, rgba(255, 255, 255, 0.55) 75%);
+      background-size: 48px 84px;
+      background-position: 0 0, 0 0, 24px 42px, 24px 42px, 0 0, 24px 42px;
+    }
+
+    [data-bg="soundwave-bars"] .app-bg-layer {
+      background-color: #06070a;
+      background-image:
+        radial-gradient(ellipse 90% 60% at 50% 40%, rgba(255, 255, 255, 0.06), transparent 68%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.065) 0px, rgba(255, 255, 255, 0.01) 8px, rgba(0, 0, 0, 0.35) 14px, transparent 18px);
+    }
+    [data-theme="light"][data-bg="soundwave-bars"] .app-bg-layer {
+      background-color: #f0f2f6;
+      background-image:
+        radial-gradient(ellipse 90% 60% at 50% 40%, rgba(255, 255, 255, 0.72), transparent 68%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.75) 0px, rgba(255, 255, 255, 0.15) 8px, rgba(15, 23, 42, 0.055) 14px, transparent 18px);
+    }
+
+    [data-bg="damascus-steel"] .app-bg-layer {
+      background-color: #0a0b0e;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.085)' stroke-width='1.1'%3E%3Cpath d='M0 10C25 2 45 22 60 12C75 2 95 22 120 10'/%3E%3Cpath d='M0 24C25 14 45 36 60 26C75 14 95 36 120 24'/%3E%3Cpath d='M0 38C25 28 45 50 60 40C75 28 95 50 120 38'/%3E%3Cpath d='M0 52C25 42 45 62 60 54C75 42 95 62 120 52'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 60px;
+    }
+    [data-theme="light"][data-bg="damascus-steel"] .app-bg-layer {
+      background-color: #eceef2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.085)' stroke-width='1.1'%3E%3Cpath d='M0 10C25 2 45 22 60 12C75 2 95 22 120 10'/%3E%3Cpath d='M0 24C25 14 45 36 60 26C75 14 95 36 120 24'/%3E%3Cpath d='M0 38C25 28 45 50 60 40C75 28 95 50 120 38'/%3E%3Cpath d='M0 52C25 42 45 62 60 54C75 42 95 62 120 52'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 60px;
+    }
+
+    [data-bg="art-deco-fan"] .app-bg-layer {
+      background-color: #080709;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='rgba(218,185,112,0.16)' stroke-width='1'%3E%3Cpath d='M0 72A36 36 0 0 1 72 72M8 72A28 28 0 0 1 64 72M16 72A20 20 0 0 1 56 72M36 36V72M18 42L36 72M54 42L36 72'/%3E%3Cpath d='M-36 36A36 36 0 0 1 36 36M36 36A36 36 0 0 1 108 36'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 72px 72px;
+    }
+    [data-theme="light"][data-bg="art-deco-fan"] .app-bg-layer {
+      background-color: #f6f3ec;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='rgba(148,112,48,0.16)' stroke-width='1'%3E%3Cpath d='M0 72A36 36 0 0 1 72 72M8 72A28 28 0 0 1 64 72M16 72A20 20 0 0 1 56 72M36 36V72M18 42L36 72M54 42L36 72'/%3E%3Cpath d='M-36 36A36 36 0 0 1 36 36M36 36A36 36 0 0 1 108 36'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 72px 72px;
+    }
+
+    [data-bg="holo-iridescent"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 65% 55% at 25% 30%, rgba(45, 212, 191, 0.19), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 75% 28%, rgba(244, 114, 182, 0.16), transparent 62%),
+        radial-gradient(ellipse 75% 55% at 50% 82%, rgba(251, 191, 36, 0.13), transparent 64%),
+        #06070c;
+    }
+    [data-theme="light"][data-bg="holo-iridescent"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 65% 55% at 25% 30%, rgba(45, 212, 191, 0.16), transparent 62%),
+        radial-gradient(ellipse 65% 55% at 75% 28%, rgba(244, 114, 182, 0.14), transparent 62%),
+        radial-gradient(ellipse 75% 55% at 50% 82%, rgba(251, 191, 36, 0.14), transparent 64%),
+        #f4f5f9;
+    }
+
+    [data-bg="starburst-dial"] .app-bg-layer {
+      background-color: #06070a;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.08), transparent 65%),
+        repeating-conic-gradient(from 0deg at 50% 45%, rgba(255, 255, 255, 0.045) 0deg 1.5deg, transparent 1.5deg 6deg);
+    }
+    [data-theme="light"][data-bg="starburst-dial"] .app-bg-layer {
+      background-color: #f1f2f5;
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 65%),
+        repeating-conic-gradient(from 0deg at 50% 45%, rgba(15, 23, 42, 0.045) 0deg 1.5deg, transparent 1.5deg 6deg);
+    }
+
+    [data-bg="hex-honeycomb"] .app-bg-layer {
+      background-color: #06070a;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cpath d='M28 0L56 16v32L28 64 0 48V16zM28 96L56 80M28 96L0 80' fill='none' stroke='rgba(255,255,255,0.085)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 40px 68px;
+    }
+    [data-theme="light"][data-bg="hex-honeycomb"] .app-bg-layer {
+      background-color: #f3f4f7;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cpath d='M28 0L56 16v32L28 64 0 48V16zM28 96L56 80M28 96L0 80' fill='none' stroke='rgba(15,23,42,0.085)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 40px 68px;
+    }
+
+    [data-bg="ripple-zen"] .app-bg-layer {
+      background-color: #06070a;
+      background-image:
+        repeating-radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 22px);
+    }
+    [data-theme="light"][data-bg="ripple-zen"] .app-bg-layer {
+      background-color: #f4f4f2;
+      background-image:
+        repeating-radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.06) 0 1px, transparent 1px 22px);
+    }
+
+    [data-bg="stained-aurora"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 70% 55% at 15% 20%, rgba(139, 92, 246, 0.24), transparent 62%),
+        radial-gradient(ellipse 65% 50% at 85% 32%, rgba(245, 158, 11, 0.16), transparent 60%),
+        radial-gradient(ellipse 80% 60% at 45% 88%, rgba(37, 99, 235, 0.24), transparent 64%),
+        #05050a;
+    }
+    [data-theme="light"][data-bg="stained-aurora"] .app-bg-layer {
+      background:
+        radial-gradient(ellipse 70% 55% at 15% 20%, rgba(139, 92, 246, 0.16), transparent 62%),
+        radial-gradient(ellipse 65% 50% at 85% 32%, rgba(245, 158, 11, 0.14), transparent 60%),
+        radial-gradient(ellipse 80% 60% at 45% 88%, rgba(37, 99, 235, 0.15), transparent 64%),
+        #f5f4f8;
+    }
+
+    [data-bg="blueprint-cad"] .app-bg-layer {
+      background-color: #040b18;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+      background-size: 90px 90px, 90px 90px, 18px 18px, 18px 18px;
+    }
+    [data-theme="light"][data-bg="blueprint-cad"] .app-bg-layer {
+      background-color: #eef5fc;
+      background-image:
+        linear-gradient(to right, rgba(2, 132, 199, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(2, 132, 199, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.055) 1px, transparent 1px);
+      background-size: 90px 90px, 90px 90px, 18px 18px, 18px 18px;
+    }
+
+    [data-bg="mosaic-parquet"] .app-bg-layer {
+      background-color: #090a0d;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1'%3E%3Cpath d='M0 20L20 0L40 20M0 40L20 20L40 40M20 0V40'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 40px 40px;
+    }
+    [data-theme="light"][data-bg="mosaic-parquet"] .app-bg-layer {
+      background-color: #f1f2f5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.08)' stroke-width='1'%3E%3Cpath d='M0 20L20 0L40 20M0 40L20 20L40 40M20 0V40'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 40px 40px;
+    }
+
     .view {
       position: absolute;
       inset: 0;
@@ -292,9 +786,6 @@
     .water-pill {
       position: relative;
       overflow: hidden;
-      isolation: isolate;
-      transform: translate3d(0, 0, 0);
-      will-change: transform, backdrop-filter;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -305,8 +796,8 @@
       border: none;
       background-color: rgba(255, 255, 255, 0.11);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
       color: var(--text);
       font-size: 13.5px;
       font-weight: 600;
@@ -362,11 +853,11 @@
 
     .water-pill:hover {
       background-color: rgba(255, 255, 255, 0.18);
-      transform: translate3d(0, 0, 0) scale(1.045);
+      transform: scale(1.045);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46);
     }
     .water-pill:active {
-      transform: translate3d(0, 0, 0) scale(0.94);
+      transform: scale(0.94);
       background-color: rgba(255, 255, 255, 0.23);
     }
     [data-theme="light"] .water-pill {
@@ -949,9 +1440,6 @@
     .auth-tabs {
       position: relative;
       overflow: hidden;
-      isolation: isolate;
-      transform: translate3d(0, 0, 0);
-      will-change: transform, backdrop-filter;
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -960,8 +1448,8 @@
       border-radius: 999px;
       background-color: rgba(24, 26, 34, 0.42);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
       border: none;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
       margin-bottom: 18px;
@@ -992,8 +1480,6 @@
       border-radius: 999px;
       background-color: rgba(255, 255, 255, 0.18);
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
       border: none;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
       transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1);
@@ -1774,8 +2260,8 @@
     /* APPLE APPEARANCE SETTINGS SHEET */
     #settingsModal.modal-backdrop {
       background: rgba(0, 0, 0, 0.76);
-      backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
     }
     [data-theme="light"] #settingsModal.modal-backdrop {
       background: rgba(0, 0, 0, 0.46);
@@ -1822,8 +2308,8 @@
       border: none;
       background-color: rgba(255, 255, 255, 0.10);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       color: var(--text);
       display: inline-flex;
@@ -1878,8 +2364,6 @@
     .settings-segmented {
       position: relative;
       overflow: hidden;
-      isolation: isolate;
-      transform: translate3d(0, 0, 0);
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 4px;
@@ -1887,8 +2371,8 @@
       border-radius: 999px;
       background-color: rgba(255, 255, 255, 0.08);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
       border: none;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     }
@@ -2087,6 +2571,95 @@
       background-size: 10px 10px;
       background-position: 0 2.5px, 5px 0, 0 5px, 5px 2.5px;
     }
+    .bg-group-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 12px 0 7px;
+      opacity: 0.82;
+    }
+
+    /* Swatches: 20 Minimal */
+    .bg-swatch.sw-slate-matte { background: linear-gradient(180deg, #1b2230 0%, #07090d 100%); }
+    [data-theme="light"] .bg-swatch.sw-slate-matte { background: linear-gradient(180deg, #f8fafd 0%, #dce2ec 100%); }
+    .bg-swatch.sw-hairline { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 3px), #0a0b0e; }
+    [data-theme="light"] .bg-swatch.sw-hairline { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 3px), #f1f2f5; }
+    .bg-swatch.sw-micro-dot { background-color: #07080b; background-image: radial-gradient(rgba(255,255,255,0.38) 0.75px, transparent 0.75px); background-size: 5px 5px; }
+    [data-theme="light"] .bg-swatch.sw-micro-dot { background-color: #f4f5f7; background-image: radial-gradient(rgba(0,0,0,0.28) 0.75px, transparent 0.75px); background-size: 5px 5px; }
+    .bg-swatch.sw-chalk-line { background: repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 7px), #08090c; }
+    [data-theme="light"] .bg-swatch.sw-chalk-line { background: repeating-linear-gradient(45deg, rgba(0,0,0,0.14) 0 1px, transparent 1px 7px), #f4f4f6; }
+    .bg-swatch.sw-linen-weave { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.09) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,0.09) 0 1px, transparent 1px 3px), #0b0c10; }
+    [data-theme="light"] .bg-swatch.sw-linen-weave { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.09) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,0.09) 0 1px, transparent 1px 3px), #f2f1ed; }
+    .bg-swatch.sw-obsidian-silk { background: radial-gradient(circle at 50% 20%, rgba(255,255,255,0.22), transparent 65%), #07080b; }
+    [data-theme="light"] .bg-swatch.sw-obsidian-silk { background: radial-gradient(circle at 50% 20%, #ffffff, #dfe3eb 75%); }
+    .bg-swatch.sw-sand-grain { background: radial-gradient(rgba(255,255,255,0.16) 0.6px, transparent 0.6px), radial-gradient(rgba(255,255,255,0.08) 0.6px, transparent 0.6px), #0d0e12; background-size: 4px 4px, 6px 6px; background-position: 0 0, 2px 2px; }
+    [data-theme="light"] .bg-swatch.sw-sand-grain { background: radial-gradient(rgba(0,0,0,0.12) 0.6px, transparent 0.6px), #ececef; background-size: 4px 4px; }
+    .bg-swatch.sw-pinstripe { background: repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 1px, transparent 1px 7px), #07080c; }
+    [data-theme="light"] .bg-swatch.sw-pinstripe { background: repeating-linear-gradient(90deg, rgba(15,23,42,0.16) 0 1px, transparent 1px 7px), #f4f5f8; }
+    .bg-swatch.sw-cross-plus { background-color: #06070a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 4.5v5M4.5 7h5' stroke='rgba(255,255,255,0.34)' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E"); background-size: 14px 14px; }
+    [data-theme="light"] .bg-swatch.sw-cross-plus { background-color: #f5f6f8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 4.5v5M4.5 7h5' stroke='rgba(15,23,42,0.30)' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E"); background-size: 14px 14px; }
+    .bg-swatch.sw-horizon-fade { background: linear-gradient(180deg, #040508 0%, #162033 50%, #040508 100%); }
+    [data-theme="light"] .bg-swatch.sw-horizon-fade { background: linear-gradient(180deg, #ffffff 0%, #d4dfee 50%, #f5f7fa 100%); }
+    .bg-swatch.sw-vignette-noir { background: radial-gradient(circle at 50% 45%, #2a2f3a 0%, #090a0d 68%, #020203 100%); }
+    [data-theme="light"] .bg-swatch.sw-vignette-noir { background: radial-gradient(circle at 50% 45%, #ffffff 0%, #dde1ea 85%); }
+    .bg-swatch.sw-iso-ticks { background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 6px), #07080c; }
+    [data-theme="light"] .bg-swatch.sw-iso-ticks { background: repeating-linear-gradient(-45deg, rgba(0,0,0,0.14) 0 1px, transparent 1px 6px), #f5f5f7; }
+    .bg-swatch.sw-paper-press { background: linear-gradient(180deg, #1b1815 0%, #0b0a08 100%); }
+    [data-theme="light"] .bg-swatch.sw-paper-press { background: linear-gradient(180deg, #faf7f0 0%, #e6dfd2 100%); }
+    .bg-swatch.sw-stepped-mono { background: repeating-linear-gradient(180deg, rgba(255,255,255,0.12) 0 5px, transparent 5px 10px), #08090c; }
+    [data-theme="light"] .bg-swatch.sw-stepped-mono { background: repeating-linear-gradient(180deg, rgba(15,23,42,0.09) 0 5px, transparent 5px 10px), #f3f4f7; }
+    .bg-swatch.sw-dot-matrix-2 { background-color: #06070a; background-image: radial-gradient(rgba(255,255,255,0.4) 0.9px, transparent 0.9px), radial-gradient(rgba(255,255,255,0.4) 0.9px, transparent 0.9px); background-size: 8px 8px; background-position: 0 0, 4px 4px; }
+    [data-theme="light"] .bg-swatch.sw-dot-matrix-2 { background-color: #f4f5f8; background-image: radial-gradient(rgba(15,23,42,0.3) 0.9px, transparent 0.9px), radial-gradient(rgba(15,23,42,0.3) 0.9px, transparent 0.9px); background-size: 8px 8px; background-position: 0 0, 4px 4px; }
+    .bg-swatch.sw-chamfer-grid { background-color: #06070a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 3.5V0h3.5M14.5 0H18v3.5M18 14.5V18h-3.5M3.5 18H0v-3.5' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='1'/%3E%3C/svg%3E"); background-size: 18px 18px; }
+    [data-theme="light"] .bg-swatch.sw-chamfer-grid { background-color: #f4f5f7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 3.5V0h3.5M14.5 0H18v3.5M18 14.5V18h-3.5M3.5 18H0v-3.5' fill='none' stroke='rgba(15,23,42,0.25)' stroke-width='1'/%3E%3C/svg%3E"); background-size: 18px 18px; }
+    .bg-swatch.sw-titanium-mist { background: linear-gradient(135deg, #272522 0%, #111113 55%, #23211e 100%); }
+    [data-theme="light"] .bg-swatch.sw-titanium-mist { background: linear-gradient(135deg, #f5f3ef 0%, #dfdcd5 55%, #f0ede7 100%); }
+    .bg-swatch.sw-graphite-wash { background: radial-gradient(circle at 25% 25%, rgba(148,163,184,0.34), transparent 55%), radial-gradient(circle at 75% 75%, rgba(100,116,139,0.28), transparent 58%), #090b10; }
+    [data-theme="light"] .bg-swatch.sw-graphite-wash { background: radial-gradient(circle at 25% 25%, rgba(148,163,184,0.32), transparent 55%), #f2f4f8; }
+    .bg-swatch.sw-ledger-rule { background: repeating-linear-gradient(180deg, transparent 0 7px, rgba(255,255,255,0.18) 7px 8px), #07080c; }
+    [data-theme="light"] .bg-swatch.sw-ledger-rule { background: repeating-linear-gradient(180deg, transparent 0 7px, rgba(15,23,42,0.16) 7px 8px), #f6f7f9; }
+    .bg-swatch.sw-pearl-obsidian { background: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.06) 44%, #050507 78%); }
+    [data-theme="light"] .bg-swatch.sw-pearl-obsidian { background: radial-gradient(circle at 50% 42%, #ffffff 0%, #dce0ea 92%); }
+
+    /* Swatches: 20 Unique */
+    .bg-swatch.sw-aurora-veil { background: radial-gradient(circle at 22% 28%, rgba(16,185,129,0.52), transparent 56%), radial-gradient(circle at 78% 30%, rgba(56,189,248,0.45), transparent 56%), radial-gradient(circle at 50% 85%, rgba(99,102,241,0.48), transparent 58%), #05070e; }
+    .bg-swatch.sw-topo-contour { background-color: #07090d; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='1'%3E%3Cpath d='M0 12Q16 2 32 12T64 12M0 24Q16 14 32 24T64 24M0 36Q16 26 32 36T64 36'/%3E%3Ccircle cx='32' cy='22' r='8'/%3E%3C/g%3E%3C/svg%3E"); background-size: cover; }
+    [data-theme="light"] .bg-swatch.sw-topo-contour { background-color: #f3f5f8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.26)' stroke-width='1'%3E%3Cpath d='M0 12Q16 2 32 12T64 12M0 24Q16 14 32 24T64 24M0 36Q16 26 32 36T64 36'/%3E%3Ccircle cx='32' cy='22' r='8'/%3E%3C/g%3E%3C/svg%3E"); }
+    .bg-swatch.sw-guilloche-wave { background-color: #07080d; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.26)' stroke-width='0.85'%3E%3Cpath d='M0 8Q7 0 14 8T28 8M0 8Q7 16 14 8T28 8'/%3E%3C/g%3E%3C/svg%3E"); background-size: 28px 16px; }
+    [data-theme="light"] .bg-swatch.sw-guilloche-wave { background-color: #f3f4f7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.24)' stroke-width='0.85'%3E%3Cpath d='M0 8Q7 0 14 8T28 8M0 8Q7 16 14 8T28 8'/%3E%3C/g%3E%3C/svg%3E"); }
+    .bg-swatch.sw-prism-refract { background: linear-gradient(125deg, #06070c 20%, rgba(56,189,248,0.42) 38%, rgba(168,85,247,0.38) 50%, rgba(255,255,255,0.28) 56%, #06070c 76%); }
+    .bg-swatch.sw-terrazzo-noir { background-color: #0e1015; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpolygon points='6,10 14,6 11,16' fill='rgba(255,255,255,0.35)'/%3E%3Cpolygon points='24,8 34,12 28,20' fill='rgba(212,175,55,0.48)'/%3E%3Cpolygon points='16,28 24,25 22,36' fill='rgba(56,189,248,0.38)'/%3E%3Cpolygon points='34,26 42,24 39,35' fill='rgba(255,255,255,0.28)'/%3E%3C/svg%3E"); background-size: 44px 44px; }
+    [data-theme="light"] .bg-swatch.sw-terrazzo-noir { background-color: #f3f1ec; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpolygon points='6,10 14,6 11,16' fill='rgba(15,23,42,0.28)'/%3E%3Cpolygon points='24,8 34,12 28,20' fill='rgba(180,130,30,0.42)'/%3E%3Cpolygon points='16,28 24,25 22,36' fill='rgba(14,116,144,0.35)'/%3E%3C/svg%3E"); }
+    .bg-swatch.sw-carbon-forged { background-color: #090b0f; background-image: linear-gradient(125deg, rgba(255,255,255,0.18) 0 22%, transparent 22% 55%, rgba(255,255,255,0.12) 55% 74%, transparent 74%), linear-gradient(35deg, rgba(0,0,0,0.5) 0 25%, rgba(255,255,255,0.14) 25% 42%, transparent 42%); background-size: 20px 20px, 16px 16px; }
+    [data-theme="light"] .bg-swatch.sw-carbon-forged { background-color: #e4e7ee; }
+    .bg-swatch.sw-celestial-orbit { background: repeating-radial-gradient(circle at 50% 50%, transparent 0 6px, rgba(255,255,255,0.24) 6px 7px, transparent 7px 14px), #06070c; }
+    [data-theme="light"] .bg-swatch.sw-celestial-orbit { background: repeating-radial-gradient(circle at 50% 50%, transparent 0 6px, rgba(15,23,42,0.22) 6px 7px, transparent 7px 14px), #f4f6fa; }
+    .bg-swatch.sw-japanese-seigaiha { background-color: #080a10; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='0.9'%3E%3Ccircle cx='13' cy='14' r='11'/%3E%3Ccircle cx='13' cy='14' r='6.5'/%3E%3Ccircle cx='0' cy='7' r='11'/%3E%3Ccircle cx='26' cy='7' r='11'/%3E%3C/g%3E%3C/svg%3E"); background-size: 26px 14px; }
+    [data-theme="light"] .bg-swatch.sw-japanese-seigaiha { background-color: #f2f4f8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.26)' stroke-width='0.9'%3E%3Ccircle cx='13' cy='14' r='11'/%3E%3Ccircle cx='13' cy='14' r='6.5'/%3E%3Ccircle cx='0' cy='7' r='11'/%3E%3Ccircle cx='26' cy='7' r='11'/%3E%3C/g%3E%3C/svg%3E"); }
+    .bg-swatch.sw-circuit-trace { background-color: #040810; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='rgba(56,189,248,0.45)' stroke-width='1.1'%3E%3Cpath d='M0 10h10l5 5h10M18 0v8l5 5v12l5 5h8'/%3E%3Ccircle cx='25' cy='15' r='1.8' fill='rgba(56,189,248,0.7)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 36px 36px; }
+    [data-theme="light"] .bg-swatch.sw-circuit-trace { background-color: #eef4fa; }
+    .bg-swatch.sw-prism-facets { background-color: #08090f; background-image: linear-gradient(30deg, rgba(255,255,255,0.14) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.14) 87.5%), linear-gradient(150deg, rgba(255,255,255,0.14) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.14) 87.5%), linear-gradient(60deg, rgba(255,255,255,0.22) 25%, transparent 25.5%, transparent 75%, rgba(255,255,255,0.22) 75%); background-size: 16px 28px; }
+    [data-theme="light"] .bg-swatch.sw-prism-facets { background-color: #e9edf5; }
+    .bg-swatch.sw-soundwave-bars { background: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 3px, rgba(255,255,255,0.03) 5px, transparent 8px), #07080c; }
+    [data-theme="light"] .bg-swatch.sw-soundwave-bars { background: repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 3px, rgba(15,23,42,0.14) 6px, transparent 8px), #eceff4; }
+    .bg-swatch.sw-damascus-steel { background-color: #0b0c10; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='1'%3E%3Cpath d='M0 7C12 2 20 12 28 7C36 2 44 12 56 7M0 16C12 11 20 21 28 16C36 11 44 21 56 16M0 24C12 19 20 29 28 24C36 19 44 29 56 24'/%3E%3C/g%3E%3C/svg%3E"); background-size: 56px 28px; }
+    [data-theme="light"] .bg-swatch.sw-damascus-steel { background-color: #eceef2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='rgba(15,23,42,0.26)' stroke-width='1'%3E%3Cpath d='M0 7C12 2 20 12 28 7C36 2 44 12 56 7M0 16C12 11 20 21 28 16C36 11 44 21 56 16M0 24C12 19 20 29 28 24C36 19 44 29 56 24'/%3E%3C/g%3E%3C/svg%3E"); }
+    .bg-swatch.sw-art-deco-fan { background-color: #09080a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='rgba(218,185,112,0.45)' stroke-width='0.9'%3E%3Cpath d='M0 28A14 14 0 0 1 28 28M5 28A9 9 0 0 1 23 28M14 14V28'/%3E%3C/g%3E%3C/svg%3E"); background-size: 28px 28px; }
+    [data-theme="light"] .bg-swatch.sw-art-deco-fan { background-color: #f6f3ec; }
+    .bg-swatch.sw-holo-iridescent { background: radial-gradient(circle at 25% 30%, rgba(45,212,191,0.46), transparent 55%), radial-gradient(circle at 75% 30%, rgba(244,114,182,0.42), transparent 55%), radial-gradient(circle at 50% 85%, rgba(251,191,36,0.36), transparent 58%), #07080d; }
+    .bg-swatch.sw-starburst-dial { background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.16) 0deg 4deg, transparent 4deg 14deg), #07080c; }
+    [data-theme="light"] .bg-swatch.sw-starburst-dial { background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(15,23,42,0.14) 0deg 4deg, transparent 4deg 14deg), #f1f2f6; }
+    .bg-swatch.sw-hex-honeycomb { background-color: #07080b; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='34' viewBox='0 0 20 34'%3E%3Cpath d='M10 0L20 6v11L10 23 0 17V6zM10 34L20 28M10 34L0 28' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='0.9'/%3E%3C/svg%3E"); background-size: 16px 28px; }
+    [data-theme="light"] .bg-swatch.sw-hex-honeycomb { background-color: #f3f4f7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='34' viewBox='0 0 20 34'%3E%3Cpath d='M10 0L20 6v11L10 23 0 17V6zM10 34L20 28M10 34L0 28' fill='none' stroke='rgba(15,23,42,0.26)' stroke-width='0.9'/%3E%3C/svg%3E"); }
+    .bg-swatch.sw-ripple-zen { background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.24) 0 1px, transparent 1px 6px), #07080b; }
+    [data-theme="light"] .bg-swatch.sw-ripple-zen { background: repeating-radial-gradient(circle at 50% 50%, rgba(15,23,42,0.22) 0 1px, transparent 1px 6px), #f4f4f2; }
+    .bg-swatch.sw-stained-aurora { background: radial-gradient(circle at 18% 25%, rgba(139,92,246,0.52), transparent 55%), radial-gradient(circle at 82% 32%, rgba(245,158,11,0.40), transparent 55%), radial-gradient(circle at 48% 85%, rgba(37,99,235,0.52), transparent 58%), #05050a; }
+    .bg-swatch.sw-blueprint-cad { background-color: #051126; background-image: linear-gradient(to right, rgba(56,189,248,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.28) 1px, transparent 1px); background-size: 12px 12px; }
+    [data-theme="light"] .bg-swatch.sw-blueprint-cad { background-color: #ebf3fc; }
+    .bg-swatch.sw-mosaic-parquet { background-color: #0a0b0f; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10M0 20L10 10L20 20M10 0V20' fill='none' stroke='rgba(255,255,255,0.26)' stroke-width='0.9'/%3E%3C/svg%3E"); background-size: 20px 20px; }
+    [data-theme="light"] .bg-swatch.sw-mosaic-parquet { background-color: #f1f2f5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10M0 20L10 10L20 20M10 0V20' fill='none' stroke='rgba(15,23,42,0.24)' stroke-width='0.9'/%3E%3C/svg%3E"); }
 
     [data-theme="light"] .pin-dot { background: rgba(0, 0, 0, 0.16); }
     [data-theme="light"] .pin-dot.filled { background: #1d1d1f; }
@@ -2333,8 +2906,7 @@
     .v-scroll-arrow {
       position: absolute;
       left: 50%;
-      transform: translate3d(-50%, 0, 0) scale(0.85);
-      will-change: transform, opacity, backdrop-filter;
+      transform: translateX(-50%) scale(0.85);
       z-index: 18;
       width: 28px;
       height: 28px;
@@ -2342,8 +2914,8 @@
       border: none;
       background-color: var(--glass-tint);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur-heavy);
       -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
       color: rgba(255, 255, 255, 0.94);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
       display: inline-flex;
@@ -2355,7 +2927,7 @@
       transition: opacity 0.22s ease, transform 0.22s var(--ease-apple), background-color 0.16s ease;
     }
     .v-scroll-arrow.up {
-      top: calc(62px + env(safe-area-inset-top, 0px));
+      top: calc(18px + env(safe-area-inset-top, 0px));
     }
     .v-scroll-arrow.down {
       bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -2363,7 +2935,7 @@
     .v-scroll-arrow.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translate3d(-50%, 0, 0) scale(1);
+      transform: translateX(-50%);
     }
     .v-scroll-arrow.visible.up svg {
       animation: arrowFloatUp 2.1s ease-in-out infinite;
@@ -2373,10 +2945,10 @@
     }
     .v-scroll-arrow:hover {
       background-color: rgba(42, 46, 58, 0.56);
-      transform: translate3d(-50%, 0, 0) scale(1.1);
+      transform: translateX(-50%) scale(1.1);
     }
     .v-scroll-arrow:active {
-      transform: translate3d(-50%, 0, 0) scale(0.9);
+      transform: translateX(-50%) scale(0.9);
     }
     [data-theme="light"] .v-scroll-arrow {
       background-color: var(--glass-tint);
@@ -2388,7 +2960,7 @@
     }
     @media (max-width: 430px) {
       .v-scroll-arrow.up {
-        top: calc(56px + env(safe-area-inset-top, 0px));
+        top: calc(14px + env(safe-area-inset-top, 0px));
       }
       .v-scroll-arrow.down {
         bottom: calc(14px + env(safe-area-inset-bottom, 0px));
@@ -3598,18 +4170,17 @@
     }
     .pouch-mini-card.real-ubl .pouch-ubl-plate-img {
       position: absolute;
-      top: -4.2%;
-      left: -2.8%;
-      width: 105.6%;
-      height: 108.4%;
+      top: -3.55%;
+      left: -2.25%;
+      width: 104.5%;
+      height: 107.1%;
       display: block;
       object-fit: cover;
       object-position: center top;
       pointer-events: none;
     }
     .pouch-mini-card.real-jazzcash .pouch-jazzcash-plate-img,
-    .pouch-mini-card.real-jazzcash .pouch-real-plate-img,
-    .pouch-mini-card.real-plate-card .pouch-real-plate-img {
+    .pouch-mini-card.real-jazzcash .pouch-real-plate-img {
       position: absolute;
       top: -1.8%;
       left: -1.4%;
@@ -3620,8 +4191,29 @@
       object-position: center top;
       pointer-events: none;
     }
+    .pouch-mini-card.real-plate-card .pouch-real-plate-img {
+      position: absolute;
+      top: -0.5%;
+      left: -0.45%;
+      width: 100.9%;
+      height: 101.0%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      pointer-events: none;
+    }
+    .pouch-mini-card.real-plate-card.real-sadapay .pouch-real-plate-img {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
     .pouch-mini-card.real-plate-card .pouch-real-plate-img.is-portrait-peek {
       object-position: center 12%;
+    }
+    #walletView.hide-wallet .pouch-mini-card.real-ubl .pouch-ubl-plate-img,
+    #walletView.hide-wallet .pouch-mini-card.real-plate-card .pouch-real-plate-img:not(.is-portrait-peek) {
+      object-fit: fill;
     }
     .pouch-mini-card.real-plate-card.real-mcb .pouch-mini-top,
     .pouch-mini-card.real-plate-card.real-hbl .pouch-mini-top {
@@ -4143,7 +4735,6 @@
       gap: 18px;
       padding-left: 6px;
       padding-right: 6px;
-      transform: translateZ(0);
     }
 
     #walletView.horizontal-mode .stack-scroll {
@@ -4194,9 +4785,6 @@
       position: relative;
       z-index: 1;
       overflow: hidden;
-      isolation: isolate;
-      transform: translate3d(0, 0, 0);
-      will-change: transform, backdrop-filter;
       display: inline-flex;
       align-items: center;
       gap: 3px;
@@ -4207,8 +4795,8 @@
       border: none;
       background-color: var(--glass-tint);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur-heavy);
       -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
       box-shadow: var(--glass-shadow);
       transition: transform 0.3s var(--ease-apple), background-color 0.24s ease, box-shadow 0.24s ease;
     }
@@ -4216,7 +4804,7 @@
       background-color: var(--glass-tint);
       box-shadow: var(--glass-shadow);
     }
-    .top-pill-bar:has(.dock-btn:active) { transform: translate3d(0, 0, 0) scale(0.975); }
+    .top-pill-bar:has(.dock-btn:active) { transform: scale(0.975); }
 
     .header-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
     .top-pill-bar .top-dock-btn {
@@ -4283,16 +4871,15 @@
       background-color: var(--glass-tint-strong);
       background-image: var(--glass-sheen);
       border: none;
-      backdrop-filter: var(--glass-blur-heavy);
       -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
-      will-change: transform, opacity, backdrop-filter;
       display: flex;
       flex-direction: column;
       gap: 2px;
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(0, -8px, 0) scale(0.95);
+      transform: translateY(-8px) scale(0.95);
       transform-origin: top right;
       transition: opacity 0.18s ease, transform 0.22s var(--ease-apple);
     }
@@ -4303,7 +4890,7 @@
     #lockActionMenu.open {
       opacity: 1;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: none;
     }
     .lock-menu-item {
       width: 100%;
@@ -5291,13 +5878,12 @@
     }
     .ubl-plate-img {
       position: absolute;
-      top: -4.2%;
-      left: -2.8%;
-      width: 105.6%;
-      height: 108.4%;
+      top: -3.55%;
+      left: -2.25%;
+      width: 104.5%;
+      height: 107.1%;
       display: block;
-      object-fit: cover;
-      object-position: center;
+      object-fit: fill;
       pointer-events: none;
     }
     .card-face.real-ubl .titanium-surface,
@@ -5391,14 +5977,19 @@
     }
     .real-plate-img {
       position: absolute;
-      top: -1.8%;
-      left: -1.4%;
-      width: 102.8%;
-      height: 103.6%;
+      top: -0.5%;
+      left: -0.45%;
+      width: 100.9%;
+      height: 101.0%;
       display: block;
-      object-fit: cover;
-      object-position: center;
+      object-fit: fill;
       pointer-events: none;
+    }
+    .real-plate-card.real-sadapay .real-plate-img {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
     }
     .card-face.real-plate-card .titanium-surface,
     .pouch-mini-card.real-plate-card .titanium-surface {
@@ -5470,6 +6061,13 @@
     .real-plate-card.real-hbl .real-plate-overlay-meta { left: 20px; right: 29%; bottom: 16px; }
     .real-plate-card.real-hbl .card-num { text-shadow: 0 1px 4px rgba(0, 48, 38, 0.62); }
     .real-plate-card.real-hbl .card-holder { text-shadow: 0 1px 3px rgba(0, 48, 38, 0.56); }
+    .real-plate-card.real-easypaisa .real-plate-nick { top: 18px; right: 20px; color: rgba(18, 30, 23, 0.78); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
+    .real-plate-card.real-easypaisa .real-plate-eye { right: 18px; top: 53%; }
+    .real-plate-card.real-easypaisa .real-plate-overlay-meta { left: 22px; right: 32%; bottom: 18px; gap: 5px; }
+    .real-plate-card.real-easypaisa .card-num,
+    .pouch-mini-card.real-plate-card.real-easypaisa .card-num { color: #ffffff; text-shadow: 0 1px 4px rgba(18, 46, 30, 0.44); }
+    .real-plate-card.real-easypaisa .card-holder,
+    .pouch-mini-card.real-plate-card.real-easypaisa .card-holder { color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 3px rgba(18, 46, 30, 0.38); }
     /* Vertical Portrait Cards: SadaPay, NayaPay, Zindigi */
     .real-plate-card.real-sadapay .real-plate-nick {
       top: 16px; left: 18px; right: auto; text-align: left;
@@ -5591,16 +6189,24 @@
 
     .card-bottom {
       display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-bottom-left {
+      display: flex;
       flex-direction: column;
       align-items: stretch;
-      justify-content: flex-end;
-      gap: 7px;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
     }
     .card-num-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: flex-start;
+      gap: 6px;
       min-width: 0;
     }
     .card-num-inline {
@@ -5953,43 +6559,42 @@
     .card-eye-btn {
       position: relative;
       z-index: 6;
-      height: 25px;
-      padding: 0 9px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
       border-radius: 999px;
       border: none;
       background-color: rgba(14, 16, 22, 0.36);
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
-      backdrop-filter: blur(22px) saturate(185%);
       -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
       color: rgba(255, 255, 255, 0.95);
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0.15px;
-      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       cursor: pointer;
       flex-shrink: 0;
       transition: background-color 0.16s ease, transform 0.16s var(--ease-apple);
     }
     .card-flipper.is-flipping .card-eye-btn {
-      backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
     .card-eye-btn svg {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       display: block;
       flex-shrink: 0;
       pointer-events: none;
     }
-    .card-eye-btn span {
-      pointer-events: none;
-      line-height: 1;
+    .card-num-inline .card-eye-btn {
+      width: 22px;
+      height: 22px;
+    }
+    .card-num-inline .card-eye-btn svg {
+      width: 12.5px;
+      height: 12.5px;
     }
     .card-eye-btn:hover {
       background-color: rgba(18, 20, 28, 0.50);
@@ -6041,8 +6646,10 @@
       .bank-logo-img { height: 18px; max-width: 102px; }
       .card-nick-label { font-size: 11px; max-width: 86px; }
       .emv-svg { width: 36px; height: 26px; }
-      .card-eye-btn { height: 24px; padding: 0 8px; font-size: 10px; gap: 4px; }
-      .card-eye-btn svg { width: 12px; height: 12px; }
+      .card-eye-btn { width: 24px; height: 24px; padding: 0; }
+      .card-eye-btn svg { width: 13px; height: 13px; }
+      .card-num-inline .card-eye-btn { width: 20px; height: 20px; }
+      .card-num-inline .card-eye-btn svg { width: 11.5px; height: 11.5px; }
       .card-holder { font-size: 9.5px; letter-spacing: 0.75px; }
       .mag-stripe { height: 24px; }
       .back-content { padding: 0 16px; gap: 8px; }
@@ -6069,9 +6676,6 @@
       position: relative;
       z-index: 1;
       overflow: hidden;
-      isolation: isolate;
-      transform: translate3d(0, 0, 0);
-      will-change: transform, backdrop-filter;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -6081,8 +6685,8 @@
       border: none;
       background-color: var(--glass-tint);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur-heavy);
       -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
       transition: transform 0.3s var(--ease-apple), background-color 0.24s ease;
     }
@@ -6090,7 +6694,7 @@
       background-color: var(--glass-tint);
       box-shadow: var(--glass-shadow);
     }
-    .water-dock:has(.dock-btn:active) { transform: translate3d(0, 0, 0) scale(0.98); }
+    .water-dock:has(.dock-btn:active) { transform: scale(0.98); }
 
     .dock-btn {
       position: relative;
@@ -6147,8 +6751,8 @@
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 90;
       background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
       display: none; align-items: flex-end; justify-content: center;
     }
     [data-theme="light"] .modal-backdrop { background: rgba(0, 0, 0, 0.48); }
@@ -6329,13 +6933,13 @@
 
     .toast {
       position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%;
-      transform: translate3d(-50%, -90px, 0); z-index: 120;
-      will-change: transform, backdrop-filter;
+      transform: translateX(-50%) translateY(-90px); z-index: 120;
+      will-change: transform;
       display: inline-flex; align-items: center; gap: 6px;
       background-color: var(--glass-tint-strong);
       background-image: var(--glass-sheen);
-      backdrop-filter: var(--glass-blur-heavy);
       -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
       border: none;
       color: #f5f5f7;
       padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
@@ -6347,7 +6951,7 @@
       color: #1d1d1f;
       box-shadow: var(--glass-shadow);
     }
-    .toast.show { transform: translate3d(-50%, 0, 0); }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -6600,10 +7204,10 @@
         </main>
       </div>
 
-      <button type="button" class="v-scroll-arrow up" id="vArrowUp" onclick="stepVerticalCard(-1)" aria-label="Scroll to previous card">
+      <button type="button" class="v-scroll-arrow up" id="vArrowUp" onclick="stepVerticalCard(-1)" aria-label="Scroll to top">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
       </button>
-      <button type="button" class="v-scroll-arrow down" id="vArrowDown" onclick="stepVerticalCard(1)" aria-label="Scroll to next card">
+      <button type="button" class="v-scroll-arrow down" id="vArrowDown" onclick="stepVerticalCard(1)" aria-label="Scroll to bottom">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
     </section>
@@ -6745,7 +7349,7 @@
     const SoundFX = {
       ctx: null,
       noiseBuf: null,
-      airNodes: null,
+      lastScrollTickAt: 0,
       enabled: JSON.parse(safeStore.getItem("wallet_sound") ?? "true"),
 
       ensureNoiseBuf() {
@@ -6770,36 +7374,6 @@
         this.noiseBuf = buf;
       },
 
-      initAirNodes() {
-        if (this.airNodes || !this.ctx || !this.noiseBuf) return;
-        const ctx = this.ctx;
-        const src = ctx.createBufferSource();
-        src.buffer = this.noiseBuf;
-        src.loop = true;
-
-        const airFilter = ctx.createBiquadFilter();
-        airFilter.type = "bandpass";
-        airFilter.Q.value = 1.45;
-        airFilter.frequency.value = 420;
-
-        const airGain = ctx.createGain();
-        airGain.gain.value = 0;
-
-        const metalFilter = ctx.createBiquadFilter();
-        metalFilter.type = "bandpass";
-        metalFilter.Q.value = 6.2;
-        metalFilter.frequency.value = 1850;
-
-        const metalGain = ctx.createGain();
-        metalGain.gain.value = 0;
-
-        src.connect(airFilter).connect(airGain).connect(ctx.destination);
-        src.connect(metalFilter).connect(metalGain).connect(ctx.destination);
-        src.start();
-
-        this.airNodes = { airFilter, airGain, metalFilter, metalGain };
-      },
-
       unlock() {
         if (!this.enabled) return null;
         if (!this.ctx) {
@@ -6809,68 +7383,23 @@
         }
         if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
 
-        if ((!this.noiseBuf || !this.airNodes) && !this._airInitScheduled) {
-          this._airInitScheduled = true;
+        if (!this.noiseBuf && !this._noiseWarmScheduled) {
+          this._noiseWarmScheduled = true;
           const warmAudio = () => {
-            this._airInitScheduled = false;
+            this._noiseWarmScheduled = false;
             this.ensureNoiseBuf();
-            this.initAirNodes();
           };
           if (typeof requestIdleCallback === "function") {
-            requestIdleCallback(warmAudio, { timeout: 420 });
+            requestIdleCallback(warmAudio, { timeout: 360 });
           } else {
-            setTimeout(warmAudio, 240);
+            setTimeout(warmAudio, 180);
           }
         }
         return this.ctx;
       },
 
-      updateScrollAir(speed) {
-        if (!this.airNodes || !this.ctx) return;
-        const s = this.enabled ? Math.max(0, Math.min(1, speed)) : 0;
-
-        if (s < 0.015) {
-          if (this._airSilent) return;
-          this._airSilent = true;
-          const now = this.ctx.currentTime;
-          this.airNodes.airGain.gain.setTargetAtTime(0, now, 0.04);
-          this.airNodes.metalGain.gain.setTargetAtTime(0, now, 0.035);
-          return;
-        }
-        this._airSilent = false;
-        const now = this.ctx.currentTime;
-
-        const airVol = Math.pow(s, 1.28) * 0.12;
-        const airFreq = 360 + s * 2250;
-        const metalVol = Math.pow(s, 1.45) * 0.032;
-        const metalFreq = 1680 + s * 2150;
-
-        this.airNodes.airFilter.frequency.setTargetAtTime(airFreq, now, 0.03);
-        this.airNodes.airGain.gain.setTargetAtTime(airVol, now, 0.025);
-        this.airNodes.metalFilter.frequency.setTargetAtTime(metalFreq, now, 0.03);
-        this.airNodes.metalGain.gain.setTargetAtTime(metalVol, now, 0.025);
-      },
-
-      playScrollCardPass(speed) {
-        if (!this.enabled || !this.ctx || this.ctx.state !== "running") return;
-        const ctx = this.ctx;
-        const now = ctx.currentTime;
-        const intensity = 0.35 + Math.min(0.65, speed * 0.85);
-
-        const osc = ctx.createOscillator();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(2400 + speed * 900, now);
-        osc.frequency.exponentialRampToValueAtTime(1150, now + 0.024);
-
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.018 * intensity, now + 0.002);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
-
-        osc.connect(g).connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.036);
-      },
+      updateScrollAir() {},
+      playScrollCardPass() {},
 
       playMetalFlip(toBack) {
         if (!this.enabled) return;
@@ -7082,6 +7611,183 @@
         } else {
           trigger();
         }
+      },
+
+      playLeatherUiClick() {
+        if (!this.enabled) return;
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.ensureNoiseBuf();
+        const trigger = () => {
+          const now = ctx.currentTime;
+          const body = ctx.createOscillator();
+          body.type = "triangle";
+          body.frequency.setValueAtTime(245, now);
+          body.frequency.exponentialRampToValueAtTime(84, now + 0.036);
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(660, now);
+          const bg = ctx.createGain();
+          bg.gain.setValueAtTime(0.0001, now);
+          bg.gain.linearRampToValueAtTime(0.20, now + 0.003);
+          bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
+          body.connect(lp).connect(bg).connect(ctx.destination);
+          body.start(now);
+          body.stop(now + 0.048);
+
+          if (this.noiseBuf) {
+            const src = ctx.createBufferSource();
+            src.buffer = this.noiseBuf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.Q.value = 1.15;
+            bp.frequency.setValueAtTime(880, now);
+            const ng = ctx.createGain();
+            ng.gain.setValueAtTime(0.0001, now);
+            ng.gain.linearRampToValueAtTime(0.22, now + 0.0025);
+            ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+            src.connect(bp).connect(ng).connect(ctx.destination);
+            src.start(now);
+            src.stop(now + 0.03);
+          }
+        };
+        if (ctx.state === "suspended") ctx.resume().then(trigger).catch(() => {});
+        else trigger();
+      },
+
+      playPlasticClick() {
+        if (!this.enabled) return;
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.ensureNoiseBuf();
+        const now = ctx.currentTime;
+
+        // Dry snappy PVC polymer click (hollow polymer resonance, zero metal chime)
+        const snapOsc = ctx.createOscillator();
+        snapOsc.type = "triangle";
+        snapOsc.frequency.setValueAtTime(1240, now);
+        snapOsc.frequency.exponentialRampToValueAtTime(410, now + 0.013);
+        const snapGain = ctx.createGain();
+        snapGain.gain.setValueAtTime(0.0001, now);
+        snapGain.gain.linearRampToValueAtTime(0.11, now + 0.0012);
+        snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.020);
+        snapOsc.connect(snapGain).connect(ctx.destination);
+        snapOsc.start(now);
+        snapOsc.stop(now + 0.024);
+
+        const thumpOsc = ctx.createOscillator();
+        thumpOsc.type = "sine";
+        thumpOsc.frequency.setValueAtTime(340, now);
+        thumpOsc.frequency.exponentialRampToValueAtTime(150, now + 0.016);
+        const thumpGain = ctx.createGain();
+        thumpGain.gain.setValueAtTime(0.0001, now);
+        thumpGain.gain.linearRampToValueAtTime(0.075, now + 0.0015);
+        thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.021);
+        thumpOsc.connect(thumpGain).connect(ctx.destination);
+        thumpOsc.start(now);
+        thumpOsc.stop(now + 0.025);
+
+        if (this.noiseBuf) {
+          const src = ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.Q.value = 1.9;
+          bp.frequency.setValueAtTime(2650, now);
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.linearRampToValueAtTime(0.15, now + 0.001);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
+          src.connect(bp).connect(ng).connect(ctx.destination);
+          src.start(now);
+          src.stop(now + 0.016);
+        }
+      },
+
+      playPlasticFlip(toBack) {
+        if (!this.enabled) return;
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.ensureNoiseBuf();
+        const now = ctx.currentTime;
+
+        if (this.noiseBuf) {
+          const src = ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.Q.value = 1.65;
+          bp.frequency.setValueAtTime(toBack ? 660 : 1850, now);
+          bp.frequency.exponentialRampToValueAtTime(toBack ? 1950 : 700, now + 0.11);
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.001, now);
+          ng.gain.linearRampToValueAtTime(0.082, now + 0.022);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.125);
+          src.connect(bp).connect(ng).connect(ctx.destination);
+          src.start(now);
+          src.stop(now + 0.135);
+        }
+
+        const settleAt = now + 0.095;
+        const body = ctx.createOscillator();
+        body.type = "triangle";
+        body.frequency.setValueAtTime(toBack ? 1080 : 980, settleAt);
+        body.frequency.exponentialRampToValueAtTime(340, settleAt + 0.016);
+        const bg = ctx.createGain();
+        bg.gain.setValueAtTime(0.0001, settleAt);
+        bg.gain.linearRampToValueAtTime(0.095, settleAt + 0.0015);
+        bg.gain.exponentialRampToValueAtTime(0.0001, settleAt + 0.024);
+        body.connect(bg).connect(ctx.destination);
+        body.start(settleAt);
+        body.stop(settleAt + 0.028);
+
+        if (this.noiseBuf) {
+          const snap = ctx.createBufferSource();
+          snap.buffer = this.noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.Q.value = 2.0;
+          bp.frequency.setValueAtTime(2400, settleAt);
+          const sg = ctx.createGain();
+          sg.gain.setValueAtTime(0.0001, settleAt);
+          sg.gain.linearRampToValueAtTime(0.13, settleAt + 0.001);
+          sg.gain.exponentialRampToValueAtTime(0.0001, settleAt + 0.014);
+          snap.connect(bp).connect(sg).connect(ctx.destination);
+          snap.start(settleAt);
+          snap.stop(settleAt + 0.018);
+        }
+      },
+
+      playUiClick() {
+        if (typeof appHideWallet !== "undefined" && appHideWallet) {
+          this.playMetalClick();
+        } else {
+          this.playLeatherUiClick();
+        }
+      },
+
+      playWalletTap(opening = true) {
+        if (typeof appHideWallet !== "undefined" && appHideWallet) {
+          this.playMetalClick();
+        } else {
+          this.playLeatherTap(opening);
+        }
+      },
+
+      playCardClick(bankKey) {
+        if (typeof isMetalCardKey === "function" && isMetalCardKey(bankKey)) {
+          this.playMetalClick();
+        } else {
+          this.playPlasticClick();
+        }
+      },
+
+      playCardFlip(bankKey, toBack) {
+        if (typeof isMetalCardKey === "function" && isMetalCardKey(bankKey)) {
+          this.playMetalFlip(toBack);
+        } else {
+          this.playPlasticFlip(toBack);
+        }
       }
     };
 
@@ -7178,6 +7884,7 @@
       easypaisa: {
         name: "easypaisa", realTheme: "easypaisa", network: "visa_light", subNetwork: "Platinum", chipTone: "silver", light: true, bareLogo: true, edge: "#95b7a1",
         bg: "linear-gradient(148deg, #e4f2e8 0%, #c9e2d1 40%, #a5cbb2 74%, #7da58c 100%)",
+        plateUrl: "/src/assets/images/easypaisa_card_plate_1797334380542.jpg",
         logoUrl: "/assets/logos/easypaisa.png"
       },
       sadapay: {
@@ -7347,12 +8054,18 @@
       }
     };
 
+    const METAL_CARD_KEYS = new Set(["ubl", "alhabib", "amex", "amex_centurion", "amex_gold", "custom"]);
     function splitCardKey(rawKey) {
       const [baseKey, colorOverride] = String(rawKey || "custom").split("|");
       return {
         baseKey: BANKS[baseKey] ? baseKey : "custom",
         colorOverride: CARD_COLOR_PRESETS[colorOverride] ? colorOverride : ""
       };
+    }
+    function isMetalCardKey(rawKey) {
+      const { baseKey } = splitCardKey(rawKey);
+      const b = BANKS[baseKey];
+      return METAL_CARD_KEYS.has(baseKey) || b?.cardStyle === "amex" || b?.cardStyle === "titanium" || b?.cardStyle === "royal";
     }
 
     function resolveCardBrand(rawKey) {
@@ -7470,13 +8183,21 @@
     let sessionUnlocked = false;
     const cryptoKeyCache = new Map();
 
+    if (!safeStore.getItem("wallet_bg_v2_default")) {
+      safeStore.setItem("wallet_bg_v2_default", "1");
+      const savedBg = safeStore.getItem("wallet_bg_style");
+      if (!savedBg || savedBg === "carbon") {
+        safeStore.setItem("wallet_bg_style", "guilloche-wave");
+      }
+    }
     let appTheme = safeStore.getItem("wallet_theme") || "dark";
-    let appBgStyle = safeStore.getItem("wallet_bg_style") || "carbon";
+    let appBgStyle = safeStore.getItem("wallet_bg_style") || "guilloche-wave";
     let cardOrientation = safeStore.getItem("wallet_orientation") || "vertical";
     let appWalletColor = safeStore.getItem("wallet_pouch_color") || "blue";
     let appWalletTexture = safeStore.getItem("wallet_pouch_texture") || "saffiano";
     let appWalletDesign = safeStore.getItem("wallet_pouch_design") || "classic";
     let walletOpenGesture = safeStore.getItem("wallet_open_gesture") === "slide" ? "slide" : "tap";
+    let walletPullClose = safeStore.getItem("wallet_pull_close") === "1";
     let appHideWallet = safeStore.getItem("wallet_hide_pouch") === "1";
     let lockActionMenuOpen = false;
 
@@ -10352,7 +11073,7 @@
       safeStore.setItem("wallet_sound", JSON.stringify(SoundFX.enabled));
       syncSoundButton();
       if (SoundFX.enabled) {
-        SoundFX.playMetalClick();
+        SoundFX.playUiClick();
       } else {
         SoundFX.updateScrollAir(0);
       }
@@ -12886,9 +13607,19 @@
     }
 
     function applyAppearancePreferences() {
-      const validBgs = new Set(["solid", "starry", "dots", "grid", "carbon"]);
+      const validBgs = new Set([
+        "solid", "starry", "dots", "grid", "carbon",
+        "slate-matte", "hairline", "micro-dot", "chalk-line", "linen-weave",
+        "obsidian-silk", "sand-grain", "pinstripe", "cross-plus", "horizon-fade",
+        "vignette-noir", "iso-ticks", "paper-press", "stepped-mono", "dot-matrix-2",
+        "chamfer-grid", "titanium-mist", "graphite-wash", "ledger-rule", "pearl-obsidian",
+        "aurora-veil", "topo-contour", "guilloche-wave", "prism-refract", "terrazzo-noir",
+        "carbon-forged", "celestial-orbit", "japanese-seigaiha", "circuit-trace", "prism-facets",
+        "soundwave-bars", "damascus-steel", "art-deco-fan", "holo-iridescent", "starburst-dial",
+        "hex-honeycomb", "ripple-zen", "stained-aurora", "blueprint-cad", "mosaic-parquet"
+      ]);
       if (!validBgs.has(appBgStyle)) {
-        appBgStyle = "carbon";
+        appBgStyle = "guilloche-wave";
         safeStore.setItem("wallet_bg_style", appBgStyle);
       }
       const activeId = document.querySelector(".view.active")?.id || "bootView";
@@ -12916,7 +13647,7 @@
     }
 
     function setAppBgStyle(style) {
-      appBgStyle = style || "solid";
+      appBgStyle = style || "guilloche-wave";
       safeStore.setItem("wallet_bg_style", appBgStyle);
       applyAppearancePreferences();
       renderSettingsModal();
@@ -12924,7 +13655,7 @@
 
     function setWalletColor(color) {
       if (!WALLET_POUCH_THEMES[color]) return;
-      SoundFX.playMetalClick();
+      SoundFX.playUiClick();
       appWalletColor = color;
       safeStore.setItem("wallet_pouch_color", appWalletColor);
       applyAppearancePreferences();
@@ -12933,7 +13664,7 @@
 
     function setWalletTexture(texture) {
       if (!WALLET_POUCH_TEXTURES[texture]) return;
-      SoundFX.playMetalClick();
+      SoundFX.playUiClick();
       appWalletTexture = texture;
       safeStore.setItem("wallet_pouch_texture", appWalletTexture);
       applyAppearancePreferences();
@@ -12942,7 +13673,7 @@
 
     function setWalletDesign(design) {
       if (!WALLET_POUCH_DESIGNS[design]) return;
-      SoundFX.playMetalClick();
+      SoundFX.playUiClick();
       appWalletDesign = design;
       safeStore.setItem("wallet_pouch_design", appWalletDesign);
       applyAppearancePreferences();
@@ -12952,7 +13683,7 @@
     function setWalletOpenGesture(gesture) {
       const next = gesture === "slide" ? "slide" : "tap";
       if (walletOpenGesture === next) return;
-      SoundFX.playMetalClick();
+      SoundFX.playUiClick();
       walletOpenGesture = next;
       safeStore.setItem("wallet_open_gesture", walletOpenGesture);
       syncWalletPouchClass();
@@ -12960,9 +13691,16 @@
       renderSettingsModal();
     }
 
+    function toggleWalletPullClose() {
+      SoundFX.playUiClick();
+      walletPullClose = !walletPullClose;
+      safeStore.setItem("wallet_pull_close", walletPullClose ? "1" : "0");
+      renderSettingsModal();
+    }
+
     function toggleHideWallet() {
-      SoundFX.playMetalClick();
       appHideWallet = !appHideWallet;
+      SoundFX.playUiClick();
       safeStore.setItem("wallet_hide_pouch", appHideWallet ? "1" : "0");
       renderPouchCards();
       syncWalletPouchClass();
@@ -12996,17 +13734,24 @@
       const downBtn = document.getElementById("vArrowDown");
       if (!upBtn || !downBtn) return;
       const showVertical = walletPouchOpen && cardOrientation !== "horizontal" && cards.length > 1;
-      upBtn.classList.toggle("visible", showVertical && activeIdx > 0);
-      downBtn.classList.toggle("visible", showVertical && activeIdx < cards.length - 1);
+      if (!showVertical) {
+        upBtn.classList.remove("visible");
+        downBtn.classList.remove("visible");
+        return;
+      }
+      const maxScroll = Math.max(0, stackScroll.scrollHeight - stackScroll.clientHeight);
+      const curScroll = stackScroll.scrollTop;
+      const canScroll = maxScroll > 16;
+      upBtn.classList.toggle("visible", canScroll && curScroll > 16);
+      downBtn.classList.toggle("visible", canScroll && curScroll < maxScroll - 16);
     }
 
     function stepVerticalCard(dir) {
       if (cardOrientation === "horizontal" || cards.length <= 1) return;
-      const nextIdx = Math.max(0, Math.min(cards.length - 1, activeIdx + dir));
-      const targetSlot = stackTrack.children[nextIdx];
-      if (!targetSlot) return;
-      SoundFX.playMetalClick();
-      glideToSlot(targetSlot);
+      SoundFX.playUiClick();
+      const maxScroll = Math.max(0, stackScroll.scrollHeight - stackScroll.clientHeight);
+      const targetPos = dir < 0 ? 0 : maxScroll;
+      animateScrollTo(targetPos);
     }
 
     let activeSettingsTab = "settings";
@@ -13154,13 +13899,58 @@
         return;
       }
 
-      const bgOptions = [
+      const bgCoreOptions = [
         { id: "solid",  label: "Solid",      sw: "" },
-        { id: "starry", label: appTheme === "dark" ? "Black Starry" : "Stardust", sw: "sw-starry" },
-        { id: "dots",   label: "Dot Matrix", sw: "sw-dots" },
-        { id: "grid",   label: "Fine Grid",  sw: "sw-grid" },
+        { id: "starry", label: appTheme === "dark" ? "Black Starry" : "Stardust", short: "Stars", sw: "sw-starry" },
+        { id: "dots",   label: "Dot Matrix", short: "Dots", sw: "sw-dots" },
+        { id: "grid",   label: "Fine Grid",  short: "Grid", sw: "sw-grid" },
         { id: "carbon", label: "Carbon",     sw: "sw-carbon" }
       ];
+      const bgMinimalOptions = [
+        { id: "slate-matte",   label: "Slate Matte",   short: "Slate",    sw: "sw-slate-matte" },
+        { id: "hairline",      label: "Hairline",      short: "Hairline", sw: "sw-hairline" },
+        { id: "micro-dot",     label: "Micro Dot",     short: "Micro",    sw: "sw-micro-dot" },
+        { id: "chalk-line",    label: "Chalk Diagonal",short: "Chalk",    sw: "sw-chalk-line" },
+        { id: "linen-weave",   label: "Linen Weave",   short: "Linen",    sw: "sw-linen-weave" },
+        { id: "obsidian-silk", label: "Obsidian Silk", short: "Silk",     sw: "sw-obsidian-silk" },
+        { id: "sand-grain",    label: "Sand Grain",    short: "Grain",    sw: "sw-sand-grain" },
+        { id: "pinstripe",     label: "Pinstripe",     short: "Stripe",   sw: "sw-pinstripe" },
+        { id: "cross-plus",    label: "Crosshair",     short: "Cross",    sw: "sw-cross-plus" },
+        { id: "horizon-fade",  label: "Horizon Fade",  short: "Horizon",  sw: "sw-horizon-fade" },
+        { id: "vignette-noir", label: "Vignette Noir", short: "Noir",     sw: "sw-vignette-noir" },
+        { id: "iso-ticks",     label: "Iso Ticks",     short: "Ticks",    sw: "sw-iso-ticks" },
+        { id: "paper-press",   label: "Paper Press",   short: "Paper",    sw: "sw-paper-press" },
+        { id: "stepped-mono",  label: "Stepped Mono",  short: "Stepped",  sw: "sw-stepped-mono" },
+        { id: "dot-matrix-2",  label: "Dual Matrix",   short: "Matrix",   sw: "sw-dot-matrix-2" },
+        { id: "chamfer-grid",  label: "Chamfer Grid",  short: "Chamfer",  sw: "sw-chamfer-grid" },
+        { id: "titanium-mist", label: "Titanium Mist", short: "Mist",     sw: "sw-titanium-mist" },
+        { id: "graphite-wash", label: "Graphite Wash", short: "Graphite", sw: "sw-graphite-wash" },
+        { id: "ledger-rule",   label: "Ledger Rule",   short: "Ledger",   sw: "sw-ledger-rule" },
+        { id: "pearl-obsidian",label: "Pearl Halo",    short: "Pearl",    sw: "sw-pearl-obsidian" }
+      ];
+      const bgUniqueOptions = [
+        { id: "aurora-veil",       label: "Aurora Veil",      short: "Aurora",   sw: "sw-aurora-veil" },
+        { id: "topo-contour",      label: "Topo Contour",     short: "Topo",     sw: "sw-topo-contour" },
+        { id: "guilloche-wave",    label: "Guilloché Wave",   short: "Guilloché",sw: "sw-guilloche-wave" },
+        { id: "prism-refract",     label: "Prism Refract",    short: "Prism",    sw: "sw-prism-refract" },
+        { id: "terrazzo-noir",     label: "Terrazzo Noir",    short: "Terrazzo", sw: "sw-terrazzo-noir" },
+        { id: "carbon-forged",     label: "Forged Carbon",    short: "Forged",   sw: "sw-carbon-forged" },
+        { id: "celestial-orbit",   label: "Celestial Orbit",  short: "Orbit",    sw: "sw-celestial-orbit" },
+        { id: "japanese-seigaiha", label: "Seigaiha Wave",    short: "Seigaiha", sw: "sw-japanese-seigaiha" },
+        { id: "circuit-trace",     label: "Circuit Trace",    short: "Circuit",  sw: "sw-circuit-trace" },
+        { id: "prism-facets",      label: "Prism Facets",     short: "Facets",   sw: "sw-prism-facets" },
+        { id: "soundwave-bars",    label: "Acoustic Louvers", short: "Louvers",  sw: "sw-soundwave-bars" },
+        { id: "damascus-steel",    label: "Damascus Steel",   short: "Damascus", sw: "sw-damascus-steel" },
+        { id: "art-deco-fan",      label: "Art Deco Fan",     short: "Deco",     sw: "sw-art-deco-fan" },
+        { id: "holo-iridescent",   label: "Holo Iridescent",  short: "Holo",     sw: "sw-holo-iridescent" },
+        { id: "starburst-dial",    label: "Starburst Dial",   short: "Dial",     sw: "sw-starburst-dial" },
+        { id: "hex-honeycomb",     label: "Hex Honeycomb",    short: "Honeycomb",sw: "sw-hex-honeycomb" },
+        { id: "ripple-zen",        label: "Zen Ripple",       short: "Ripple",   sw: "sw-ripple-zen" },
+        { id: "stained-aurora",    label: "Obsidian Aurora",  short: "Glass",    sw: "sw-stained-aurora" },
+        { id: "blueprint-cad",     label: "Blueprint CAD",    short: "Blueprint",sw: "sw-blueprint-cad" },
+        { id: "mosaic-parquet",    label: "Mosaic Parquet",   short: "Parquet",  sw: "sw-mosaic-parquet" }
+      ];
+      const bgOptions = [...bgCoreOptions, ...bgMinimalOptions, ...bgUniqueOptions];
       const walletColorOptions = ["blue", "black", "red", "yellow", "brown", "green", "orange", "purple", "slate", "white", "teal", "rose", "burgundy", "olive", "navy", "copper", "mint", "lavender", "coral", "taupe", "cyan", "magenta", "khaki", "bronze", "indigo", "lime", "peach", "silver", "maroon", "sky", "forest", "plum", "cream", "crimson", "charcoal"];
       const walletTextureOptions = ["saffiano", "croc", "pebbled", "boxy", "woven"];
       const walletDesignOptions = ["classic", "chevron", "diagonal", "clasp", "tiered", "wave", "tuxedo", "buckle", "monolith", "zipper", "envelope", "scallop", "arch", "stepped", "shield", "window", "quilt", "cargo", "fold", "ridge", "latch", "porthole", "ribbon", "lattice", "frame", "compass", "vault", "cathedral", "circuit", "herring", "holster", "mosaic", "prism", "lanyard", "corset", "curtain", "halo", "bamboo", "wings", "crown", "atelier", "cartier", "gancini", "saddle", "monceau", "vesper", "sovereign", "riviera", "palazzo", "marquise", "verona", "belgravia", "capri", "solstice", "duchess", "savile", "orion", "montclair", "corte", "imperial", "tuxsavile"];
@@ -13174,6 +13964,7 @@
       const tapGlyph = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8.5" opacity="0.42"/></svg>`;
       const slideGlyph = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"/><polyline points="17 17 12 12 7 17" opacity="0.52"/></svg>`;
       const stackWalletSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2" opacity="0.48"/><rect x="3" y="8" width="18" height="6" rx="2" opacity="0.72"/><rect x="3" y="12" width="18" height="8" rx="2.2"/></svg>`;
+      const pullCloseSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8"/><polyline points="8.5 8.5 12 12 15.5 8.5"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>`;
 
       sheet.innerHTML = `
         <div class="sheet-handle"></div>
@@ -13231,6 +14022,19 @@
               <span>Slide Up</span>
             </button>
           </div>
+        </div>
+
+        <div class="settings-row-block">
+          <button type="button" class="settings-toggle-row" onclick="toggleWalletPullClose()">
+            <div class="settings-toggle-left">
+              <div class="settings-toggle-icon">${pullCloseSvg}</div>
+              <div class="settings-toggle-text">
+                <strong>Pull Down to Close</strong>
+                <span>Strong swipe down at top returns cards to wallet</span>
+              </div>
+            </div>
+            <span class="ios-switch ${walletPullClose ? "on" : ""}" id="settingsPullCloseSwitch"></span>
+          </button>
         </div>
 
         <div class="settings-row-block">
@@ -13304,12 +14108,34 @@
             <span class="settings-section-val">${esc(activeBgObj.label)}</span>
           </div>
           <div class="bg-grid-options">
-            ${bgOptions.map(o => `
+            ${bgCoreOptions.map(o => `
               <button type="button" class="bg-option-card ${appBgStyle === o.id ? "selected" : ""}" onclick="setAppBgStyle('${o.id}')">
                 <div class="bg-swatch ${o.sw}">
                   <span class="bg-swatch-check">${checkSvg}</span>
                 </div>
-                <span>${esc(o.id === "starry" ? "Stars" : o.id === "dots" ? "Dots" : o.id === "grid" ? "Grid" : o.label)}</span>
+                <span>${esc(o.short || o.label)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="bg-group-lbl">Minimal &middot; 20</div>
+          <div class="bg-grid-options">
+            ${bgMinimalOptions.map(o => `
+              <button type="button" class="bg-option-card ${appBgStyle === o.id ? "selected" : ""}" onclick="setAppBgStyle('${o.id}')">
+                <div class="bg-swatch ${o.sw}">
+                  <span class="bg-swatch-check">${checkSvg}</span>
+                </div>
+                <span>${esc(o.short || o.label)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="bg-group-lbl">Unique &middot; 20</div>
+          <div class="bg-grid-options">
+            ${bgUniqueOptions.map(o => `
+              <button type="button" class="bg-option-card ${appBgStyle === o.id ? "selected" : ""}" onclick="setAppBgStyle('${o.id}')">
+                <div class="bg-swatch ${o.sw}">
+                  <span class="bg-swatch-check">${checkSvg}</span>
+                </div>
+                <span>${esc(o.short || o.label)}</span>
               </button>
             `).join("")}
           </div>
@@ -13338,7 +14164,7 @@
               <div class="settings-toggle-icon">${SoundFX.enabled ? ICONS.volOn : ICONS.volOff}</div>
               <div class="settings-toggle-text">
                 <strong>Sound Effects</strong>
-                <span>Tap, flip &amp; scroll feedback</span>
+                <span>Tap &amp; flip feedback</span>
               </div>
             </div>
             <span class="ios-switch ${SoundFX.enabled ? "on" : ""}" id="settingsSoundSwitch"></span>
@@ -13968,10 +14794,7 @@
       const svgUid = isPreview ? `pouch_${idx}` : idx;
       const isShown = !isPreview && revealedIds.has(c.id);
       const isWallet = b.network === "wallet";
-      const eyeBtn = isPreview ? "" : `<button type="button" class="card-eye-btn" title="${isShown ? "Hide details" : "Show details"}" onclick="event.stopPropagation(); toggleCardReveal('${esc(c.id)}')">
-        ${isShown ? ICONS.eyeOff : ICONS.eye}
-        <span>${isShown ? "Hide" : "Show"}</span>
-      </button>`;
+      const eyeBtn = isPreview ? "" : `<button type="button" class="card-eye-btn" title="${isShown ? "Hide details" : "Show details"}" aria-label="${isShown ? "Hide details" : "Show details"}" onclick="event.stopPropagation(); toggleCardReveal('${esc(c.id)}')">${isShown ? ICONS.eyeOff : ICONS.eye}</button>`;
       const copyNumBtn = isPreview ? "" : `<button type="button" class="card-copy-icon-btn" title="Copy Number" aria-label="Copy Number" onclick="event.stopPropagation(); copyText('${esc(c.num)}', 'Number')">${ICONS.copy}</button>`;
       const copyExpBtn = isPreview ? "" : `<button type="button" class="card-copy-icon-btn sm" title="Copy Expiry" aria-label="Copy Expiry" onclick="event.stopPropagation(); copyText('${esc(c.exp)}', 'Expiry')">${ICONS.copy}</button>`;
 
@@ -13991,7 +14814,6 @@
             <div class="amex-chip-pos">
               ${lightGoldChipSVG(svgUid, "silver")}
             </div>
-            ${eyeBtn ? `<div class="amex-eye-pos">${eyeBtn}</div>` : ""}
             <div class="amex-cid-pos">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${amexStroke}" stroke-opacity="0.78" stroke-width="2.15" stroke-linecap="round">
                 <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
@@ -14004,6 +14826,7 @@
                 <div class="card-num-inline">
                   <div class="card-num amex-card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
                   ${copyNumBtn}
+                  ${eyeBtn}
                 </div>
                 <div class="card-holder amex-card-holder">${esc(c.holder)}</div>
               </div>
@@ -14035,20 +14858,18 @@
             </div>
           </div>
           <div class="card-layer card-bottom">
-            <div class="card-num-row">
+            <div class="card-bottom-left">
               <div class="card-num-inline">
                 <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
                 ${copyNumBtn}
+                ${eyeBtn}
               </div>
-              ${eyeBtn}
-            </div>
-            <div class="card-bottom-meta">
               <div class="card-holder card-holder-row">
                 <span class="card-holder-name">${esc(c.holder)}</span>
                 <span class="card-exp-group">&bull; ${esc(c.exp)}${copyExpBtn}</span>
               </div>
-              <div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>
             </div>
+            <div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>
           </div>
         `;
       }
@@ -14075,20 +14896,18 @@
             <span class="royal-badge-seal">PRIVATE RESERVE</span>
           </div>
           <div class="card-layer card-bottom">
-            <div class="card-num-row">
+            <div class="card-bottom-left">
               <div class="card-num-inline">
                 <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
                 ${copyNumBtn}
+                ${eyeBtn}
               </div>
-              ${eyeBtn}
-            </div>
-            <div class="card-bottom-meta">
               <div class="card-holder card-holder-row">
                 <span class="card-holder-name">${esc(c.holder)}</span>
                 <span class="card-exp-group">&bull; ${esc(c.exp)}${copyExpBtn}</span>
               </div>
-              <div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>
             </div>
+            <div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>
           </div>
         `;
       }
@@ -14102,11 +14921,11 @@
           ${titaniumOverlayHTML()}
           <div class="ubl-front-shell">
             ${customNick ? `<span class="card-nick-label ubl-nick-pos">${esc(customNick)}</span>` : ""}
-            ${eyeBtn ? `<div class="ubl-eye-pos">${eyeBtn}</div>` : ""}
             <div class="ubl-bottom-left">
               <div class="card-num-inline">
                 <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
                 ${copyNumBtn}
+                ${eyeBtn}
               </div>
               <div class="card-holder card-holder-row">
                 <span class="card-holder-name">${esc(c.holder)}</span>
@@ -14126,11 +14945,11 @@
           ${titaniumOverlayHTML()}
           <div class="jazzcash-front-shell">
             ${customNick ? `<span class="card-nick-label jazzcash-nick-pos">${esc(customNick)}</span>` : ""}
-            ${eyeBtn ? `<div class="jazzcash-eye-pos">${eyeBtn}</div>` : ""}
             <div class="jazzcash-bottom-left">
               <div class="card-num-inline">
                 <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
                 ${copyNumBtn}
+                ${eyeBtn}
               </div>
               <div class="card-holder card-holder-row">
                 <span class="card-holder-name">${esc(c.holder)}</span>
@@ -14150,11 +14969,11 @@
           ${titaniumOverlayHTML()}
           <div class="real-plate-shell">
             ${customNick ? `<span class="card-nick-label real-plate-nick">${esc(customNick)}</span>` : ""}
-            ${eyeBtn ? `<div class="real-plate-eye">${eyeBtn}</div>` : ""}
             <div class="real-plate-overlay-meta">
               <div class="card-num-inline">
                 <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
                 ${copyNumBtn}
+                ${eyeBtn}
               </div>
               <div class="card-holder card-holder-row">
                 <span class="card-holder-name">${esc(c.holder)}</span>
@@ -14211,20 +15030,18 @@
             ${splitMid ? nfcSVG : meezanBadge}`}
           </div>
           <div class="card-layer card-bottom">
-            <div class="card-num-row">
+            <div class="card-bottom-left">
               <div class="card-num-inline">
                 <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
                 ${copyNumBtn}
+                ${eyeBtn}
               </div>
-              ${eyeBtn}
-            </div>
-            <div class="card-bottom-meta">
               <div class="card-holder card-holder-row">
                 <span class="card-holder-name">${esc(c.holder)}</span>
                 <span class="card-exp-group">&bull; ${esc(c.exp)}${copyExpBtn}</span>${t === "zindigi" ? `<span class="real-zindigi-debit">debit</span>` : ""}
               </div>
-              ${isWallet ? `<span class="network-pill" style="color:#067C43;border-color:rgba(6,124,67,0.32);background:rgba(6,124,67,0.08);">RAAST</span>` : `<div class="card-network-slot">${realCardNetworkHTML(b)}</div>`}
             </div>
+            ${isWallet ? `<span class="network-pill" style="color:#067C43;border-color:rgba(6,124,67,0.32);background:rgba(6,124,67,0.08);">RAAST</span>` : `<div class="card-network-slot">${realCardNetworkHTML(b)}</div>`}
           </div>
         `;
       }
@@ -14244,20 +15061,18 @@
           </div>
         </div>
         <div class="card-layer card-bottom">
-          <div class="card-num-row">
+          <div class="card-bottom-left">
             <div class="card-num-inline">
               <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
               ${copyNumBtn}
+              ${eyeBtn}
             </div>
-            ${eyeBtn}
-          </div>
-          <div class="card-bottom-meta">
             <div class="card-holder card-holder-row">
               <span class="card-holder-name">${esc(c.holder)}</span>
               <span class="card-exp-group">&bull; ${esc(c.exp)}${copyExpBtn}</span>
             </div>
-            ${isWallet ? "" : `<div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>`}
           </div>
+          ${isWallet ? "" : `<div class="card-network-slot">${NETWORK_HTML[b.network] || NETWORK_HTML.visa_light}</div>`}
         </div>
       `;
     }
@@ -14287,10 +15102,7 @@
               ${ICONS.copy}
             </div>
             <div class="back-primary-actions">
-              <button type="button" class="card-eye-btn" title="${isShown ? "Hide details" : "Show details"}" onclick="event.stopPropagation(); toggleCardReveal('${esc(c.id)}')">
-                ${isShown ? ICONS.eyeOff : ICONS.eye}
-                <span>${isShown ? "Hide" : "Show"}</span>
-              </button>
+              <button type="button" class="card-eye-btn" title="${isShown ? "Hide details" : "Show details"}" aria-label="${isShown ? "Hide details" : "Show details"}" onclick="event.stopPropagation(); toggleCardReveal('${esc(c.id)}')">${isShown ? ICONS.eyeOff : ICONS.eye}</button>
               <button type="button" class="cvv-engraved tap-copy" title="Copy CVV" aria-label="Copy CVV" onclick="event.stopPropagation(); copyText('${esc(c.cvv)}', 'CVV')">
                 <span data-reveal="cvv">CVV ${esc(isShown ? c.cvv : "•••")}</span>
                 ${ICONS.copy}
@@ -14367,7 +15179,7 @@
       stackTrack.style.paddingLeft = "6px";
       stackTrack.style.paddingRight = "6px";
       stackTrack.style.paddingTop = topOffset + "px";
-      stackTrack.style.paddingBottom = "36px";
+      stackTrack.style.paddingBottom = "calc(54px + env(safe-area-inset-bottom, 0px))";
       stackScroll.style.scrollPaddingTop = topOffset + "px";
     }
 
@@ -14804,7 +15616,7 @@
               kickLoop();
             }
             navigator.vibrate?.(18);
-            SoundFX.playMetalClick();
+            SoundFX.playCardClick(c.key);
             openDetailsModal(c.id);
           }, 440);
         });
@@ -14909,12 +15721,12 @@
                 : (flipDelta >= 0 ? 1 : -1);
               const targetAngle = swipe.baseAngle + dir * 180;
               animateFlipTo(flipper, front, back, nextBack, true, targetAngle);
-              SoundFX.playMetalFlip(nextBack);
+              SoundFX.playCardFlip(c.key, nextBack);
             } else {
               animateFlipTo(flipper, front, back, flippedIds.has(c.id), true, swipe.baseAngle);
             }
           } else if (!wasScroll && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
-            SoundFX.playMetalClick();
+            SoundFX.playCardClick(c.key);
             if (focusedCardId) {
               if (focusedCardId === c.id) exitCardFocus(true);
             } else if (horiz && idx !== activeIdx) {
@@ -15226,7 +16038,7 @@
       clearPouchElementAnims();
       pouchTransitioning = true;
       SoundFX.unlock();
-      SoundFX.playLeatherTap(true);
+      SoundFX.playWalletTap(true);
       navigator.vibrate?.(14);
 
       const stage = document.getElementById("walletPouchStage");
@@ -15321,7 +16133,7 @@
       clearPouchElementAnims();
       pouchTransitioning = true;
       SoundFX.unlock();
-      SoundFX.playLeatherTap(false);
+      SoundFX.playWalletTap(false);
       navigator.vibrate?.(10);
 
       const slots = [...stackTrack.children];
@@ -15398,7 +16210,7 @@
       };
 
       const nudgeSlideHint = () => {
-        SoundFX.playLeatherTap(false);
+        SoundFX.playWalletTap(false);
         btn.animate?.(
           [
             { transform: "translate3d(0px, 0px, 0px) scale(1)" },
@@ -15551,13 +16363,7 @@
     }
 
     function getFocusScale(slot) {
-      const cardW = slot?.offsetWidth || stackTrack.firstElementChild?.offsetWidth || 500;
-      const cardH = slot?.offsetHeight || stackTrack.firstElementChild?.offsetHeight || 335;
-      const maxW = window.innerWidth >= 520
-        ? Math.min(640, window.innerWidth * 0.92)
-        : window.innerWidth * 0.96;
-      const maxH = window.innerHeight * 0.80;
-      return Math.max(1.04, Math.min(1.64, maxW / cardW, maxH / cardH));
+      return 1;
     }
 
     function syncFocusedSlotClass() {
@@ -15750,7 +16556,11 @@
         p.lastTransform = tx; p.lastOp = opStr; p.lastSheen = sheenOp;
       }
 
-      if (!silent) SoundFX.playMetalClick();
+      if (!silent) {
+        const refCard = cards.find(x => x.id === prevRefId);
+        if (refCard) SoundFX.playCardClick(refCard.key);
+        else SoundFX.playUiClick();
+      }
 
       focusCleanTimer = setTimeout(() => {
         focusCleanTimer = null;
@@ -15776,6 +16586,22 @@
       }
     }
 
+    function syncActiveCardIdx() {
+      if (focusedCardId || slotCenters.length === 0) return;
+      const viewCenter = getFocusAnchorCenter();
+      let closest = 0;
+      let minDist = Infinity;
+      for (let i = 0; i < slotCenters.length; i++) {
+        const d = Math.abs(slotCenters[i] - viewCenter);
+        if (d < minDist) { minDist = d; closest = i; }
+      }
+      if (closest !== activeIdx) {
+        activeIdx = closest;
+        lastPassIdx = activeIdx;
+      }
+      updateVerticalNavArrows();
+    }
+
     function stepPhysics(now) {
       if (focusedCardId || focusCleanTimer) {
         animRunning = false;
@@ -15785,40 +16611,13 @@
       lastTime = now;
 
       const pressLerpK = 1 - Math.exp(-32 * dt);
+      syncActiveCardIdx();
 
-      const pxPerSec = scrollDistAcc / dt;
-      scrollDistAcc = 0;
-      const targetAirSpeed = Math.min(1, pxPerSec / 2100);
-      const airLerp = 1 - Math.exp((targetAirSpeed > smoothScrollSpeed ? -22 : -11) * dt);
-      smoothScrollSpeed += (targetAirSpeed - smoothScrollSpeed) * airLerp;
-      SoundFX.updateScrollAir(smoothScrollSpeed);
-
-      const isHoriz = cardOrientation === "horizontal";
-      const viewCenter = getFocusAnchorCenter();
-      const stride = cachedStride;
-
-      let closest = 0;
-      let minDist = Infinity;
-      for (let i = 0; i < slotCenters.length; i++) {
-        const d = Math.abs(slotCenters[i] - viewCenter);
-        if (d < minDist) { minDist = d; closest = i; }
-      }
-      const prevIdx = activeIdx;
-      activeIdx = closest;
-      if (activeIdx !== prevIdx) updateVerticalNavArrows();
-
-      if (activeIdx !== lastPassIdx) {
-        lastPassIdx = activeIdx;
-        if (smoothScrollSpeed > 0.03) SoundFX.playScrollCardPass(smoothScrollSpeed);
-      }
-
-      let settled = smoothScrollSpeed < 0.004;
-
+      let settled = true;
       for (let idx = 0; idx < physics.length; idx++) {
         const p = physics[idx];
         if (!p || !p.stage) continue;
 
-        const pose = calcRestCardPose(idx, viewCenter, stride);
         const targetPress = p.pressed ? 0.975 : 1;
         if (Math.abs(targetPress - p.pressScale) > 0.0005) {
           p.pressScale += (targetPress - p.pressScale) * pressLerpK;
@@ -15827,24 +16626,18 @@
           p.pressScale = targetPress;
         }
 
-        p.scale = pose.scale * p.pressScale;
-        p.popZ = 0;
-        p.shift = pose.pull;
-        p.op = 1;
-
-        const sheenOp = Math.max(0.45, 1 - Math.abs(pose.norm) * 0.4).toFixed(2);
-        if (p.lastSheen !== sheenOp) {
-          p.lastSheen = sheenOp;
-          if (p.sheenFront) p.sheenFront.style.opacity = sheenOp;
-          if (p.sheenBack) p.sheenBack.style.opacity = sheenOp;
-        }
-
-        const stageTransform = isHoriz
-          ? `translate3d(${p.shift.toFixed(2)}px,0px,0px) scale(${p.scale.toFixed(4)})`
-          : `translate3d(0px,${p.shift.toFixed(2)}px,0px) scale(${p.scale.toFixed(4)})`;
-        if (p.lastTransform !== stageTransform) {
-          p.lastTransform = stageTransform;
-          p.stage.style.transform = stageTransform;
+        if (p.pressScale !== 1 || (p.lastTransform && p.lastTransform !== "none")) {
+          p.scale = p.pressScale;
+          p.popZ = 0;
+          p.shift = 0;
+          p.op = 1;
+          const stageTransform = p.pressScale === 1
+            ? "none"
+            : `scale(${p.scale.toFixed(4)})`;
+          if (p.lastTransform !== stageTransform) {
+            p.lastTransform = stageTransform;
+            p.stage.style.transform = stageTransform === "none" ? "" : stageTransform;
+          }
         }
       }
 
@@ -15852,12 +16645,56 @@
         requestAnimationFrame(stepPhysics);
       } else {
         smoothScrollSpeed = 0;
-        SoundFX.updateScrollAir(0);
         animRunning = false;
       }
     }
 
+    let smoothJumpRaf = 0;
+
+    function cancelSmoothJump() {
+      if (smoothJumpRaf) {
+        cancelAnimationFrame(smoothJumpRaf);
+        smoothJumpRaf = 0;
+      }
+    }
+
+    function animateScrollTo(targetPos) {
+      cancelWheelGlide();
+      const max = Math.max(0, cardOrientation === "horizontal"
+        ? stackScroll.scrollWidth - stackScroll.clientWidth
+        : stackScroll.scrollHeight - stackScroll.clientHeight);
+      const to = Math.max(0, Math.min(max, targetPos));
+      const from = getCurrentScroll();
+      const dist = to - from;
+      if (Math.abs(dist) < 1) {
+        setCurrentScroll(to);
+        syncActiveCardIdx();
+        return;
+      }
+      const duration = Math.max(520, Math.min(960, 420 + Math.abs(dist) * 0.24));
+      const startAt = performance.now();
+      stackScroll.classList.add("wheel-gliding");
+      const tick = now => {
+        const p = Math.min(1, (now - startAt) / duration);
+        const ease = p < 0.5
+          ? 4 * p * p * p
+          : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        setCurrentScroll(from + dist * ease);
+        syncActiveCardIdx();
+        if (p < 1) {
+          smoothJumpRaf = requestAnimationFrame(tick);
+        } else {
+          smoothJumpRaf = 0;
+          setCurrentScroll(to);
+          syncActiveCardIdx();
+          stackScroll.classList.remove("wheel-gliding");
+        }
+      };
+      smoothJumpRaf = requestAnimationFrame(tick);
+    }
+
     function cancelWheelGlide() {
+      cancelSmoothJump();
       wheelTargetPos = null;
       wheelAnimating = false;
       clearTimeout(wheelSnapTimer);
@@ -15923,21 +16760,21 @@
 
       const cur = getCurrentScroll();
       const diff = wheelTargetPos - cur;
-      const k = 1 - Math.exp(-20 * dt);
+      const k = 1 - Math.exp(-15 * dt);
 
       if (Math.abs(diff) <= 0.6) {
         setCurrentScroll(wheelTargetPos);
+        syncActiveCardIdx();
         wheelAnimating = false;
         wheelTargetPos = null;
         if (!wheelSnapTimer) {
           stackScroll.classList.remove("wheel-gliding");
         }
-        kickLoop();
         return;
       }
 
       setCurrentScroll(cur + diff * k);
-      kickLoop();
+      syncActiveCardIdx();
       requestAnimationFrame(stepWheelGlide);
     }
 
@@ -15946,34 +16783,101 @@
       startWheelGlideTo(slotTargetPos(slot), false);
     }
 
-    stackScroll.addEventListener("touchstart", cancelWheelGlide, { passive: true });
+    const pullCloseTrack = { active: false, startX: 0, startY: 0, startAt: 0, triggered: false };
+    let atTopSince = performance.now();
+
+    stackScroll.addEventListener("touchstart", e => {
+      cancelWheelGlide();
+      if (
+        walletPullClose && walletPouchOpen && !pouchTransitioning && !focusedCardId &&
+        cardOrientation !== "horizontal" && cards.length > 0 &&
+        e.touches.length === 1 && stackScroll.scrollTop <= 4
+      ) {
+        const t = e.touches[0];
+        pullCloseTrack.active = true;
+        pullCloseTrack.startX = t.clientX;
+        pullCloseTrack.startY = t.clientY;
+        pullCloseTrack.startAt = performance.now();
+        pullCloseTrack.triggered = false;
+      } else {
+        pullCloseTrack.active = false;
+      }
+    }, { passive: true });
+
     stackScroll.addEventListener("touchmove", e => {
-      if (focusedCardId) e.preventDefault();
+      if (focusedCardId) { e.preventDefault(); return; }
+      if (!pullCloseTrack.active || pullCloseTrack.triggered || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dy = t.clientY - pullCloseTrack.startY;
+      const dx = t.clientX - pullCloseTrack.startX;
+      if (stackScroll.scrollTop > 4 || Math.abs(dx) > Math.abs(dy) * 0.9 || dy < -10) {
+        pullCloseTrack.active = false;
+        return;
+      }
+      if (dy > 0) {
+        const elapsed = Math.max(16, performance.now() - pullCloseTrack.startAt);
+        const vel = dy / elapsed;
+        if ((dy >= 72 && vel >= 0.55) || dy >= 135) {
+          pullCloseTrack.triggered = true;
+          pullCloseTrack.active = false;
+          closeWalletPouch();
+        }
+      }
     }, { passive: false });
 
+    const resetPullClose = () => { pullCloseTrack.active = false; };
+    stackScroll.addEventListener("touchend", resetPullClose, { passive: true });
+    stackScroll.addEventListener("touchcancel", resetPullClose, { passive: true });
+
+    let scrollIdxRaf = 0;
     stackScroll.addEventListener("scroll", () => {
       if (activeHoldTimer) { clearTimeout(activeHoldTimer); activeHoldTimer = null; }
-      const pos = getCurrentScroll();
-      const delta = pos - lastScrollPos;
-      lastScrollPos = pos;
-      scrollDistAcc += Math.abs(delta);
-      scrollVelocity = Math.max(-4.5, Math.min(4.5, delta * 0.14));
-      kickLoop();
+      if (stackScroll.scrollTop <= 2) {
+        if (!atTopSince) atTopSince = performance.now();
+      } else {
+        atTopSince = 0;
+      }
+      if (!scrollIdxRaf) {
+        scrollIdxRaf = requestAnimationFrame(() => {
+          scrollIdxRaf = 0;
+          syncActiveCardIdx();
+        });
+      }
     }, { passive: true });
 
     stackScroll.addEventListener("wheel", e => {
       if (cards.length === 0) return;
       if (focusedCardId) { e.preventDefault(); return; }
-      if (cardOrientation !== "horizontal") return;
+      const horiz = cardOrientation === "horizontal";
+      if (!horiz) {
+        if (
+          walletPullClose && walletPouchOpen && !pouchTransitioning &&
+          stackScroll.scrollTop <= 2 && e.deltaY <= -95 &&
+          atTopSince && (performance.now() - atTopSince > 240)
+        ) {
+          e.preventDefault();
+          closeWalletPouch();
+          return;
+        }
+        if (e.deltaMode === 0 && Math.abs(e.deltaY) < 42) return;
+        let rawDelta = e.deltaY;
+        if (!rawDelta || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.deltaMode === 1) rawDelta *= 36;
+        else if (e.deltaMode === 2) rawDelta *= 240;
+        e.preventDefault();
+        const base = wheelTargetPos !== null ? wheelTargetPos : getCurrentScroll();
+        startWheelGlideTo(base + rawDelta * 0.80, false);
+        return;
+      }
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       let rawDelta = e.deltaY;
       if (!rawDelta) return;
-      if (e.deltaMode === 1) rawDelta *= 40;
-      else if (e.deltaMode === 2) rawDelta *= 280;
+      if (e.deltaMode === 1) rawDelta *= 36;
+      else if (e.deltaMode === 2) rawDelta *= 240;
 
       e.preventDefault();
       const base = wheelTargetPos !== null ? wheelTargetPos : getCurrentScroll();
-      startWheelGlideTo(base + rawDelta * 1.25, false);
+      startWheelGlideTo(base + rawDelta * 0.80, false);
     }, { passive: false });
 
     async function saveNewCard(e) {
@@ -16041,7 +16945,7 @@
       btn.disabled = false;
       btn.textContent = "Save Card";
 
-      SoundFX.playMetalFlip(false);
+      SoundFX.playCardFlip(k, false);
       cards.push({
         id: savedId, key: k, nick, num, iban, exp, cvv, holder
       });
@@ -16396,7 +17300,7 @@
       if (!slot) return;
       const flipper = slot.querySelector(".card-flipper");
       animateFlipTo(flipper, flipper.querySelector(".card-front"), flipper.querySelector(".card-back"), toBack, false);
-      SoundFX.playMetalFlip(toBack);
+      SoundFX.playCardFlip(cards[idx]?.key, toBack);
     }
 
     function flipActiveCard() {
@@ -16415,7 +17319,8 @@
     }
 
     function toggleCardReveal(id) {
-      SoundFX.playMetalClick();
+      const targetCard = cards.find(x => x.id === id);
+      SoundFX.playCardClick(targetCard?.key);
       const nowShown = !revealedIds.has(id);
       if (nowShown) revealedIds.add(id);
       else revealedIds.delete(id);
@@ -16448,8 +17353,10 @@
             triggerReveal(el);
           });
           slot.querySelectorAll('.card-eye-btn').forEach(btn => {
-            btn.title = nowShown ? "Hide details" : "Show details";
-            btn.innerHTML = `${nowShown ? ICONS.eyeOff : ICONS.eye}<span>${nowShown ? "Hide" : "Show"}</span>`;
+            const label = nowShown ? "Hide details" : "Show details";
+            btn.title = label;
+            btn.setAttribute("aria-label", label);
+            btn.innerHTML = nowShown ? ICONS.eyeOff : ICONS.eye;
           });
         }
       }
@@ -16580,7 +17487,7 @@
 
     function copyText(val, label) {
       if (!val || val === "—") return toast(`No ${label} saved`);
-      SoundFX.playMetalClick();
+      SoundFX.playUiClick();
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(val).catch(() => fallbackCopy(val));
       } else {
