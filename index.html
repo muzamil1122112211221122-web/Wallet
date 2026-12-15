@@ -3593,6 +3593,79 @@
     #walletView.horizontal-mode .v-scroll-arrow {
       display: none !important;
     }
+    .pull-close-indicator {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      z-index: 12;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(24, 25, 30, 0.72);
+      background-image: var(--glass-sheen);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-50%, -18px, 0) scale(0.72);
+      transition: opacity 0.18s ease, transform 0.24s var(--ease-apple), color 0.18s ease, box-shadow 0.18s ease;
+      will-change: transform, opacity;
+    }
+    [data-theme="light"] .pull-close-indicator {
+      background-color: rgba(255, 255, 255, 0.88);
+      color: #1d1d1f;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .pull-close-indicator.is-dragging {
+      transition: color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pull-close-indicator.is-ready {
+      color: #30d158;
+      box-shadow: 0 12px 28px rgba(48, 209, 88, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    #walletView.card-focused .pull-close-indicator,
+    #walletView.pouch-closed .pull-close-indicator,
+    #walletView.horizontal-mode .pull-close-indicator {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .pull-close-ring {
+      width: 36px;
+      height: 36px;
+      transform: rotate(-90deg);
+      display: block;
+    }
+    .pull-close-ring-bg {
+      fill: none;
+      stroke: currentColor;
+      stroke-opacity: 0.18;
+      stroke-width: 2.75;
+    }
+    .pull-close-ring-fg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.75;
+      stroke-linecap: round;
+      stroke-dasharray: 87.9646;
+      stroke-dashoffset: 87.9646;
+    }
+    .pull-close-arrow {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s var(--ease-apple);
+    }
+    .pull-close-indicator.is-ready .pull-close-arrow {
+      transform: scale(1.12);
+    }
     @keyframes arrowFloatUp {
       0%, 100% { transform: translateY(0.5px); }
       50%      { transform: translateY(-2px); }
@@ -3672,31 +3745,27 @@
       left: 50%;
       top: 50%;
       z-index: 32;
-      width: min(336px, calc(100vw - 40px));
+      width: min(292px, calc(100vw - 48px));
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 22px;
-      background: rgba(20, 22, 27, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      padding: 0;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(-50%, calc(-50% + 14px), 0) scale(0.95);
-      transition: opacity 0.28s var(--ease-apple), transform 0.36s var(--ease-apple);
-    }
-    [data-theme="light"] .focus-center-actions {
-      background: rgba(255, 255, 255, 0.84);
-      border-color: rgba(15, 23, 42, 0.10);
-      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      filter: blur(6px);
+      transform: translate3d(-50%, calc(-50% + 26px), 0) scale(0.90);
+      will-change: opacity, transform, filter;
+      transition: opacity 0.24s ease-out, transform 0.30s var(--ease-apple), filter 0.24s ease-out;
     }
     #walletView.card-focused .focus-center-actions.is-visible {
       opacity: 1;
       pointer-events: auto;
+      filter: blur(0px);
       transform: translate3d(-50%, -50%, 0) scale(1);
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), filter 0.44s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .focus-gpay-btn {
       width: 100%;
@@ -3717,6 +3786,53 @@
     }
     .focus-gpay-btn:active {
       transform: scale(0.975);
+    }
+    .focus-gpay-pill-btn {
+      position: relative;
+      overflow: hidden;
+      min-height: 52px;
+      padding: 9px 18px 9px 11px;
+      border-radius: 999px;
+      background: linear-gradient(115deg, #ffd2ce 0%, #fff0b8 34%, #c9f5d6 68%, #c6e0ff 100%);
+      color: #16181d;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+    .focus-gpay-pill-btn:hover {
+      filter: brightness(1.03);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    }
+    [data-theme="light"] .focus-gpay-pill-btn {
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    [data-theme="light"] .focus-gpay-pill-btn:hover {
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .focus-gpay-pill-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(105deg, transparent 18%, rgba(255, 255, 255, 0.78) 50%, transparent 82%);
+      transform: translateX(-125%);
+      pointer-events: none;
+    }
+    .focus-gpay-pill-btn.is-triggering::after {
+      animation: gpayPillShimmer 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes gpayPillShimmer {
+      from { transform: translateX(-125%); }
+      to   { transform: translateX(125%); }
+    }
+    .focus-gpay-pill-btn .gpay-mark-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .focus-gpay-pill-btn .gpay-badge-pill.linked {
+      background: rgba(16, 185, 129, 0.22);
+      color: #065f46;
     }
     .focus-gpay-btn-left {
       display: flex;
@@ -3799,66 +3915,125 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
       flex-shrink: 0;
     }
-    .gpay-sheet-card-preview {
+    .gpay-sheet-copy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 18px;
+    }
+    .gpay-copy-chip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
+      gap: 8px;
+      padding: 10px 13px;
       border-radius: 15px;
       background: rgba(255, 255, 255, 0.06);
-      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      min-width: 0;
+      transition: background 0.16s ease, transform 0.16s var(--ease-apple);
     }
-    [data-theme="light"] .gpay-sheet-card-preview {
-      background: rgba(15, 23, 42, 0.05);
+    .gpay-copy-chip:hover {
+      background: rgba(255, 255, 255, 0.10);
     }
-    .gpay-sheet-note {
-      font-size: 12.5px;
-      line-height: 1.5;
+    .gpay-copy-chip:active {
+      transform: scale(0.98);
+    }
+    .gpay-copy-chip.is-wide {
+      grid-column: 1 / -1;
+    }
+    [data-theme="light"] .gpay-copy-chip {
+      background: rgba(15, 23, 42, 0.045);
+      border-color: rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="light"] .gpay-copy-chip:hover {
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .gpay-copy-chip-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .gpay-copy-chip-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin: 0 0 14px;
+      margin-bottom: 2px;
     }
-    .gpay-status-box {
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.06);
+    .gpay-copy-chip-val {
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text);
-    }
-    [data-theme="light"] .gpay-status-box {
-      background: rgba(15, 23, 42, 0.05);
-    }
-    .gpay-status-box.is-success {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-    }
-    [data-theme="light"] .gpay-status-box.is-success {
-      background: rgba(16, 185, 129, 0.14);
-      color: #065f46;
-    }
-    .gpay-status-box.is-error {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-    }
-    [data-theme="light"] .gpay-status-box.is-error {
-      background: rgba(239, 68, 68, 0.12);
-      color: #b91c1c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
     }
     .gpay-actions-col {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 4px;
     }
-    .gpay-anchor-btn {
-      text-decoration: none;
+    .gpay-modal-pill {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      justify-content: center;
-      min-height: 46px;
-      border-radius: 13px;
+      min-height: 52px;
+      padding: 9px 18px 9px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14.5px;
       font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #16181d;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-apple), filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gpay-modal-pill:hover {
+      filter: brightness(1.03);
+    }
+    .gpay-modal-pill:active {
+      transform: scale(0.97);
+    }
+    .gpay-modal-pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(105deg, transparent 18%, rgba(255, 255, 255, 0.76) 50%, transparent 82%);
+      transform: translateX(-125%);
+      pointer-events: none;
+    }
+    .gpay-modal-pill:active::after {
+      animation: gpayPillShimmer 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gpay-modal-pill .gpay-mark-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .gpay-modal-pill-link {
+      background: linear-gradient(115deg, #ffe2df 0%, #fff4cc 34%, #daf7e3 68%, #dceaff 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+    .gpay-modal-pill-pay {
+      background: linear-gradient(115deg, #ffc7c2 0%, #ffe699 34%, #b3f0c8 68%, #b3d4ff 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    }
+    [data-theme="light"] .gpay-modal-pill-link {
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    [data-theme="light"] .gpay-modal-pill-pay {
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
 
     /* CENTERED NAVY LEATHER WALLET SLEEVE (DEFAULT POST-UNLOCK STATE) */
@@ -8848,6 +9023,16 @@
         </main>
       </div>
 
+      <div class="pull-close-indicator" id="pullCloseIndicator" aria-hidden="true">
+        <svg class="pull-close-ring" viewBox="0 0 36 36">
+          <circle class="pull-close-ring-bg" cx="18" cy="18" r="14"></circle>
+          <circle class="pull-close-ring-fg" id="pullCloseRingFg" cx="18" cy="18" r="14"></circle>
+        </svg>
+        <span class="pull-close-arrow" id="pullCloseArrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>
+        </span>
+      </div>
+
       <div class="focus-center-actions" id="focusCenterActions" aria-hidden="true" onclick="event.stopPropagation()"></div>
 
       <button type="button" class="v-scroll-arrow up" id="vArrowUp" onclick="stepVerticalCard(-1)" aria-label="Scroll to top">
@@ -8886,6 +9071,11 @@
   <!-- Recovery Phone Setup Modal -->
   <div class="modal-backdrop" id="phoneModal" onclick="closePhoneModal(event)">
     <div class="sheet" onclick="event.stopPropagation()" id="phoneSheet"></div>
+  </div>
+
+  <!-- Recovery Options Setup Modal -->
+  <div class="modal-backdrop" id="recoverySetupModal" onclick="closeRecoverySetupModal(event)">
+    <div class="sheet" onclick="event.stopPropagation()" id="recoverySetupSheet"></div>
   </div>
 
   <!-- Card Details Panel Modal -->
@@ -9556,6 +9746,7 @@
       chevronDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
       chevronRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>`,
       shieldLock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.8 5.6v5.8c0 4.8 3.1 8.8 7.2 9.9 4.1-1.1 7.2-5.1 7.2-9.9V5.6L12 2.8Z"/><path d="M9.6 12.1 11.3 13.8 14.6 10.2"/></svg>`,
+      key: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>`,
       phone: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.8" y="2.5" width="10.4" height="19" rx="2.6"/><line x1="10.5" y1="5.2" x2="13.5" y2="5.2"/><line x1="10.2" y1="18.6" x2="13.8" y2="18.6"/></svg>`,
       signOut: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.5H5.5A2 2 0 0 1 3.5 18.5v-13a2 2 0 0 1 2-2H9"/><polyline points="15.5 16.5 20.5 12 15.5 7.5"/><line x1="20.5" y1="12" x2="9.5" y2="12"/></svg>`,
       pencil: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`,
@@ -10022,6 +10213,10 @@
       safeStore.setItem("wallet_open_gesture", "slide");
       safeStore.setItem("wallet_hide_pouch", "1");
     }
+    if (!safeStore.getItem("wallet_pull_close_v2_default")) {
+      safeStore.setItem("wallet_pull_close_v2_default", "1");
+      safeStore.setItem("wallet_pull_close", "1");
+    }
     const VALID_CARD_ORIENTATIONS = new Set(["vertical", "horizontal", "vertical-stacked", "horizontal-stacked"]);
     function normalizeCardOrientation(v) {
       return VALID_CARD_ORIENTATIONS.has(v) ? v : "vertical";
@@ -10035,7 +10230,7 @@
     function isCardPortraitInLayout(b, preview = false) {
       if (!b || !b.portrait) return false;
       if (preview) return true;
-      return !isStackedLayout();
+      return false;
     }
     function getCardOrientationLabel(orient = cardOrientation) {
       switch (orient) {
@@ -10053,7 +10248,7 @@
     let appWalletTexture = safeStore.getItem("wallet_pouch_texture") || "saffiano";
     let appWalletDesign = safeStore.getItem("wallet_pouch_design") || "classic";
     let walletOpenGesture = safeStore.getItem("wallet_open_gesture") === "tap" ? "tap" : "slide";
-    let walletPullClose = safeStore.getItem("wallet_pull_close") === "1";
+    let walletPullClose = safeStore.getItem("wallet_pull_close") !== "0";
     let appHideWallet = safeStore.getItem("wallet_hide_pouch") !== "0";
     let lockActionMenuOpen = false;
 
@@ -10067,6 +10262,11 @@
     let focusCleanTimer = null;
     let focusZReleaseTimer = null;
     let focusExitGuardTimer = null;
+    let focusActionsRevealTimer = null;
+    let focusActionsInteractTimer = null;
+    let gpayClickActionTimer = null;
+    let lastFocusEnterAt = 0;
+    let lastFocusedBottomY = 0;
     let lastFocusExitAt = 0;
     let pendingVaultEntrance = false;
     let walletPouchOpen = false;
@@ -10440,6 +10640,15 @@
       return localCfg || profCfg || null;
     }
 
+    function normalizeRecoveryOptions(opts) {
+      if (!opts || typeof opts !== "object") return null;
+      const age = String(opts.age ?? "").trim();
+      const fav_person = String(opts.fav_person ?? opts.favPerson ?? "").trim();
+      const secret_code = String(opts.secret_code ?? opts.secretCode ?? "").trim();
+      if (!age || !fav_person || !secret_code) return null;
+      return { age, fav_person, secret_code };
+    }
+
     async function unpackProfileRecord(row, uid) {
       if (!row || typeof row !== "object") return row;
       const { primaryHash, envelope } = extractPlainLockHash(row.lock_hash);
@@ -10450,12 +10659,20 @@
           lock_length: row.lock_type === "pattern"
             ? normalizePatternGridSize(row.lock_length)
             : (row.lock_length ?? null),
+          recovery_options: normalizeRecoveryOptions(row.recovery_options),
           _hasV2Envelope: false
         };
       }
       let phone = row.phone_number || "";
       if (!phone && envelope.p) {
         phone = await decryptVaultField(envelope.p, uid);
+      }
+      let recoveryOptions = normalizeRecoveryOptions(row.recovery_options);
+      if (!recoveryOptions && envelope.r) {
+        try {
+          const decRec = await decryptVaultField(envelope.r, uid);
+          if (decRec) recoveryOptions = normalizeRecoveryOptions(JSON.parse(decRec));
+        } catch {}
       }
       const sec = isValidLockSub(envelope.s) ? {
         method: envelope.s.method,
@@ -10479,6 +10696,7 @@
         security_notice_v2_seen: Boolean(row.security_notice_v2_seen || envelope.n),
         card_order: Array.isArray(envelope.o) ? envelope.o : (Array.isArray(row.card_order) ? row.card_order : null),
         gpay_linked: Array.isArray(envelope.gp) ? envelope.gp.map(String) : (Array.isArray(row.gpay_linked) ? row.gpay_linked.map(String) : null),
+        recovery_options: recoveryOptions,
         _hasV2Envelope: true
       };
     }
@@ -10534,6 +10752,8 @@
         : null;
       const orderIds = Array.isArray(profile?.card_order) ? profile.card_order.map(String) : null;
       const gpayLinkedIds = Array.isArray(profile?.gpay_linked) ? [...new Set(profile.gpay_linked.map(String))] : null;
+      const normRec = normalizeRecoveryOptions(profile?.recovery_options);
+      const encRecovery = normRec ? await encryptVaultField(JSON.stringify(normRec), uid) : "";
       return `v2:${JSON.stringify({
         h: primaryHash,
         g: gridSize,
@@ -10541,7 +10761,8 @@
         p: encPhone,
         n: noticeSeen,
         ...(orderIds && orderIds.length ? { o: orderIds } : {}),
-        ...(gpayLinkedIds && gpayLinkedIds.length ? { gp: gpayLinkedIds } : {})
+        ...(gpayLinkedIds && gpayLinkedIds.length ? { gp: gpayLinkedIds } : {}),
+        ...(encRecovery ? { r: encRecovery } : {})
       })}`;
     }
 
@@ -10956,6 +11177,7 @@
     function switchHandleAccount() {
       closeLockSetupModal();
       closePhoneModal();
+      closeRecoverySetupModal();
       closeSecurityNoticeModal();
       closeAccountModal();
       closeDetailsModal();
@@ -10965,6 +11187,7 @@
       safeStore.removeItem("wallet_active_handle");
       safeSession.removeItem("wallet_signed_out_handle");
       sessionUnlocked = false;
+      forgotLockResetFlow = false;
       lockStage = "layer1";
       currentHandle = null;
       currentUser = null;
@@ -11503,7 +11726,8 @@
     }
 
     let lockUnlockPin = "";
-    let lockStage = "layer1"; // "layer1" | "layer2" | "recovery"
+    let lockStage = "layer1"; // "layer1" | "layer2" | "recovery" | "forgot"
+    let forgotLockResetFlow = false;
 
     function toggleSecretField(inputId, btnEl) {
       const inp = document.getElementById(inputId);
@@ -11533,9 +11757,9 @@
       }
 
       const attemptState = getLockAttemptState(uid);
-      if (attemptState.lockedOut) {
+      if (attemptState.lockedOut && !(preserveStage && lockStage === "forgot")) {
         lockStage = "recovery";
-      } else if (!preserveStage || (lockStage !== "layer1" && lockStage !== "layer2")) {
+      } else if (!preserveStage || (lockStage !== "layer1" && lockStage !== "layer2" && lockStage !== "forgot")) {
         lockStage = "layer1";
       }
       if (lockStage === "layer2" && !cfg.secondary) {
@@ -11588,8 +11812,55 @@
           <p class="lock-sub" id="lockUnlockStatus">${esc(subText)}</p>
           ${recoveryForm}
           <div class="auth-foot-links" style="margin-top:6px;">
+            <button type="button" class="text-link" onclick="openForgotLockRecovery()">Forgot?</button>
             <button type="button" class="text-link" onclick="switchHandleAccount()">Switch @handle</button>
             <button type="button" class="text-link" onclick="signOutUser()">Back to Home</button>
+          </div>
+        `;
+        showView("lockView");
+        return;
+      }
+
+      if (lockStage === "forgot") {
+        const savedRec = normalizeRecoveryOptions(currentProfile?.recovery_options);
+        const forgotFormHTML = savedRec
+          ? `
+            <form class="lock-pass-form" onsubmit="submitForgotRecoveryVerify(event)" style="margin-bottom:14px;">
+              <div class="field">
+                <label for="forgotAgeInput">Your Age</label>
+                <input id="forgotAgeInput" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="Enter your saved age" required autofocus />
+              </div>
+              <div class="field">
+                <label for="forgotFavPersonInput">Favorite Person</label>
+                <input id="forgotFavPersonInput" type="text" maxlength="80" placeholder="Enter your favorite person" autocomplete="off" required />
+              </div>
+              <div class="field">
+                <label for="forgotSecretCodeInput">Secret Code</label>
+                <div class="input-wrap">
+                  <input id="forgotSecretCodeInput" type="password" maxlength="64" placeholder="Enter your secret code" autocomplete="off" required />
+                  <button type="button" class="pw-toggle" aria-label="Show secret code" onclick="toggleSecretField('forgotSecretCodeInput', this)">${ICONS.eye}</button>
+                </div>
+              </div>
+              <button type="submit" class="save-primary">Verify &amp; Reset Lock</button>
+            </form>
+          `
+          : `
+            <div class="info-card-block" style="text-align:left; margin-bottom:14px; width:100%;">
+              <strong>Recovery Options Not Configured</strong>
+              <p>You haven't set up your Age, Favorite Person, and Secret Code yet. Unlock your vault first and configure them in Account &rarr; Setup Recovery Options.</p>
+            </div>
+            <button type="button" class="save-primary" style="margin-bottom:14px;" onclick="restartLockToLayer1()">Back to Unlock</button>
+          `;
+
+        panel.innerHTML = `
+          <div class="lock-icon-minimal">${ICONS.key}</div>
+          <div class="lock-stage-meta">Account Recovery${handleLabel ? ` &middot; ${esc(handleLabel)}` : ""}</div>
+          <h2>Reset Vault Lock</h2>
+          <p class="lock-sub" id="lockUnlockStatus">${esc(customStatus || (savedRec ? "Enter your 3 saved recovery answers to reset your vault lock." : "No recovery answers saved on this account."))}</p>
+          ${forgotFormHTML}
+          <div class="auth-foot-links" style="margin-top:6px;">
+            <button type="button" class="text-link" onclick="restartLockToLayer1()">Back to Unlock</button>
+            <button type="button" class="text-link" onclick="switchHandleAccount()">Switch @handle</button>
           </div>
         `;
         showView("lockView");
@@ -11641,6 +11912,7 @@
         <p class="lock-sub" id="lockUnlockStatus">${esc(statusText)}</p>
         ${inputHTML}
         <div class="auth-foot-links" style="margin-top:6px;">
+          <button type="button" class="text-link" onclick="openForgotLockRecovery()">Forgot?</button>
           ${lockStage === "layer2" ? `<button type="button" class="text-link" onclick="restartLockToLayer1()">Back to Layer 1</button>` : `<button type="button" class="text-link" onclick="switchHandleAccount()">Switch @handle</button>`}
           <button type="button" class="text-link" onclick="signOutUser()">Back to Home</button>
         </div>
@@ -11668,9 +11940,57 @@
       }
     }
 
-    function restartLockToLayer1() {
-      lockStage = "layer1";
+    function openForgotLockRecovery() {
+      SoundFX.playUiClick();
+      lockStage = "forgot";
       openLockView("", true);
+    }
+
+    function restartLockToLayer1() {
+      forgotLockResetFlow = false;
+      lockStage = "layer1";
+      openLockView("", false);
+    }
+
+    function submitForgotRecoveryVerify(e) {
+      e.preventDefault();
+      const uid = activeLockUid();
+      const savedRec = normalizeRecoveryOptions(currentProfile?.recovery_options);
+      const panel = document.getElementById("lockPanel");
+      const statusEl = document.getElementById("lockUnlockStatus");
+      if (!savedRec || !uid) {
+        if (statusEl) {
+          statusEl.textContent = "No recovery options configured for this account.";
+          statusEl.classList.add("err-txt");
+        }
+        return;
+      }
+
+      const enteredAge = String(document.getElementById("forgotAgeInput")?.value || "").trim();
+      const enteredFav = String(document.getElementById("forgotFavPersonInput")?.value || "").trim().toLowerCase();
+      const enteredCode = String(document.getElementById("forgotSecretCodeInput")?.value || "").trim();
+
+      const ageMatch = enteredAge !== "" && Number(enteredAge) === Number(savedRec.age);
+      const favMatch = enteredFav !== "" && enteredFav === String(savedRec.fav_person).trim().toLowerCase();
+      const codeMatch = enteredCode !== "" && enteredCode === String(savedRec.secret_code).trim();
+
+      if (ageMatch && favMatch && codeMatch) {
+        resetLockAttemptState(uid);
+        forgotLockResetFlow = true;
+        SoundFX.playMetalClick();
+        toast("Verified — choose your new vault lock");
+        openLockSetupModal("primary");
+      } else {
+        if (statusEl) {
+          statusEl.textContent = "One or more answers do not match. Please try again.";
+          statusEl.classList.add("err-txt");
+        }
+        if (panel) {
+          panel.classList.remove("shake-anim");
+          void panel.offsetWidth;
+          panel.classList.add("shake-anim");
+        }
+      }
     }
 
     async function handleLockStageSuccess() {
@@ -11973,8 +12293,10 @@
       closeDetailsModal();
       closeAddModal();
       closePhoneModal();
+      closeRecoverySetupModal();
       closeSecurityNoticeModal();
       sessionUnlocked = false;
+      forgotLockResetFlow = false;
       lockStage = "layer1";
       SoundFX.updateScrollAir(0);
       openLockView();
@@ -12341,6 +12663,7 @@
     function closeLockSetupModal(e) {
       if (!e || e.target === document.getElementById("lockSetupModal")) {
         document.getElementById("lockSetupModal").classList.remove("open");
+        if (!sessionUnlocked) forgotLockResetFlow = false;
       }
     }
 
@@ -12503,13 +12826,20 @@
         ? `<button type="button" class="water-pill danger-pill" style="width:100%; padding:12px; margin-top:12px;" onclick="removeSecondaryLock()">Disable Dual Password (Layer 2)</button>`
         : "";
 
+      const modalTitle = isSecondary
+        ? "Dual Password (Layer 2)"
+        : (forgotLockResetFlow ? "Reset Vault Lock" : "Primary Vault Lock");
+      const modalSubHTML = isSecondary
+        ? `<p class="auth-sub" style="text-align:left; margin-top:-6px; margin-bottom:14px;">Unlock requires your primary lock first, then this second password.</p>`
+        : (forgotLockResetFlow ? `<p class="auth-sub" style="text-align:left; margin-top:-6px; margin-bottom:14px;">Set a new PIN, pattern, or text password to regain access to your vault.</p>` : "");
+
       sheet.innerHTML = `
         <div class="sheet-handle"></div>
         <div class="sheet-top">
-          <h2>${isSecondary ? "Dual Password (Layer 2)" : "Primary Vault Lock"}</h2>
+          <h2>${modalTitle}</h2>
           <button type="button" class="water-pill icon-only" onclick="closeLockSetupModal()">${ICONS.close}</button>
         </div>
-        ${isSecondary ? `<p class="auth-sub" style="text-align:left; margin-top:-6px; margin-bottom:14px;">Unlock requires your primary lock first, then this second password.</p>` : ""}
+        ${modalSubHTML}
         ${cardsMarkup}
         ${bodyMarkup}
         ${disableBtnHTML}
@@ -12605,6 +12935,7 @@
         length: normalizedLength
       };
 
+      const clearSecondaryOnReset = Boolean(forgotLockResetFlow && setupState.target === "primary");
       const lockCfg = setupState.target === "secondary"
         ? {
             method: existing.method || "pin",
@@ -12614,7 +12945,7 @@
           }
         : {
             ...subObj,
-            secondary: existing.secondary || null
+            secondary: clearSecondaryOnReset ? null : (existing.secondary || null)
           };
 
       saveVaultLockConfig(uid, lockCfg);
@@ -12639,11 +12970,19 @@
         };
       }
 
+      const wasForgotReset = forgotLockResetFlow;
+      forgotLockResetFlow = false;
+      lockStage = "layer1";
       sessionUnlocked = true;
       closeLockSetupModal();
       SoundFX.playMetalFlip(false);
-      const baseMsg = setupState.target === "secondary" ? "Dual password enabled" : "Primary lock updated";
+      const baseMsg = setupState.target === "secondary"
+        ? "Dual password enabled"
+        : (wasForgotReset ? "Vault lock reset" : "Primary lock updated");
       toast(synced || !sb ? baseMsg : `${baseMsg} (saved locally)`);
+      if (wasForgotReset && !document.getElementById("walletView")?.classList.contains("active")) {
+        await unlockWalletToMain();
+      }
     }
 
     async function removeSecondaryLock() {
@@ -12800,6 +13139,91 @@
       openAccountModal();
     }
 
+    function openRecoverySetupModal() {
+      const sheet = document.getElementById("recoverySetupSheet");
+      if (!sheet) return;
+      const existing = normalizeRecoveryOptions(currentProfile?.recovery_options);
+      sheet.innerHTML = `
+        <div class="sheet-handle"></div>
+        <div class="sheet-top">
+          <h2>Setup Recovery Options</h2>
+          <button type="button" class="water-pill icon-only" onclick="closeRecoverySetupModal()">${ICONS.close}</button>
+        </div>
+        <p class="auth-sub" style="text-align:left; margin-top:-6px; margin-bottom:14px;">
+          Enter your age, favorite person, and a secret code. If you ever forget your vault lock, you can tap Forgot? to reset it using these 3 answers.
+        </p>
+        <div class="auth-msg" id="recoverySetupMsg"></div>
+        <form onsubmit="saveRecoveryOptions(event)">
+          <div class="field">
+            <label for="recAgeInput">Your Age</label>
+            <input id="recAgeInput" type="number" inputmode="numeric" min="1" max="120" step="1" value="${esc(existing?.age || "")}" placeholder="e.g. 22" required autofocus />
+          </div>
+          <div class="field">
+            <label for="recFavPersonInput">Favorite Person</label>
+            <input id="recFavPersonInput" type="text" maxlength="80" value="${esc(existing?.fav_person || "")}" placeholder="e.g. Mom, Ali, Best Friend" autocomplete="off" required />
+          </div>
+          <div class="field">
+            <label for="recSecretCodeInput">Secret Code</label>
+            <div class="input-wrap">
+              <input id="recSecretCodeInput" type="password" maxlength="64" value="${esc(existing?.secret_code || "")}" placeholder="Enter a secret code" autocomplete="new-password" required />
+              <button type="button" class="pw-toggle" aria-label="Show secret code" onclick="toggleSecretField('recSecretCodeInput', this)">${ICONS.eye}</button>
+            </div>
+          </div>
+          <button type="submit" class="save-primary">${existing ? "Update Recovery Options" : "Save Recovery Options"}</button>
+        </form>
+      `;
+      document.getElementById("recoverySetupModal").classList.add("open");
+    }
+
+    function closeRecoverySetupModal(e) {
+      if (!e || e.target === document.getElementById("recoverySetupModal")) {
+        document.getElementById("recoverySetupModal").classList.remove("open");
+      }
+    }
+
+    async function saveRecoveryOptions(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const ageRaw = String(document.getElementById("recAgeInput")?.value || "").trim();
+      const favRaw = String(document.getElementById("recFavPersonInput")?.value || "").trim();
+      const codeRaw = String(document.getElementById("recSecretCodeInput")?.value || "").trim();
+      const msgEl = document.getElementById("recoverySetupMsg");
+
+      const ageNum = Number(ageRaw);
+      if (!ageRaw || !Number.isFinite(ageNum) || ageNum < 1 || ageNum > 120) {
+        if (msgEl) { msgEl.textContent = "Please enter a valid age (1–120)."; msgEl.className = "auth-msg err"; }
+        return;
+      }
+      if (!favRaw) {
+        if (msgEl) { msgEl.textContent = "Please enter your favorite person."; msgEl.className = "auth-msg err"; }
+        return;
+      }
+      if (codeRaw.length < 2) {
+        if (msgEl) { msgEl.textContent = "Secret code must be at least 2 characters."; msgEl.className = "auth-msg err"; }
+        return;
+      }
+
+      const recoveryOptions = {
+        age: String(Math.floor(ageNum)),
+        fav_person: favRaw,
+        secret_code: codeRaw
+      };
+      const uid = currentUser.id;
+      const handle = currentUser.handle || currentHandle;
+      const synced = await syncProfileToSupabase(handle, { recovery_options: recoveryOptions }, uid);
+
+      currentProfile = {
+        ...(currentProfile || {}),
+        ...(handle ? buildMergedLocalProfile(handle, uid) : {}),
+        recovery_options: recoveryOptions,
+        id: uid
+      };
+      closeRecoverySetupModal();
+      SoundFX.playMetalClick();
+      toast(synced || !sb ? "Recovery options saved" : "Recovery options saved locally");
+      openAccountModal();
+    }
+
     async function ensureUserProfile(user) {
       const handle = user.handle || currentHandle;
       let cached = null;
@@ -12828,8 +13252,12 @@
               Array.isArray(unpacked?.gpay_linked)
                 ? unpacked.gpay_linked.map(String)
                 : (Array.isArray(cached?.gpay_linked) ? cached.gpay_linked.map(String) : null);
+            const preservedRecovery =
+              normalizeRecoveryOptions(unpacked?.recovery_options) ||
+              normalizeRecoveryOptions(cached?.recovery_options) ||
+              null;
             const merged = unpacked._hasV2Envelope
-              ? { ...(cached || {}), ...unpacked, card_order: preservedCardOrder, gpay_linked: preservedGpayLinked }
+              ? { ...(cached || {}), ...unpacked, card_order: preservedCardOrder, gpay_linked: preservedGpayLinked, recovery_options: preservedRecovery }
               : {
                   ...(cached || {}),
                   ...unpacked,
@@ -12839,7 +13267,8 @@
                   secondary_lock_length: unpacked.secondary_lock_length ?? cached?.secondary_lock_length ?? null,
                   security_notice_v2_seen: Boolean(unpacked.security_notice_v2_seen || cached?.security_notice_v2_seen),
                   card_order: preservedCardOrder,
-                  gpay_linked: preservedGpayLinked
+                  gpay_linked: preservedGpayLinked,
+                  recovery_options: preservedRecovery
                 };
             const cleanToStore = { ...merged };
             delete cleanToStore._hasV2Envelope;
@@ -13000,6 +13429,7 @@
       syncWalletPouchClass();
       closeLockSetupModal();
       closePhoneModal();
+      closeRecoverySetupModal();
       closeSecurityNoticeModal();
       closeAccountModal();
       closeDetailsModal();
@@ -13014,6 +13444,7 @@
       }
       pendingLoginHandle = null;
       sessionUnlocked = false;
+      forgotLockResetFlow = false;
       lockStage = "layer1";
       currentHandle = null;
       currentUser = null;
@@ -15887,6 +16318,10 @@
       const phoneMasked = currentProfile?.phone_number
         ? maskPhoneNumber(currentProfile.phone_number)
         : "Not set \u2014 Tap to add";
+      const hasRecoveryOptions = Boolean(normalizeRecoveryOptions(currentProfile?.recovery_options));
+      const recoveryDesc = hasRecoveryOptions
+        ? "Configured \u00b7 Age, Favorite Person & Code"
+        : "Not set \u2014 Tap to setup";
 
       const name = currentProfile?.full_name || "Vault Owner";
       const handleLabel = currentUser?.handle || currentHandle || "@vault";
@@ -15970,6 +16405,19 @@
                   <div class="set-row-copy">
                     <strong>Recovery Phone</strong>
                     <span>${esc(phoneMasked)}</span>
+                  </div>
+                </div>
+                <div class="set-row-right">
+                  ${ICONS.chevronRight}
+                </div>
+              </button>
+
+              <button type="button" class="set-row-btn" onclick="closeSettingsModal(); openRecoverySetupModal();">
+                <div class="set-row-left">
+                  <div class="settings-toggle-icon">${ICONS.key}</div>
+                  <div class="set-row-copy">
+                    <strong>Setup Recovery Options</strong>
+                    <span>${esc(recoveryDesc)}</span>
                   </div>
                 </div>
                 <div class="set-row-right">
@@ -17194,7 +17642,7 @@
 
       if (b.realTheme && b.plateUrl) {
         const customNick = c.nick && c.nick !== b.name ? c.nick : "";
-        const stackedLandscape = !isPreview && Boolean(b.portrait) && isStackedLayout();
+        const stackedLandscape = !isPreview && Boolean(b.portrait);
         const topLeftHTML = b.realTheme === "ubl"
           ? `<div class="real-ubl-logo-pos">
                <img class="real-ubl-logo-img" src="${b.logoUrl}" alt="${esc(b.name)}" decoding="async" />
@@ -17837,7 +18285,7 @@
         const slot = document.createElement("div");
         slot.className = "card-slot"
           + (isCardPortraitInLayout(b, false) ? " is-portrait" : "")
-          + (b.portrait && isStackedLayout() ? " stacked-landscape-card" : "")
+          + (b.portrait ? " stacked-landscape-card" : "")
           + (focusedCardId === c.id ? " is-focused" : "");
         slot.dataset.cardId = c.id;
         slot.style.setProperty("--slot-z", String(idx + 1));
@@ -19119,6 +19567,8 @@
 
       stage?.classList.add("pouch-opening");
       walletPouchOpen = true;
+      atTopSince = performance.now();
+      resetPullCloseAll?.();
       syncWalletPouchClass();
       updateVerticalNavArrows();
 
@@ -19129,6 +19579,7 @@
     }
 
     function closeWalletPouch() {
+      resetPullCloseAll?.();
       closeLockActionMenu();
       closeCardHoldPopover();
       if (cardReorderMode) exitCardReorderMode(true);
@@ -19493,14 +19944,15 @@
       </svg>`;
     }
 
-    function positionFocusCenterActions(focusedBottomY) {
+    function positionFocusCenterActions(focusedBottomY = lastFocusedBottomY) {
       const box = document.getElementById("focusCenterActions");
       if (!box) return;
       const vh = window.innerHeight || 800;
-      const boxH = box.offsetHeight || 134;
-      const minCenter = (focusedBottomY || (vh * 0.36)) + 20 + boxH * 0.5;
-      const maxCenter = vh - 24 - boxH * 0.5;
-      const targetY = Math.min(maxCenter, Math.max(vh * 0.50, minCenter));
+      const boxH = box.offsetHeight || 52;
+      const fixedGap = 28;
+      const anchorBottom = focusedBottomY > 0 ? focusedBottomY : (vh * 0.38);
+      const maxCenter = vh - 20 - boxH * 0.5;
+      const targetY = Math.min(maxCenter, anchorBottom + fixedGap + boxH * 0.5);
       box.style.top = `${targetY.toFixed(0)}px`;
     }
 
@@ -19512,49 +19964,102 @@
       return /Android/i.test(navigator.userAgent || "");
     }
 
+    function triggerFocusGpayAction(btn, id) {
+      if (performance.now() - lastFocusEnterAt < 460) return;
+      if (gpayClickActionTimer) return;
+      SoundFX.playUiClick();
+      if (btn) {
+        btn.classList.remove("is-triggering");
+        void btn.offsetWidth;
+        btn.classList.add("is-triggering");
+        if (typeof btn.animate === "function") {
+          btn.animate(
+            [
+              { transform: "scale(1)" },
+              { transform: "scale(0.93)", offset: 0.32 },
+              { transform: "scale(1.045)", offset: 0.74 },
+              { transform: "scale(1)" }
+            ],
+            { duration: 290, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          );
+        }
+      }
+      gpayClickActionTimer = setTimeout(() => {
+        gpayClickActionTimer = null;
+        if (btn) btn.classList.remove("is-triggering");
+        if (focusedCardId === id) {
+          openGpayModal("pay", id);
+        }
+      }, 270);
+    }
+
     function renderFocusCenterActions(id) {
       const box = document.getElementById("focusCenterActions");
       if (!box) return;
+      clearTimeout(focusActionsRevealTimer);
+      focusActionsRevealTimer = null;
+      clearTimeout(focusActionsInteractTimer);
+      focusActionsInteractTimer = null;
+      clearTimeout(gpayClickActionTimer);
+      gpayClickActionTimer = null;
       const c = cards.find(x => x.id === id);
       if (!c) {
         box.classList.remove("is-visible");
+        box.style.pointerEvents = "";
         box.setAttribute("aria-hidden", "true");
         box.innerHTML = "";
         return;
       }
-      const linked = isCardGpayLinked(c.id);
-      const payHref = isAndroidBrowser() ? GPAY_ANDROID_INTENT_URL : GPAY_WALLET_URL;
-      const payAttrs = `href="${payHref}" target="_blank" rel="noopener noreferrer"`;
+      const alreadyVisible = box.classList.contains("is-visible");
       box.innerHTML = `
-        <button type="button" class="focus-gpay-btn focus-gpay-link-btn ${linked ? "is-linked" : ""}" onclick="openGpayModal('link', '${esc(c.id)}')">
+        <button type="button" class="focus-gpay-btn focus-gpay-pill-btn" onclick="triggerFocusGpayAction(this, '${esc(c.id)}')">
           <span class="focus-gpay-btn-left">
-            <span class="gpay-mark-chip">${gpayMarkSvg(14)}</span>
-            <span class="focus-gpay-btn-label">${linked ? "Linked with Google Pay" : "Link with Google Pay"}</span>
-          </span>
-          <span class="gpay-badge-pill ${linked ? "linked" : ""}">${linked ? "Linked" : "Add"}</span>
-        </button>
-        <a ${payAttrs} class="focus-gpay-btn focus-gpay-pay-btn" style="text-decoration:none;" onclick="SoundFX.playUiClick()">
-          <span class="focus-gpay-btn-left">
-            <span class="gpay-mark-chip">${gpayMarkSvg(14)}</span>
-            <span class="focus-gpay-btn-label">Pay with GPay</span>
+            <span class="gpay-mark-chip">${gpayMarkSvg(16)}</span>
+            <span class="focus-gpay-btn-label">Pay & Link with GPay</span>
           </span>
           ${ICONS.chevronRight}
-        </a>
+        </button>
       `;
-      box.setAttribute("aria-hidden", "false");
-      box.classList.add("is-visible");
+      positionFocusCenterActions();
+      if (alreadyVisible) {
+        box.setAttribute("aria-hidden", "false");
+        box.style.pointerEvents = "auto";
+        return;
+      }
+      box.classList.remove("is-visible");
+      box.style.pointerEvents = "none";
+      box.setAttribute("aria-hidden", "true");
+      void box.offsetHeight;
+      focusActionsRevealTimer = setTimeout(() => {
+        focusActionsRevealTimer = null;
+        if (focusedCardId !== id) return;
+        box.setAttribute("aria-hidden", "false");
+        box.classList.add("is-visible");
+      }, 180);
+      focusActionsInteractTimer = setTimeout(() => {
+        focusActionsInteractTimer = null;
+        if (focusedCardId !== id) return;
+        box.style.pointerEvents = "auto";
+      }, 460);
     }
 
     function hideFocusCenterActions() {
+      clearTimeout(focusActionsRevealTimer);
+      focusActionsRevealTimer = null;
+      clearTimeout(focusActionsInteractTimer);
+      focusActionsInteractTimer = null;
+      clearTimeout(gpayClickActionTimer);
+      gpayClickActionTimer = null;
       const box = document.getElementById("focusCenterActions");
       if (!box) return;
       box.classList.remove("is-visible");
+      box.style.pointerEvents = "";
       box.setAttribute("aria-hidden", "true");
     }
 
     function getFocusTargetCenterY(rectHeight) {
       const vh = window.innerHeight || 800;
-      const minCenterY = 20 + rectHeight * 0.5;
+      const minCenterY = 16 + rectHeight * 0.5;
       return Math.max(minCenterY, vh * 0.25);
     }
 
@@ -19577,6 +20082,7 @@
       cancelWheelGlide();
       animRunning = false;
 
+      lastFocusEnterAt = performance.now();
       focusedCardId = id;
       focusCardRefId = id;
       activeIdx = idx;
@@ -19598,8 +20104,9 @@
 
       syncFocusedSlotClass();
       walletView.classList.add("card-focused");
+      renderFocusCenterActions(id);
 
-      let focusedBottomY = (window.innerHeight || 800) * 0.36;
+      let focusedBottomY = (window.innerHeight || 800) * 0.38;
       for (let i = 0; i < physics.length; i++) {
         const p = physics[i];
         if (!p || !p.stage || !p.slot) continue;
@@ -19628,7 +20135,7 @@
           p.lastTransform = tx; p.lastOp = "0.000";
         }
       }
-      renderFocusCenterActions(id);
+      lastFocusedBottomY = focusedBottomY;
       positionFocusCenterActions(focusedBottomY);
     }
 
@@ -19945,8 +20452,77 @@
       startWheelGlideTo(slotTargetPos(slot), false);
     }
 
-    const pullCloseTrack = { active: false, startX: 0, startY: 0, startAt: 0, triggered: false };
+    const PULL_CLOSE_RING_CIRC = 87.9646;
+    const PULL_CLOSE_TOUCH_DEADZONE = 12;
+    const PULL_CLOSE_TOUCH_DISTANCE = 120;
+    const PULL_CLOSE_WHEEL_DEADZONE = 26;
+    const PULL_CLOSE_WHEEL_DISTANCE = 260;
+
+    const pullCloseTrack = { active: false, startX: 0, startY: 0, startAt: 0, progress: 0, triggered: false };
     let atTopSince = performance.now();
+    let wheelPullPx = 0;
+    let wheelPullDecayTimer = null;
+    let wheelPullTriggered = false;
+    let pullReadyCrossed = false;
+
+    function setPullCloseVisual(progress, activeDrag = false) {
+      const ind = document.getElementById("pullCloseIndicator");
+      const ringFg = document.getElementById("pullCloseRingFg");
+      const wrap = document.getElementById("stackMaskWrap");
+      const p = Math.max(0, Math.min(1, Number(progress) || 0));
+
+      if (p <= 0) {
+        pullReadyCrossed = false;
+        if (ind) {
+          ind.classList.remove("is-dragging", "is-ready");
+          ind.style.opacity = "";
+          ind.style.transform = "";
+        }
+        if (ringFg) {
+          ringFg.style.strokeDashoffset = String(PULL_CLOSE_RING_CIRC);
+        }
+        if (wrap) {
+          wrap.style.transition = "transform 0.28s var(--ease-apple)";
+          wrap.style.transform = "";
+        }
+        return;
+      }
+
+      if (p >= 1 && !pullReadyCrossed) {
+        pullReadyCrossed = true;
+        SoundFX.playPinTick();
+        navigator.vibrate?.(8);
+      } else if (p < 0.92) {
+        pullReadyCrossed = false;
+      }
+
+      if (ind) {
+        ind.classList.toggle("is-dragging", Boolean(activeDrag));
+        ind.classList.toggle("is-ready", p >= 1);
+        ind.style.opacity = Math.min(1, p * 2.4).toFixed(3);
+        const y = -16 + p * 60;
+        const sc = p >= 1 ? 1.06 : 0.72 + p * 0.28;
+        ind.style.transform = `translate3d(-50%, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+      }
+      if (ringFg) {
+        ringFg.style.strokeDashoffset = (PULL_CLOSE_RING_CIRC * (1 - p)).toFixed(2);
+      }
+      if (wrap) {
+        wrap.style.transition = activeDrag ? "none" : "transform 0.28s var(--ease-apple)";
+        wrap.style.transform = `translate3d(0, ${(Math.pow(p, 0.85) * 34).toFixed(1)}px, 0)`;
+      }
+    }
+
+    function resetPullCloseAll() {
+      pullCloseTrack.active = false;
+      pullCloseTrack.progress = 0;
+      pullCloseTrack.triggered = false;
+      wheelPullPx = 0;
+      wheelPullTriggered = false;
+      clearTimeout(wheelPullDecayTimer);
+      wheelPullDecayTimer = null;
+      setPullCloseVisual(0, false);
+    }
 
     stackScroll.addEventListener("touchstart", e => {
       cancelWheelGlide();
@@ -19954,22 +20530,25 @@
         walletPullClose && walletPouchOpen && !pouchTransitioning && !focusedCardId &&
         !cardReorderMode && !cardHoldPopoverId &&
         !isHorizontalLayout() && cards.length > 0 &&
-        e.touches.length === 1 && stackScroll.scrollTop <= 4
+        e.touches.length === 1 && stackScroll.scrollTop <= 4 &&
+        atTopSince && (performance.now() - atTopSince > 140)
       ) {
         const t = e.touches[0];
         pullCloseTrack.active = true;
         pullCloseTrack.startX = t.clientX;
         pullCloseTrack.startY = t.clientY;
         pullCloseTrack.startAt = performance.now();
+        pullCloseTrack.progress = 0;
         pullCloseTrack.triggered = false;
       } else {
         pullCloseTrack.active = false;
+        pullCloseTrack.progress = 0;
       }
     }, { passive: true });
 
     stackScroll.addEventListener("touchmove", e => {
       if (cardReorderMode || cardHoldPopoverId) {
-        pullCloseTrack.active = false;
+        resetPullCloseAll();
         if (reorderDragState?.isActive?.() && e.cancelable) e.preventDefault();
         return;
       }
@@ -19980,22 +20559,38 @@
       const dx = t.clientX - pullCloseTrack.startX;
       if (stackScroll.scrollTop > 4 || Math.abs(dx) > Math.abs(dy) * 0.9 || dy < -10) {
         pullCloseTrack.active = false;
+        pullCloseTrack.progress = 0;
+        setPullCloseVisual(0, false);
         return;
       }
-      if (dy > 0) {
-        const elapsed = Math.max(16, performance.now() - pullCloseTrack.startAt);
-        const vel = dy / elapsed;
-        if ((dy >= 72 && vel >= 0.55) || dy >= 135) {
-          pullCloseTrack.triggered = true;
-          pullCloseTrack.active = false;
-          closeWalletPouch();
-        }
+      if (dy > PULL_CLOSE_TOUCH_DEADZONE) {
+        if (e.cancelable) e.preventDefault();
+        const p = Math.min(1, (dy - PULL_CLOSE_TOUCH_DEADZONE) / PULL_CLOSE_TOUCH_DISTANCE);
+        pullCloseTrack.progress = p;
+        setPullCloseVisual(p, true);
+      } else {
+        pullCloseTrack.progress = 0;
+        setPullCloseVisual(0, false);
       }
     }, { passive: false });
 
-    const resetPullClose = () => { pullCloseTrack.active = false; };
-    stackScroll.addEventListener("touchend", resetPullClose, { passive: true });
-    stackScroll.addEventListener("touchcancel", resetPullClose, { passive: true });
+    const finishTouchPullClose = () => {
+      if (!pullCloseTrack.active) return;
+      const shouldClose = pullCloseTrack.progress >= 1 && !pullCloseTrack.triggered;
+      pullCloseTrack.active = false;
+      pullCloseTrack.progress = 0;
+      setPullCloseVisual(0, false);
+      if (shouldClose && walletPouchOpen && !pouchTransitioning) {
+        pullCloseTrack.triggered = true;
+        closeWalletPouch();
+      }
+    };
+    stackScroll.addEventListener("touchend", finishTouchPullClose, { passive: true });
+    stackScroll.addEventListener("touchcancel", () => {
+      pullCloseTrack.active = false;
+      pullCloseTrack.progress = 0;
+      setPullCloseVisual(0, false);
+    }, { passive: true });
 
     let scrollIdxRaf = 0;
     stackScroll.addEventListener("scroll", () => {
@@ -20004,6 +20599,7 @@
         if (!atTopSince) atTopSince = performance.now();
       } else {
         atTopSince = 0;
+        if (wheelPullPx > 0 || pullCloseTrack.progress > 0) resetPullCloseAll();
       }
       if (!scrollIdxRaf) {
         scrollIdxRaf = requestAnimationFrame(() => {
@@ -20018,15 +20614,51 @@
       if (focusedCardId) { e.preventDefault(); return; }
       const horiz = isHorizontalLayout();
       if (!horiz) {
+        if (wheelPullPx > 0 && e.deltaY > 0) {
+          wheelPullPx = 0;
+          wheelPullTriggered = false;
+          clearTimeout(wheelPullDecayTimer);
+          setPullCloseVisual(0, false);
+        }
         if (
           walletPullClose && walletPouchOpen && !pouchTransitioning &&
           !cardReorderMode && !cardHoldPopoverId &&
-          stackScroll.scrollTop <= 2 && e.deltaY <= -95 &&
-          atTopSince && (performance.now() - atTopSince > 240)
+          stackScroll.scrollTop <= 2 && e.deltaY < 0
         ) {
-          e.preventDefault();
-          closeWalletPouch();
-          return;
+          if (wheelPullTriggered) {
+            e.preventDefault();
+            return;
+          }
+          if (atTopSince && (performance.now() - atTopSince > 220)) {
+            let upRaw = -e.deltaY;
+            if (e.deltaMode === 1) upRaw *= 32;
+            else if (e.deltaMode === 2) upRaw *= 180;
+            if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) && upRaw > 0) {
+              e.preventDefault();
+              wheelPullPx = Math.min(
+                PULL_CLOSE_WHEEL_DEADZONE + PULL_CLOSE_WHEEL_DISTANCE,
+                wheelPullPx + Math.min(95, upRaw)
+              );
+              const p = wheelPullPx > PULL_CLOSE_WHEEL_DEADZONE
+                ? Math.min(1, (wheelPullPx - PULL_CLOSE_WHEEL_DEADZONE) / PULL_CLOSE_WHEEL_DISTANCE)
+                : 0;
+              setPullCloseVisual(p, true);
+              clearTimeout(wheelPullDecayTimer);
+              if (p >= 1) {
+                wheelPullTriggered = true;
+                wheelPullDecayTimer = setTimeout(() => {
+                  resetPullCloseAll();
+                  if (walletPouchOpen && !pouchTransitioning) closeWalletPouch();
+                }, 110);
+              } else {
+                wheelPullDecayTimer = setTimeout(() => {
+                  wheelPullPx = 0;
+                  setPullCloseVisual(0, false);
+                }, 340);
+              }
+              return;
+            }
+          }
         }
         if (e.deltaMode === 0 && Math.abs(e.deltaY) < 42) return;
         let rawDelta = e.deltaY;
@@ -20289,6 +20921,7 @@
     }
 
     function openGpayModal(_mode, id) {
+      if (performance.now() - lastFocusEnterAt < 460) return;
       const c = cards.find(x => x.id === id);
       if (!c) return;
       SoundFX.playUiClick();
@@ -20317,7 +20950,6 @@
       const c = cards.find(x => x.id === gpayModalState.cardId);
       if (!sheet || !c) return closeGpayModal();
       const b = resolveCardBrand(c.key);
-      const linked = isCardGpayLinked(c.id);
       const last4 = String(c.num || "").replace(/\D/g, "").slice(-4) || "••••";
       const netLabel = getGpayNetworkLabel(c);
       const walletAttrs = `href="${isAndroidBrowser() ? GPAY_ANDROID_INTENT_URL : GPAY_WALLET_URL}" target="_blank" rel="noopener noreferrer"`;
@@ -20326,10 +20958,10 @@
         <div class="sheet-handle"></div>
         <div class="sheet-top">
           <div class="detail-bank-head">
-            <span class="gpay-mark-chip" style="width:34px;height:24px;border-radius:8px;">${gpayMarkSvg(16)}</span>
+            ${bankLogoHTML(b)}
             <div class="detail-bank-meta">
-              <h2>Link with Google Pay</h2>
-              <span>${esc(c.nick)} • ${esc(netLabel)} •••• ${esc(last4)}</span>
+              <h2>${esc(c.nick || b.name)}</h2>
+              <span>${esc(netLabel)} •••• ${esc(last4)}</span>
             </div>
           </div>
           <button type="button" class="water-pill icon-only" title="Close" onclick="closeGpayModal()">
@@ -20338,70 +20970,55 @@
         </div>
       `;
 
-      const cardPreview = `
-        <div class="gpay-sheet-card-preview">
-          <div class="detail-bank-head">
-            ${bankLogoHTML(b)}
-            <div class="detail-bank-meta">
-              <div style="font-size:14.5px;font-weight:700;">${esc(b.name)}</div>
-              <span style="font-size:12px;">${esc(c.holder || "Card Holder")} • Exp ${esc(c.exp || "—")}</span>
-            </div>
-          </div>
-          <span class="gpay-badge-pill ${linked ? "linked" : ""}">${linked ? "Linked" : "Not Linked"}</span>
-        </div>
-      `;
-
       sheet.innerHTML = `
         ${header}
-        ${cardPreview}
-        <p class="gpay-sheet-note">
-          Copy your card details below, open Google Pay / Google Wallet to add this card for NFC tap-to-pay and online payments, then mark it as linked in your vault.
-        </p>
-        <div class="detail-list" style="margin-bottom:12px;">
-          <div class="detail-row" onclick="copyText('${esc(String(c.num || "").replace(/\s+/g, ""))}', 'Card Number')">
-            <div class="detail-row-text">
-              <div class="detail-lbl">Card Number</div>
-              <div class="detail-val">${esc(formatCardNum(c.num) || c.num || "—")}</div>
+        <div class="gpay-sheet-copy-grid">
+          <div class="gpay-copy-chip is-wide" onclick="copyText('${esc(String(c.num || "").replace(/\s+/g, ""))}', 'Card Number')">
+            <div class="gpay-copy-chip-text">
+              <div class="gpay-copy-chip-lbl">Card Number</div>
+              <div class="gpay-copy-chip-val">${esc(formatCardNum(c.num) || c.num || "—")}</div>
             </div>
             ${ICONS.copy}
           </div>
-          <div class="detail-grid-2">
-            <div class="detail-row" onclick="copyText('${esc(c.exp)}', 'Expiry')">
-              <div class="detail-row-text">
-                <div class="detail-lbl">Expiry</div>
-                <div class="detail-val">${esc(c.exp || "—")}</div>
-              </div>
-              ${ICONS.copy}
+          <div class="gpay-copy-chip" onclick="copyText('${esc(c.exp)}', 'Expiry')">
+            <div class="gpay-copy-chip-text">
+              <div class="gpay-copy-chip-lbl">Expiry</div>
+              <div class="gpay-copy-chip-val">${esc(c.exp || "—")}</div>
             </div>
-            <div class="detail-row" onclick="copyText('${esc(c.cvv)}', 'CVV')">
-              <div class="detail-row-text">
-                <div class="detail-lbl">CVV / Security Code</div>
-                <div class="detail-val">${esc(gpayModalState.showCvv ? (c.cvv || "—") : "•••")}</div>
-              </div>
-              <button type="button" class="water-pill icon-only" style="width:28px;height:28px;" title="${gpayModalState.showCvv ? "Hide CVV" : "Show CVV"}" onclick="event.stopPropagation(); toggleGpayCvvReveal();">
-                ${gpayModalState.showCvv ? ICONS.eyeOff : ICONS.eye}
-              </button>
-            </div>
+            ${ICONS.copy}
           </div>
-          <div class="detail-row" onclick="copyText('${esc(c.holder)}', 'Card Holder')">
-            <div class="detail-row-text">
-              <div class="detail-lbl">Name on Card</div>
-              <div class="detail-val">${esc(c.holder || "—")}</div>
+          <div class="gpay-copy-chip" onclick="copyText('${esc(c.cvv)}', 'CVV')">
+            <div class="gpay-copy-chip-text">
+              <div class="gpay-copy-chip-lbl">CVV</div>
+              <div class="gpay-copy-chip-val">${esc(gpayModalState.showCvv ? (c.cvv || "—") : "•••")}</div>
+            </div>
+            <button type="button" class="water-pill icon-only" style="width:26px;height:26px;" title="${gpayModalState.showCvv ? "Hide CVV" : "Show CVV"}" onclick="event.stopPropagation(); toggleGpayCvvReveal();">
+              ${gpayModalState.showCvv ? ICONS.eyeOff : ICONS.eye}
+            </button>
+          </div>
+          <div class="gpay-copy-chip is-wide" onclick="copyText('${esc(c.holder)}', 'Card Holder')">
+            <div class="gpay-copy-chip-text">
+              <div class="gpay-copy-chip-lbl">Name on Card</div>
+              <div class="gpay-copy-chip-val">${esc(c.holder || "—")}</div>
             </div>
             ${ICONS.copy}
           </div>
         </div>
         <div class="gpay-actions-col">
-          <a href="${GPAY_PAYMETHODS_URL}" target="_blank" rel="noopener noreferrer" class="water-pill gpay-anchor-btn">
-            <span class="gpay-mark-chip">${gpayMarkSvg(14)}</span>
-            <span>Add Card in Google Pay</span>
+          <a href="${GPAY_PAYMETHODS_URL}" target="_blank" rel="noopener noreferrer" class="gpay-modal-pill gpay-modal-pill-link" onclick="SoundFX.playUiClick()">
+            <span class="focus-gpay-btn-left">
+              <span class="gpay-mark-chip">${gpayMarkSvg(16)}</span>
+              <span class="focus-gpay-btn-label">Link with Google Pay</span>
+            </span>
+            ${ICONS.chevronRight}
           </a>
-          <a ${walletAttrs} class="water-pill gpay-anchor-btn">
-            <span>Open Google Wallet (NFC / Tap & Pay)</span>
+          <a ${walletAttrs} class="gpay-modal-pill gpay-modal-pill-pay" onclick="SoundFX.playUiClick()">
+            <span class="focus-gpay-btn-left">
+              <span class="gpay-mark-chip">${gpayMarkSvg(16)}</span>
+              <span class="focus-gpay-btn-label">Pay with Google Pay</span>
+            </span>
+            ${ICONS.chevronRight}
           </a>
-          <button type="button" class="save-primary" style="margin-top:0;" onclick="setCardGpayLinked('${esc(c.id)}', ${linked ? "false" : "true"})">
-            ${linked ? "Unlink from Google Pay" : "Mark Card as Linked"}
-          </button>
         </div>
       `;
     }
@@ -20694,7 +21311,8 @@
         accountModal: () => closeAccountModal(),
         lockSetupModal: () => closeLockSetupModal(),
         securityNoticeModal: () => closeSecurityNoticeModal(),
-        phoneModal: () => closePhoneModal()
+        phoneModal: () => closePhoneModal(),
+        recoverySetupModal: () => closeRecoverySetupModal()
       };
 
       document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
@@ -20851,7 +21469,7 @@
     }
 
     stackScroll.addEventListener("click", e => {
-      if (focusedCardId && !e.target.closest(".card-flipper, .focus-center-actions") && performance.now() - lastSwipeEndAt > 260) {
+      if (focusedCardId && !e.target.closest(".card-flipper, .focus-center-actions") && performance.now() - lastSwipeEndAt > 260 && performance.now() - lastFocusEnterAt > 350) {
         exitCardFocus();
       }
     });
@@ -20863,6 +21481,10 @@
     }, true);
 
     window.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.getElementById("recoverySetupModal")?.classList.contains("open")) {
+        closeRecoverySetupModal();
+        return;
+      }
       if (e.key === "Escape" && document.getElementById("gpayModal")?.classList.contains("open")) {
         closeGpayModal();
         return;
@@ -20941,7 +21563,8 @@
             const tx = `translate3d(${focusX.toFixed(2)}px,${focusY.toFixed(2)}px,0px) scale(${fScale.toFixed(4)})`;
             p.stage.style.transform = tx;
             p.lastTransform = tx;
-            positionFocusCenterActions(targetCenterY + (rect.height * fScale) * 0.5);
+            lastFocusedBottomY = targetCenterY + (rect.height * fScale) * 0.5;
+            positionFocusCenterActions(lastFocusedBottomY);
           }
         }
       }
