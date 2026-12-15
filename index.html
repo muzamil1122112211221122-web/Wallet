@@ -11059,10 +11059,12 @@
     function formatBiometricError(err, action = "unlock") {
       const env = getBiometricEnvironment();
       const name = err?.name || "";
-      if (name === "SecurityError" || (name === "NotAllowedError" && env.inIframe)) {
+      const rawMsg = String(err?.message || "");
+      const isRpIdOrPolicyErr = /rp\s*id|cannot be verified|relying party|publickey-credentials|feature is not enabled/i.test(rawMsg);
+      if (name === "SecurityError" || isRpIdOrPolicyErr || (name === "NotAllowedError" && env.inIframe)) {
         return env.inIframe
-          ? `Biometric prompt is blocked inside embedded preview. Open the direct app URL to ${action} with Fingerprint.`
-          : `Fingerprint requires a secure HTTPS domain.`;
+          ? `Fingerprint is blocked inside the preview frame (RP ID cannot be verified). Open the Shared App URL directly in Chrome or Safari to ${action} Fingerprint.`
+          : `This browser or in-app WebView cannot verify the site RP ID for Fingerprint. Open the Shared App URL in standalone Chrome or Safari.`;
       }
       if (name === "NotSupportedError") {
         return "Built-in fingerprint/biometric authentication is not supported on this device or browser.";
@@ -11075,7 +11077,7 @@
           ? "Fingerprint setup was cancelled or timed out. Try again."
           : "Fingerprint scan cancelled — tap Retry or use your PIN / Pattern / Password.";
       }
-      return err?.message || "Fingerprint verification failed. Use your PIN, Pattern, or Password.";
+      return rawMsg || "Fingerprint verification failed. Use your PIN, Pattern, or Password.";
     }
 
     async function enrollVaultBiometric(uid, handle, fullName) {
@@ -11102,10 +11104,12 @@
         crypto.getRandomValues(challenge);
         const userIdRaw = new TextEncoder().encode(String(uid || handle || "vault-user")).slice(0, 64);
         const display = String(fullName || handle || "Vault Owner").slice(0, 64);
+        const isIpHost = /^\d{1,3}(\.\d{1,3}){3}$|^\[/.test(env.host);
+        const rpConfig = (env.host && !isIpHost) ? { name: "Card Vault", id: env.host } : { name: "Card Vault" };
         const cred = await navigator.credentials.create({
           publicKey: {
             challenge,
-            rp: { name: "Card Vault" },
+            rp: rpConfig,
             user: {
               id: userIdRaw,
               name: String(handle || uid || "vault"),
@@ -12616,7 +12620,7 @@
           <div class="auth-msg" id="setupBioMsg"></div>
           <button type="button" class="save-primary" id="setupBioBtn" onclick="enrollAndSaveFingerprintLock()">${primaryActionLabel}</button>
           ${bio?.enabled ? `<button type="button" class="water-pill danger-pill" style="width:100%; padding:12px; margin-top:10px;" onclick="removeFingerprintLock()">Disable Fingerprint Unlock</button>` : ""}
-          ${env.inIframe ? `<p class="field-hint" style="text-align:center; margin-top:10px;">Note: Some embedded previews block biometric prompts. If blocked, open the direct app URL in your browser.</p>` : ""}
+          ${env.inIframe ? `<button type="button" class="water-pill" style="width:100%; justify-content:center; padding:11px; margin-top:10px;" onclick="copyText(window.location.href, 'App URL')">Copy App Link for Browser</button><p class="field-hint" style="text-align:center; margin-top:8px;">Embedded preview blocks Fingerprint (RP ID check). Open the Shared App URL directly in Chrome or Safari.</p>` : ""}
         `;
       } else if (setupState.type === "pin") {
         const lenIdx = setupState.pinLen === 6 ? 1 : 0;
