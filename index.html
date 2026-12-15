@@ -29,11 +29,19 @@
       --fade-solid: #000000;
       --fade-mid: rgba(0, 0, 0, 0.72);
       --fade-zero: rgba(0, 0, 0, 0);
-      --card-w: min(376px, 89vw);
-      --card-h: clamp(198px, calc(var(--card-w) * 0.635), 239px);
-      --radius: 15px;
+      --card-w: min(500px, calc(100vw - 12px));
+      --card-h: clamp(234px, calc(var(--card-w) * 0.67), min(335px, 56dvh));
+      --portrait-h: clamp(330px, 56dvh, 460px);
+      --portrait-w: min(calc(var(--portrait-h) * 0.648), calc(100vw - 44px));
+      --radius: 9px;
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-liquid: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --glass-blur: blur(34px) saturate(190%) brightness(1.06);
+      --glass-blur-heavy: blur(42px) saturate(200%) brightness(1.07);
+      --glass-tint: rgba(24, 26, 34, 0.38);
+      --glass-tint-strong: rgba(24, 26, 34, 0.54);
+      --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0.08) 100%);
+      --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
     }
 
     [data-bg="dots"] {
@@ -62,6 +70,12 @@
       --fade-solid: #f5f5f7;
       --fade-mid: rgba(245, 245, 247, 0.78);
       --fade-zero: rgba(245, 245, 247, 0);
+      --glass-blur: blur(34px) saturate(195%) brightness(1.04);
+      --glass-blur-heavy: blur(42px) saturate(205%) brightness(1.05);
+      --glass-tint: rgba(255, 255, 255, 0.48);
+      --glass-tint-strong: rgba(255, 255, 255, 0.62);
+      --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(226, 232, 240, 0.12) 100%);
+      --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
     }
     [data-theme="light"][data-bg="carbon"] {
       --fade-solid: #eceef2;
@@ -274,10 +288,13 @@
       }
     }
 
-    /* OUTLINE-FREE APPLE FROSTED BUTTONS WITH HOVER SCALE */
+    /* REAL-TIME GPU FROSTED GLASS PILLS & BARS */
     .water-pill {
       position: relative;
       overflow: hidden;
+      isolation: isolate;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, backdrop-filter;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -286,17 +303,51 @@
       padding: 8px 16px;
       border-radius: 999px;
       border: none;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      background-color: rgba(255, 255, 255, 0.11);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       color: var(--text);
       font-size: 13.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
-      transition: background 0.18s ease, transform 0.24s var(--ease-apple), box-shadow 0.22s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+      transition: background-color 0.2s ease, transform 0.24s var(--ease-apple), box-shadow 0.22s ease;
+    }
+
+    .water-pill::before,
+    .water-dock::before,
+    .top-pill-bar::before,
+    .auth-tabs::before,
+    .settings-segmented::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+      background: radial-gradient(
+        110px circle at var(--bx, 50%) var(--by, 12%),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.05) 45%,
+        transparent 72%
+      );
+      transition: opacity 0.2s ease;
+    }
+    [data-theme="light"] .water-pill::before,
+    [data-theme="light"] .water-dock::before,
+    [data-theme="light"] .top-pill-bar::before,
+    [data-theme="light"] .auth-tabs::before,
+    [data-theme="light"] .settings-segmented::before {
+      background: radial-gradient(
+        110px circle at var(--bx, 50%) var(--by, 12%),
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 255, 255, 0.14) 45%,
+        transparent 72%
+      );
     }
 
     .water-pill.icon-only { width: 36px; height: 36px; min-height: 36px; padding: 0; }
@@ -310,24 +361,24 @@
     }
 
     .water-pill:hover {
-      background: rgba(255, 255, 255, 0.24);
-      transform: scale(1.045);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      background-color: rgba(255, 255, 255, 0.18);
+      transform: translate3d(0, 0, 0) scale(1.045);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46);
     }
     .water-pill:active {
-      transform: scale(0.94);
-      background: rgba(255, 255, 255, 0.28);
+      transform: translate3d(0, 0, 0) scale(0.94);
+      background-color: rgba(255, 255, 255, 0.23);
     }
     [data-theme="light"] .water-pill {
-      background: rgba(0, 0, 0, 0.09);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      background-color: var(--glass-tint);
+      box-shadow: var(--glass-shadow);
     }
     [data-theme="light"] .water-pill:hover {
-      background: rgba(0, 0, 0, 0.14);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+      background-color: rgba(255, 255, 255, 0.66);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.15);
     }
     [data-theme="light"] .water-pill:active {
-      background: rgba(0, 0, 0, 0.18);
+      background-color: rgba(255, 255, 255, 0.76);
     }
 
     .btn-liquid-ripple {
@@ -587,7 +638,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 15px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #f3f5f8 0%, #d2d7e0 38%, #b9c0cc 68%, #e4e8ef 100%);
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow:
@@ -677,7 +728,7 @@
     }
 
     @media (max-width: 380px) {
-      .hero-card-front { padding: 15px 16px; border-radius: 14px; }
+      .hero-card-front { padding: 15px 16px; border-radius: 9px; }
       .hero-card-chip { width: 32px; height: 24px; }
     }
 
@@ -897,15 +948,27 @@
 
     .auth-tabs {
       position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, backdrop-filter;
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 3px;
-      padding: 3px;
-      border-radius: 12px;
-      background: #141416;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: rgba(24, 26, 34, 0.42);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
       margin-bottom: 18px;
+    }
+    [data-theme="light"] .auth-tabs {
+      background-color: rgba(255, 255, 255, 0.46);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
     }
     .auth-tabs.three-col {
       grid-template-columns: repeat(3, 1fr);
@@ -915,30 +978,34 @@
     }
     .auth-tabs.sub-tabs {
       margin-bottom: 16px;
-      background: rgba(255, 255, 255, 0.06);
+      background-color: rgba(255, 255, 255, 0.08);
     }
     [data-theme="light"] .auth-tabs.sub-tabs {
-      background: rgba(0, 0, 0, 0.06);
+      background-color: rgba(255, 255, 255, 0.44);
     }
     .auth-tab-thumb {
       position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc(50% - 4.5px);
-      border-radius: 9px;
-      background: #252529;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 5.5px);
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.18);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
       transition: transform 0.34s cubic-bezier(0.22, 1.15, 0.36, 1);
       will-change: transform;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
     }
     .auth-tabs.three-col .auth-tab-thumb {
-      width: calc((100% - 12px) / 3);
+      width: calc((100% - 14px) / 3);
     }
     .auth-tabs.six-col .auth-tab-thumb {
-      width: calc((100% - 21px) / 6);
+      width: calc((100% - 23px) / 6);
     }
     .auth-tabs.six-col .auth-tab {
       min-height: 34px;
@@ -962,15 +1029,16 @@
       transform: translateX(calc(500% + 15px));
     }
     [data-theme="light"] .auth-tab-thumb {
-      background: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      background-color: rgba(255, 255, 255, 0.84);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 246, 250, 0.72) 100%);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.09);
     }
     .auth-tab {
       position: relative;
-      z-index: 1;
-      min-height: 40px;
+      z-index: 2;
+      min-height: 38px;
       padding: 8px 6px;
-      border-radius: 9px;
+      border-radius: 999px;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -984,14 +1052,14 @@
     .auth-tab:hover { color: var(--text); }
     .auth-tab:active { opacity: 0.85; }
     .auth-tab.active {
-      background: #252529;
+      background: rgba(255, 255, 255, 0.18);
       color: #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: none;
     }
     [data-theme="light"] .auth-tab.active {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.86);
       color: #1d1d1f;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
     .auth-tabs.has-thumb .auth-tab.active,
     [data-theme="light"] .auth-tabs.has-thumb .auth-tab.active {
@@ -1752,17 +1820,29 @@
       min-height: 36px;
       border-radius: 999px;
       border: none;
-      background: rgba(255, 255, 255, 0.09);
+      background-color: rgba(255, 255, 255, 0.10);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.16s ease, transform 0.18s var(--ease-apple);
+      transition: background-color 0.16s ease, transform 0.18s var(--ease-apple), box-shadow 0.18s ease;
+    }
+    #settingsSheet .settings-close-btn:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      transform: scale(1.05);
     }
     [data-theme="light"] #settingsSheet .settings-close-btn {
-      background: rgba(0, 0, 0, 0.06);
+      background-color: var(--glass-tint);
+      box-shadow: var(--glass-shadow);
+    }
+    [data-theme="light"] #settingsSheet .settings-close-btn:hover {
+      background-color: rgba(255, 255, 255, 0.72);
     }
     #settingsSheet .settings-close-btn:active { transform: scale(0.92); }
 
@@ -1794,22 +1874,34 @@
       color: var(--accent);
     }
 
-    /* Sleek iOS Segmented Controls for Theme & Layout */
+    /* Sleek iOS Frosted Glass Segmented Pill Bars for Theme & Layout */
     .settings-segmented {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transform: translate3d(0, 0, 0);
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 4px;
       padding: 4px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.08);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     }
     [data-theme="light"] .settings-segmented {
-      background: rgba(0, 0, 0, 0.055);
+      background-color: rgba(255, 255, 255, 0.46);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
     .seg-option-btn {
-      height: 42px;
+      position: relative;
+      z-index: 2;
+      height: 40px;
       border: none;
-      border-radius: 10px;
+      border-radius: 999px;
       background: transparent;
       color: var(--muted);
       font-size: 13.5px;
@@ -1820,18 +1912,20 @@
       gap: 8px;
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.2s var(--ease-apple), color 0.16s ease, box-shadow 0.2s ease, transform 0.16s var(--ease-apple);
+      transition: background-color 0.2s var(--ease-apple), color 0.16s ease, box-shadow 0.2s ease, transform 0.16s var(--ease-apple);
     }
     .seg-option-btn:active { transform: scale(0.97); }
     .seg-option-btn.selected {
-      background: #2c2d33;
+      background-color: rgba(255, 255, 255, 0.17);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
     }
     [data-theme="light"] .seg-option-btn.selected {
-      background: #ffffff;
+      background-color: rgba(255, 255, 255, 0.86);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 246, 250, 0.72) 100%);
       color: #1d1d1f;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.09);
     }
 
     .theme-chip-dot {
@@ -2235,26 +2329,30 @@
     }
 
 
-    /* Vertical Mode Scroll Direction Arrows */
+    /* Vertical Mode Scroll Direction Arrows — Real-Time GPU Frosted Glass */
     .v-scroll-arrow {
       position: absolute;
       left: 50%;
-      transform: translateX(-50%) scale(0.85);
+      transform: translate3d(-50%, 0, 0) scale(0.85);
+      will-change: transform, opacity, backdrop-filter;
       z-index: 18;
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
       border: none;
-      background: rgba(24, 24, 28, 0.95);
-      color: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      background-color: var(--glass-tint);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur-heavy);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      color: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s var(--ease-apple), background 0.16s ease;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-apple), background-color 0.16s ease;
     }
     .v-scroll-arrow.up {
       top: calc(62px + env(safe-area-inset-top, 0px));
@@ -2265,7 +2363,7 @@
     .v-scroll-arrow.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(-50%) scale(1);
+      transform: translate3d(-50%, 0, 0) scale(1);
     }
     .v-scroll-arrow.visible.up svg {
       animation: arrowFloatUp 2.1s ease-in-out infinite;
@@ -2274,19 +2372,19 @@
       animation: arrowFloatDown 2.1s ease-in-out infinite;
     }
     .v-scroll-arrow:hover {
-      background: rgba(42, 42, 48, 0.98);
-      transform: translateX(-50%) scale(1.1);
+      background-color: rgba(42, 46, 58, 0.56);
+      transform: translate3d(-50%, 0, 0) scale(1.1);
     }
     .v-scroll-arrow:active {
-      transform: translateX(-50%) scale(0.9);
+      transform: translate3d(-50%, 0, 0) scale(0.9);
     }
     [data-theme="light"] .v-scroll-arrow {
-      background: rgba(255, 255, 255, 0.96);
+      background-color: var(--glass-tint);
       color: #1d1d1f;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      box-shadow: var(--glass-shadow);
     }
     [data-theme="light"] .v-scroll-arrow:hover {
-      background: #ffffff;
+      background-color: rgba(255, 255, 255, 0.72);
     }
     @media (max-width: 430px) {
       .v-scroll-arrow.up {
@@ -2435,6 +2533,10 @@
     }
 
     /* HIDE WALLET MODE: TRANSPARENT HIDDEN WALLET DESIGN (CARDS STAY STACKED IN PLACE) */
+    #walletView.hide-wallet .blue-wallet-pouch {
+      width: var(--card-w);
+      height: calc(var(--card-h) + 52px);
+    }
     #walletView.hide-wallet .pouch-floor-shadow,
     #walletView.hide-wallet .pouch-rear-leather,
     #walletView.hide-wallet .pouch-front-lip,
@@ -2456,7 +2558,7 @@
     #walletView.hide-wallet .pouch-mini-card {
       height: auto;
       aspect-ratio: 1 / 0.635;
-      border-radius: 16px;
+      border-radius: 9px;
       box-shadow:
         0 -6px 18px -4px rgba(0, 0, 0, 0.48),
         0 16px 32px -10px rgba(0, 0, 0, 0.72),
@@ -2469,26 +2571,45 @@
       object-position: center;
       transform: scale(1.014);
     }
+    #walletView.hide-wallet .blue-wallet-pouch.has-portrait-top {
+      height: calc(var(--portrait-h) + 52px);
+    }
+    #walletView.hide-wallet .pouch-mini-card.pouch-full-front.is-portrait {
+      left: 50%;
+      right: auto;
+      width: var(--portrait-w);
+      height: var(--portrait-h);
+      aspect-ratio: 0.648 / 1;
+      transform: translate3d(
+        -50%,
+        calc(-1 * var(--card-lift, 0px) - (var(--card-boost-k, 0) * 3.2 + 0.55) * var(--peek-boost, 0px)),
+        0
+      ) scale(var(--card-scale, 1));
+    }
     .pouch-mini-card.pouch-full-front {
       justify-content: space-between;
       text-align: left;
       padding: 18px 20px;
     }
     .pouch-mini-card.pouch-full-front.card-style-amex,
-    .pouch-mini-card.pouch-full-front.real-ubl {
+    .pouch-mini-card.pouch-full-front.real-ubl,
+    .pouch-mini-card.pouch-full-front.real-jazzcash,
+    .pouch-mini-card.pouch-full-front.real-plate-card {
       padding: 0;
     }
     .pouch-mini-card.pouch-full-front.card-style-royal {
       padding: 16px 20px;
     }
     .pouch-mini-card.pouch-full-front .titanium-surface {
-      border-radius: 15px;
+      border-radius: 8px;
     }
-    .pouch-mini-card.pouch-full-front.real-ubl .ubl-nick-pos {
+    .pouch-mini-card.pouch-full-front.real-ubl .ubl-nick-pos,
+    .pouch-mini-card.pouch-full-front.real-jazzcash .jazzcash-nick-pos {
       top: 16px;
       right: 18px;
     }
-    .pouch-mini-card.pouch-full-front.real-ubl .ubl-bottom-left {
+    .pouch-mini-card.pouch-full-front.real-ubl .ubl-bottom-left,
+    .pouch-mini-card.pouch-full-front.real-jazzcash .jazzcash-bottom-left {
       left: 18px;
       right: 27%;
       bottom: 16px;
@@ -2587,8 +2708,8 @@
       --peek-step: 16px;
       --peek-boost: 0px;
       position: relative;
-      width: min(334px, 84vw);
-      height: clamp(264px, 70vw, 296px);
+      width: min(376px, 88vw);
+      height: clamp(286px, 74vw, 330px);
       border: none;
       background: transparent;
       padding: 0;
@@ -3324,7 +3445,7 @@
       right: 0;
       bottom: 0;
       height: 69%;
-      border-radius: 14px;
+      border-radius: 9px;
       padding: 12px 16px;
       display: flex;
       flex-direction: column;
@@ -3360,7 +3481,7 @@
         inset -1px 0 0 rgba(255, 255, 255, 0.10);
     }
     .pouch-mini-card .titanium-surface {
-      border-radius: 13px;
+      border-radius: 8px;
     }
     .pouch-mini-card.light-card {
       color: #14161a;
@@ -3465,10 +3586,14 @@
     .pouch-mini-card.real-card {
       overflow: hidden;
     }
-    .pouch-mini-card.real-ubl {
+    .pouch-mini-card.real-ubl,
+    .pouch-mini-card.real-jazzcash,
+    .pouch-mini-card.real-plate-card {
       padding: 12px 16px;
     }
-    .pouch-mini-card.real-ubl .titanium-surface {
+    .pouch-mini-card.real-ubl .titanium-surface,
+    .pouch-mini-card.real-jazzcash .titanium-surface,
+    .pouch-mini-card.real-plate-card .titanium-surface {
       z-index: 2;
     }
     .pouch-mini-card.real-ubl .pouch-ubl-plate-img {
@@ -3482,6 +3607,26 @@
       object-position: center top;
       pointer-events: none;
     }
+    .pouch-mini-card.real-jazzcash .pouch-jazzcash-plate-img,
+    .pouch-mini-card.real-jazzcash .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card .pouch-real-plate-img {
+      position: absolute;
+      top: -1.8%;
+      left: -1.4%;
+      width: 102.8%;
+      height: 103.6%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      pointer-events: none;
+    }
+    .pouch-mini-card.real-plate-card .pouch-real-plate-img.is-portrait-peek {
+      object-position: center 12%;
+    }
+    .pouch-mini-card.real-plate-card.real-mcb .pouch-mini-top,
+    .pouch-mini-card.real-plate-card.real-hbl .pouch-mini-top {
+      padding-top: 15px;
+    }
     .pouch-mini-card.real-card .real-card-art {
       z-index: 1;
     }
@@ -3493,10 +3638,16 @@
       transform-origin: left center;
       flex-shrink: 0;
     }
-    .pouch-mini-card.real-card.real-alfalah .pouch-mini-nick {
+    .pouch-mini-card.real-card.real-alfalah .pouch-mini-nick,
+    .pouch-mini-card.real-card.real-plate-card .pouch-mini-nick {
       color: #ffffff;
       opacity: 0.92;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+    .pouch-mini-card.real-card.real-easypaisa .pouch-mini-nick {
+      color: #151917;
+      opacity: 0.84;
+      text-shadow: none;
     }
     .pouch-mini-title {
       position: relative;
@@ -3949,10 +4100,10 @@
       }
       .pouch-mini-card {
         padding: 10px 13px;
-        border-radius: 13px;
+        border-radius: 9px;
       }
       .pouch-mini-card .titanium-surface {
-        border-radius: 12px;
+        border-radius: 8px;
       }
       .pouch-mini-top .bank-badge-wrap {
         transform: scale(0.76);
@@ -3984,14 +4135,14 @@
 
     .stack-track {
       width: 100%;
-      max-width: 500px;
+      max-width: 580px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 18px;
-      padding-left: 14px;
-      padding-right: 14px;
+      padding-left: 6px;
+      padding-right: 6px;
       transform: translateZ(0);
     }
 
@@ -4043,27 +4194,31 @@
       position: relative;
       z-index: 1;
       overflow: hidden;
+      isolation: isolate;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, backdrop-filter;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       width: fit-content;
       max-width: 100%;
       padding: 4px;
       border-radius: 999px;
       border: none;
-      background: rgba(24, 24, 28, 0.96);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      transition: transform 0.3s var(--ease-apple), background 0.24s ease;
+      background-color: var(--glass-tint);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur-heavy);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.3s var(--ease-apple), background-color 0.24s ease, box-shadow 0.24s ease;
     }
     [data-theme="light"] .top-pill-bar {
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+      background-color: var(--glass-tint);
+      box-shadow: var(--glass-shadow);
     }
-    .top-pill-bar:has(.dock-btn:active) { transform: scale(0.975); }
+    .top-pill-bar:has(.dock-btn:active) { transform: translate3d(0, 0, 0) scale(0.975); }
 
-    .header-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .header-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
     .top-pill-bar .top-dock-btn {
       width: 36px;
       height: 36px;
@@ -4071,6 +4226,21 @@
       padding: 0;
       justify-content: center;
       flex-shrink: 0;
+      border: none;
+      transition: background-color 0.18s ease, transform 0.22s var(--ease-apple), box-shadow 0.18s ease;
+    }
+    .top-pill-bar .top-dock-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .top-pill-bar .top-dock-btn:active {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+    [data-theme="light"] .top-pill-bar .top-dock-btn:hover {
+      background-color: rgba(255, 255, 255, 0.54);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="light"] .top-pill-bar .top-dock-btn:active {
+      background-color: rgba(255, 255, 255, 0.72);
     }
     .top-pill-bar .top-dock-btn svg {
       width: 19px;
@@ -4092,13 +4262,14 @@
       .top-pill-bar .top-dock-btn svg { width: 16.5px; height: 16.5px; }
     }
 
-    /* Top-bar Lock Action Popover Menu */
+    /* Top-bar Lock Action Popover Menu — Real-Time GPU Frosted Glass */
     .top-pill-bar .top-dock-btn.menu-active {
-      background: rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
     [data-theme="light"] .top-pill-bar .top-dock-btn.menu-active {
-      background: rgba(0, 0, 0, 0.09);
+      background-color: rgba(255, 255, 255, 0.80);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10);
       color: #000000;
     }
     #lockActionMenu {
@@ -4109,11 +4280,13 @@
       width: min(226px, calc(100vw - 24px));
       padding: 6px;
       border-radius: 18px;
-      background: rgba(24, 25, 30, 0.98);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(30px) saturate(185%);
-      -webkit-backdrop-filter: blur(30px) saturate(185%);
-      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      background-color: var(--glass-tint-strong);
+      background-image: var(--glass-sheen);
+      border: none;
+      backdrop-filter: var(--glass-blur-heavy);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
+      will-change: transform, opacity, backdrop-filter;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -4124,9 +4297,8 @@
       transition: opacity 0.18s ease, transform 0.22s var(--ease-apple);
     }
     [data-theme="light"] #lockActionMenu {
-      background: rgba(255, 255, 255, 0.98);
-      border-color: rgba(0, 0, 0, 0.08);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background-color: var(--glass-tint-strong);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.15);
     }
     #lockActionMenu.open {
       opacity: 1;
@@ -4231,6 +4403,10 @@
       scroll-snap-align: start;
       flex-shrink: 0;
       contain: layout style;
+    }
+    .card-slot.is-portrait {
+      width: var(--portrait-w);
+      height: var(--portrait-h);
     }
     #walletView.horizontal-mode .card-slot {
       scroll-snap-align: center;
@@ -4720,7 +4896,7 @@
     .titanium-diamond-frame {
       position: absolute;
       inset: 7px;
-      border-radius: 10px;
+      border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.22);
       pointer-events: none;
@@ -4920,7 +5096,7 @@
     .real-net-row {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
     .real-net-tier-stack {
       display: inline-flex;
@@ -4930,56 +5106,31 @@
       color: rgba(255, 255, 255, 0.82);
     }
     .real-net-tier-stack span:first-child {
-      font-size: 8.5px;
+      font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.01em;
     }
     .real-net-tier-stack span:last-child {
-      font-size: 8px;
+      font-size: 8.5px;
       font-weight: 400;
       opacity: 0.85;
     }
     .real-net-sub {
-      font-size: 8px;
+      font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.03em;
-      margin-top: 1px;
+      margin-top: 3px;
       opacity: 0.92;
     }
     .real-alhabib .card-network-slot .network-img {
       filter: brightness(0);
-      height: 14px;
     }
     .real-alhabib .real-net-sub {
       color: #14161a;
     }
-    .real-mcb .card-network-slot .network-img,
-    .real-alfalah .card-network-slot .network-img {
-      height: 14px;
-    }
     .real-mcb .real-net-sub,
     .real-alfalah .real-net-sub {
       color: #ffffff;
-    }
-    .real-alfalah .card-nick-label {
-      color: #ffffff;
-      opacity: 0.94;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.48);
-    }
-    .real-alfalah .card-num {
-      color: #14161a;
-      text-shadow:
-        0 0 7px rgba(255, 255, 255, 0.86),
-        0 1px 0 rgba(255, 255, 255, 0.96);
-    }
-    .real-alfalah .card-eye-btn {
-      background: rgba(255, 255, 255, 0.90);
-      border-color: rgba(255, 255, 255, 0.96);
-      color: #14161a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-    }
-    .real-alfalah .card-eye-btn:hover {
-      background: #ffffff;
     }
     .real-zindigi .card-network-slot {
       position: relative;
@@ -4992,6 +5143,136 @@
       opacity: 0.88;
       margin-left: 6px;
       text-transform: lowercase;
+    }
+    /* Real Easypaisa Digital Bank Apple-Wallet Mint Ripple Edition */
+    .card-face.real-easypaisa,
+    .pouch-mini-card.pouch-full-front.real-easypaisa {
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+    .card-face.real-easypaisa .titanium-sheen,
+    .pouch-mini-card.pouch-full-front.real-easypaisa .titanium-sheen {
+      opacity: 0.36;
+    }
+    .card-face.real-easypaisa .card-nick-label,
+    .pouch-mini-card.pouch-full-front.real-easypaisa .card-nick-label {
+      color: rgba(18, 30, 23, 0.78);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .card-face.real-easypaisa .card-num,
+    .pouch-mini-card.pouch-full-front.real-easypaisa .card-num {
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(18, 46, 30, 0.36);
+    }
+    .card-face.real-easypaisa .card-holder,
+    .pouch-mini-card.pouch-full-front.real-easypaisa .card-holder {
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 1px 3px rgba(18, 46, 30, 0.32);
+    }
+    .card-face.real-easypaisa .card-copy-icon-btn {
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .card-face.real-easypaisa .card-eye-btn {
+      background-color: rgba(24, 52, 36, 0.24);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(14, 38, 24, 0.18);
+    }
+    .card-face.real-easypaisa .card-eye-btn:hover {
+      background-color: rgba(24, 52, 36, 0.36);
+    }
+    .card-face.real-easypaisa .card-network-slot .network-img,
+    .pouch-mini-card.pouch-full-front.real-easypaisa .card-network-slot .network-img {
+      filter: drop-shadow(0 1px 3px rgba(16, 44, 28, 0.25));
+    }
+    .card-face.real-easypaisa .real-net-sub,
+    .pouch-mini-card.pouch-full-front.real-easypaisa .real-net-sub {
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-top: 3px;
+      opacity: 0.96;
+      text-shadow: 0 1px 3px rgba(16, 44, 28, 0.25);
+    }
+    /* Real JazzCash Extracted & Upscaled Plate + Titanium Overlay */
+    .card-face.real-jazzcash {
+      padding: 0;
+    }
+    .jazzcash-plate-wrap {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .jazzcash-plate-img {
+      position: absolute;
+      top: -1.8%;
+      left: -1.4%;
+      width: 102.8%;
+      height: 103.6%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+    }
+    .card-face.real-jazzcash .titanium-surface,
+    .pouch-mini-card.real-jazzcash .titanium-surface {
+      z-index: 2;
+    }
+    .card-face.real-jazzcash .titanium-brushed,
+    .pouch-mini-card.real-jazzcash .titanium-brushed {
+      opacity: 0.22;
+    }
+    .card-face.real-jazzcash .titanium-grain,
+    .pouch-mini-card.real-jazzcash .titanium-grain {
+      opacity: 0.26;
+    }
+    .card-face.real-jazzcash .titanium-sheen,
+    .pouch-mini-card.real-jazzcash .titanium-sheen {
+      opacity: 0.34;
+      mix-blend-mode: screen;
+    }
+    .jazzcash-front-shell {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+    }
+    .jazzcash-nick-pos {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      text-align: right;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .jazzcash-eye-pos {
+      position: absolute;
+      right: 20px;
+      top: 40.5%;
+      z-index: 6;
+    }
+    .jazzcash-bottom-left {
+      position: absolute;
+      left: 22px;
+      right: 27%;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      min-width: 0;
+    }
+    .card-face.real-jazzcash .card-num,
+    .pouch-mini-card.real-jazzcash .card-num {
+      color: #f1f3f5;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+    .card-face.real-jazzcash .card-holder,
+    .pouch-mini-card.real-jazzcash .card-holder {
+      color: rgba(241, 243, 245, 0.86);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     }
     .card-face.real-card .titanium-sheen {
       opacity: 0.55;
@@ -5096,14 +5377,149 @@
       opacity: 0.86;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
     }
+    /* Extracted & Upscaled Real Bank Card Plates + Live Overlay Text */
+    .card-face.real-plate-card {
+      padding: 0;
+    }
+    .real-plate-wrap {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .real-plate-img {
+      position: absolute;
+      top: -1.8%;
+      left: -1.4%;
+      width: 102.8%;
+      height: 103.6%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+    }
+    .card-face.real-plate-card .titanium-surface,
+    .pouch-mini-card.real-plate-card .titanium-surface {
+      z-index: 2;
+    }
+    .card-face.real-plate-card .titanium-brushed,
+    .pouch-mini-card.real-plate-card .titanium-brushed {
+      opacity: 0.20;
+    }
+    .card-face.real-plate-card .titanium-grain,
+    .pouch-mini-card.real-plate-card .titanium-grain {
+      opacity: 0.22;
+    }
+    .card-face.real-plate-card .titanium-sheen,
+    .pouch-mini-card.real-plate-card .titanium-sheen {
+      opacity: 0.34;
+      mix-blend-mode: screen;
+    }
+    .real-plate-shell {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+    }
+    .real-plate-nick {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      text-align: right;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+    .real-plate-eye {
+      position: absolute;
+      right: 18px;
+      top: 41%;
+      z-index: 6;
+    }
+    .real-plate-overlay-meta {
+      position: absolute;
+      left: 20px;
+      right: 29%;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      min-width: 0;
+    }
+    .card-face.real-plate-card .card-num,
+    .pouch-mini-card.real-plate-card .card-num {
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+    }
+    .card-face.real-plate-card .card-holder,
+    .pouch-mini-card.real-plate-card .card-holder {
+      color: rgba(255, 255, 255, 0.90);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.68);
+    }
+    .real-plate-card.real-meezan .real-plate-eye { right: 18px; top: 44%; }
+    .real-plate-card.real-meezan .real-plate-overlay-meta { left: 8.5%; right: 31%; bottom: 16px; }
+    .real-plate-card.real-alfalah .real-plate-eye { right: 18px; top: 53%; }
+    .real-plate-card.real-alfalah .real-plate-overlay-meta { left: 20px; right: 34%; bottom: 16px; }
+    .real-plate-card.real-mcb .real-plate-nick { top: 38px; right: 18px; }
+    .real-plate-card.real-mcb .real-plate-eye { right: 18px; top: 53%; }
+    .real-plate-card.real-mcb .real-plate-overlay-meta { left: 20px; right: 29%; bottom: 16px; }
+    .real-plate-card.real-hbl .real-plate-nick { top: 34px; right: 18px; }
+    .real-plate-card.real-hbl .real-plate-eye { right: 18px; top: 43%; }
+    .real-plate-card.real-hbl .real-plate-overlay-meta { left: 20px; right: 29%; bottom: 16px; }
+    .real-plate-card.real-hbl .card-num { text-shadow: 0 1px 4px rgba(0, 48, 38, 0.62); }
+    .real-plate-card.real-hbl .card-holder { text-shadow: 0 1px 3px rgba(0, 48, 38, 0.56); }
+    /* Vertical Portrait Cards: SadaPay, NayaPay, Zindigi */
+    .real-plate-card.real-sadapay .real-plate-nick {
+      top: 16px; left: 18px; right: auto; text-align: left;
+      text-shadow: 0 1px 3px rgba(2, 74, 62, 0.45);
+    }
+    .real-plate-card.real-sadapay .real-plate-eye { right: 16px; top: 31%; }
+    .real-plate-card.real-sadapay .real-plate-overlay-meta { left: 18px; right: 18px; bottom: 25%; gap: 6px; }
+    .real-plate-card.real-sadapay .card-num,
+    .real-plate-card.real-nayapay .card-num,
+    .real-plate-card.real-zindigi .card-num { font-size: clamp(13px, 3.8vw, 16px); }
+    .real-plate-card.real-sadapay .card-num { text-shadow: 0 1px 4px rgba(2, 74, 62, 0.44); }
+    .real-plate-card.real-sadapay .card-holder { text-shadow: 0 1px 3px rgba(2, 74, 62, 0.40); }
+    .real-plate-card.real-nayapay .real-plate-nick {
+      top: 16px; left: 18px; right: auto; text-align: left;
+      text-shadow: 0 1px 3px rgba(120, 20, 0, 0.52);
+    }
+    .real-plate-card.real-nayapay .real-plate-eye { right: 16px; top: 55%; }
+    .real-plate-card.real-nayapay .real-plate-overlay-meta { left: 18px; right: 18px; bottom: 15.5%; gap: 6px; }
+    .real-plate-card.real-nayapay .card-num { text-shadow: 0 1px 4px rgba(120, 20, 0, 0.54); }
+    .real-plate-card.real-nayapay .card-holder { text-shadow: 0 1px 3px rgba(120, 20, 0, 0.48); }
+    .real-plate-card.real-zindigi .real-plate-nick {
+      top: 14px; right: 16px;
+      text-shadow: 0 1px 3px rgba(0, 36, 34, 0.55);
+    }
+    .real-plate-card.real-zindigi .real-plate-eye { right: 16px; top: 53%; }
+    .real-plate-card.real-zindigi .real-plate-overlay-meta { left: 18px; right: 18px; bottom: 22.5%; gap: 6px; }
+    .real-plate-card.real-zindigi .card-num { text-shadow: 0 1px 4px rgba(0, 36, 34, 0.56); }
+    .real-plate-card.real-zindigi .card-holder { text-shadow: 0 1px 3px rgba(0, 36, 34, 0.50); }
+    /* Portrait card backside responsiveness */
+    .card-slot.is-portrait .back-content { padding: 0 18px; gap: 14px; }
+    .card-slot.is-portrait .back-primary-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .card-slot.is-portrait .back-primary-actions { flex-direction: row; align-items: center; gap: 8px; }
+    .card-slot.is-portrait .back-sub-row { flex-wrap: wrap; gap: 8px; }
+    .card-slot.is-portrait .back-footer { padding: 0 18px; }
     @media (max-width: 430px) {
       .real-meezan-premium { padding: 3px 8px; }
       .real-meezan-premium-top { font-size: 7.4px; }
       .real-meezan-premium-bot { font-size: 5.8px; }
       .real-meezan-corner-tri { left: 6px; bottom: 20px; border-top-width: 5px; border-bottom-width: 5px; border-right-width: 5px; }
-      .ubl-nick-pos { top: 15px; right: 17px; }
-      .ubl-eye-pos { right: 17px; top: 39.5%; }
-      .ubl-bottom-left { left: 17px; right: 27%; bottom: 15px; gap: 5px; }
+      .ubl-nick-pos,
+      .jazzcash-nick-pos { top: 15px; right: 17px; }
+      .ubl-eye-pos,
+      .jazzcash-eye-pos { right: 17px; top: 39.5%; }
+      .ubl-bottom-left,
+      .jazzcash-bottom-left { left: 17px; right: 27%; bottom: 15px; gap: 5px; }
+      .real-plate-nick { top: 14px; right: 16px; }
+      .real-plate-overlay-meta { left: 17px; bottom: 14px; gap: 4px; }
+      .real-plate-card.real-sadapay .real-plate-overlay-meta { bottom: 25%; }
+      .real-plate-card.real-nayapay .real-plate-overlay-meta { bottom: 15.5%; }
+      .real-plate-card.real-zindigi .real-plate-overlay-meta { bottom: 22.5%; }
     }
 
     @media (max-width: 430px) {
@@ -5196,7 +5612,7 @@
     }
     .card-bottom-meta {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
       min-height: 20px;
@@ -5302,7 +5718,9 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92), 0 -0.6px 0 rgba(0, 0, 0, 0.24);
     }
 
-    .network-img { height: 18px; width: auto; object-fit: contain; display: block; }
+    .network-img { height: clamp(32px, 9.2vw, 44px); width: auto; object-fit: contain; display: block; }
+    .network-img.network-mastercard { height: clamp(42px, 12vw, 56px); }
+    .network-img.network-visa { height: clamp(26px, 7.2vw, 35px); }
     .network-pill {
       font-size: 9.5px; font-weight: 700; letter-spacing: 1px;
       padding: 3px 7px; border-radius: 5px;
@@ -5538,10 +5956,13 @@
       height: 25px;
       padding: 0 9px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(10, 12, 16, 0.46);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 3px rgba(0, 0, 0, 0.34);
-      color: rgba(255, 255, 255, 0.94);
+      border: none;
+      background-color: rgba(14, 16, 22, 0.36);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+      color: rgba(255, 255, 255, 0.95);
       font-size: 10px;
       font-weight: 600;
       line-height: 1;
@@ -5553,7 +5974,11 @@
       gap: 4px;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-apple);
+      transition: background-color 0.16s ease, transform 0.16s var(--ease-apple);
+    }
+    .card-flipper.is-flipping .card-eye-btn {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
     .card-eye-btn svg {
       width: 13px;
@@ -5567,19 +5992,17 @@
       line-height: 1;
     }
     .card-eye-btn:hover {
-      background: rgba(16, 18, 24, 0.62);
-      border-color: rgba(255, 255, 255, 0.32);
+      background-color: rgba(18, 20, 28, 0.50);
     }
     .card-eye-btn:active { transform: scale(0.95); }
     .light-card .card-eye-btn {
-      background: rgba(255, 255, 255, 0.66);
-      border-color: rgba(15, 23, 42, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(15, 23, 42, 0.1);
+      background-color: rgba(255, 255, 255, 0.50);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.18) 100%);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
       color: #14161a;
     }
     .light-card .card-eye-btn:hover {
-      background: rgba(255, 255, 255, 0.82);
-      border-color: rgba(15, 23, 42, 0.24);
+      background-color: rgba(255, 255, 255, 0.70);
     }
 
     .back-rename-form { display: flex; align-items: center; gap: 6px; width: 100%; }
@@ -5604,7 +6027,6 @@
       .emv-svg { width: 40px; height: 29px; }
       .chip-nfc-group { gap: 8px; }
       .card-holder { font-size: 10px; letter-spacing: 0.85px; }
-      .network-img { height: 16px; }
       .mag-stripe { height: 26px; }
       .back-content { padding: 0 18px; gap: 9px; }
       .back-primary-row { gap: 10px; }
@@ -5647,6 +6069,9 @@
       position: relative;
       z-index: 1;
       overflow: hidden;
+      isolation: isolate;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, backdrop-filter;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -5654,17 +6079,18 @@
       padding: 5px;
       border-radius: 999px;
       border: none;
-      background: rgba(24, 24, 28, 0.96);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.3s var(--ease-apple), background 0.24s ease;
+      background-color: var(--glass-tint);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur-heavy);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
+      transition: transform 0.3s var(--ease-apple), background-color 0.24s ease;
     }
     [data-theme="light"] .water-dock {
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+      background-color: var(--glass-tint);
+      box-shadow: var(--glass-shadow);
     }
-    .water-dock:has(.dock-btn:active) { transform: scale(0.98); }
+    .water-dock:has(.dock-btn:active) { transform: translate3d(0, 0, 0) scale(0.98); }
 
     .dock-btn {
       position: relative;
@@ -5820,10 +6246,24 @@
       flex-wrap: wrap;
       padding-top: 4px;
     }
-    .danger-pill { color: #ff6961; background: rgba(255, 69, 58, 0.16); border: none; }
-    .danger-pill:hover { background: rgba(255, 69, 58, 0.24); }
-    [data-theme="light"] .danger-pill { color: #d70015; background: rgba(255, 59, 48, 0.12); }
-    [data-theme="light"] .danger-pill:hover { background: rgba(255, 59, 48, 0.18); }
+    .danger-pill {
+      color: #ff6961;
+      background-color: rgba(255, 69, 58, 0.18);
+      background-image: linear-gradient(180deg, rgba(255, 105, 97, 0.16) 0%, rgba(255, 69, 58, 0.04) 100%);
+      border: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+    .danger-pill:hover {
+      background-color: rgba(255, 69, 58, 0.28);
+    }
+    [data-theme="light"] .danger-pill {
+      color: #d70015;
+      background-color: rgba(255, 59, 48, 0.13);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 59, 48, 0.05) 100%);
+    }
+    [data-theme="light"] .danger-pill:hover {
+      background-color: rgba(255, 59, 48, 0.20);
+    }
 
     .field { margin-bottom: 12px; text-align: left; }
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
@@ -5889,20 +6329,25 @@
 
     .toast {
       position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%;
-      transform: translateX(-50%) translateY(-90px); z-index: 120;
+      transform: translate3d(-50%, -90px, 0); z-index: 120;
+      will-change: transform, backdrop-filter;
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      color: #000;
+      background-color: var(--glass-tint-strong);
+      background-image: var(--glass-sheen);
+      backdrop-filter: var(--glass-blur-heavy);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      border: none;
+      color: #f5f5f7;
       padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
       transition: transform 0.34s var(--ease-apple);
     }
     [data-theme="light"] .toast {
-      background: rgba(29, 29, 31, 0.94);
-      color: #ffffff;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      background-color: var(--glass-tint-strong);
+      color: #1d1d1f;
+      box-shadow: var(--glass-shadow);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.show { transform: translate3d(-50%, 0, 0); }
   </style>
 </head>
 <body>
@@ -6215,7 +6660,7 @@
             <option value="hbl">HBL — Habib Bank (Mastercard)</option>
             <option value="ubl">UBL — United Bank (Mastercard)</option>
             <option value="alhabib">Bank AL Habib (Visa)</option>
-            <option value="mcb">MCB Bank (Visa)</option>
+            <option value="mcb">MCB Islamic (Visa)</option>
             <option value="alfalah">Bank Alfalah (Visa)</option>
           </optgroup>
           <optgroup label="Mobile &amp; Digital Wallets">
@@ -6673,9 +7118,10 @@
       }
 
       document.addEventListener("pointermove", e => {
-        const host = e.target.closest(".water-pill, .water-dock, .top-pill-bar");
+        const host = e.target.closest(".water-pill, .water-dock, .top-pill-bar, .auth-tabs, .settings-segmented, .v-scroll-arrow, #lockActionMenu, .settings-close-btn");
         if (!host) return;
         const r = host.getBoundingClientRect();
+        if (!r.width || !r.height) return;
         host.style.setProperty("--bx", `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
         host.style.setProperty("--by", `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
       }, { passive: true });
@@ -6718,33 +7164,38 @@
 
     const BANKS = {
       meezan: {
-        name: "Meezan Bank", realTheme: "meezan", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#171719",
+        name: "Meezan Bank", realTheme: "meezan", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#1c1c1e",
         bg: "linear-gradient(135deg, #3c3c3e 0%, #2c2c2e 56%, #1f1f21 100%)",
+        plateUrl: "/assets/plates/meezan.jpg",
         logoUrl: "/assets/logos/meezan.png"
       },
       jazzcash: {
-        name: "JazzCash", realTheme: "jazzcash", network: "mastercard", chipTone: "gold", light: false, bareLogo: true, edge: "#050507",
-        bg: "linear-gradient(135deg, #16171b 0%, #0b0c0e 56%, #050507 100%)",
+        name: "JazzCash", realTheme: "jazzcash", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#090a0d",
+        bg: "linear-gradient(155deg, #1b1c21 0%, #0d0e11 52%, #060709 100%)",
+        plateUrl: "/src/assets/images/jazzcash_card_plate_1797329348650.jpg",
         logoUrl: "/assets/logos/jazzcash.png"
       },
       easypaisa: {
-        name: "easypaisa", realTheme: "easypaisa", network: "visa_light", chipTone: "silver", light: false, bareLogo: true, edge: "#030304",
-        bg: "linear-gradient(145deg, #101214 0%, #050607 58%, #020203 100%)",
+        name: "easypaisa", realTheme: "easypaisa", network: "visa_light", subNetwork: "Platinum", chipTone: "silver", light: true, bareLogo: true, edge: "#95b7a1",
+        bg: "linear-gradient(148deg, #e4f2e8 0%, #c9e2d1 40%, #a5cbb2 74%, #7da58c 100%)",
         logoUrl: "/assets/logos/easypaisa.png"
       },
       sadapay: {
-        name: "SadaPay", realTheme: "sadapay", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#046d59",
+        name: "SadaPay", realTheme: "sadapay", portrait: true, network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#046d59",
         bg: "linear-gradient(145deg, #13d4b2 0%, #0ab596 55%, #05937a 100%)",
+        plateUrl: "/assets/plates/sadapay.jpg",
         logoUrl: "/assets/logos/sadapay.png"
       },
       nayapay: {
-        name: "NayaPay", realTheme: "nayapay", network: "visa_light", chipTone: "silver", light: false, bareLogo: true, edge: "#961e00",
+        name: "NayaPay", realTheme: "nayapay", portrait: true, network: "visa_light", chipTone: "silver", light: false, bareLogo: true, edge: "#961e00",
         bg: "linear-gradient(145deg, #ff541d 0%, #f5400c 55%, #da3003 100%)",
+        plateUrl: "/assets/plates/nayapay.jpg",
         logoUrl: "/assets/logos/nayapay.svg"
       },
       hbl: {
-        name: "HBL", realTheme: "hbl", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#00332d",
+        name: "HBL", realTheme: "hbl", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#00382e",
         bg: "linear-gradient(135deg, #007d6d 0%, #006659 56%, #004e44 100%)",
+        plateUrl: "/assets/plates/hbl.jpg",
         logoUrl: "/assets/logos/hbl.png"
       },
       ubl: {
@@ -6754,13 +7205,15 @@
         logoUrl: "/assets/logos/ubl.png"
       },
       alfalah: {
-        name: "Bank Alfalah", realTheme: "alfalah", network: "visa_light", subNetwork: "Debit", chipTone: "gold", light: true, bareLogo: true, edge: "#9da4b0",
-        bg: "linear-gradient(145deg, #f3f5f8 0%, #e1e5ec 52%, #ced4de 100%)",
+        name: "Bank Alfalah", realTheme: "alfalah", network: "visa_light", subNetwork: "Debit", chipTone: "gold", light: false, bareLogo: true, edge: "#111216",
+        bg: "linear-gradient(145deg, #242528 0%, #121316 54%, #090a0c 100%)",
+        plateUrl: "/assets/plates/alfalah.jpg",
         logoUrl: "/assets/logos/alfalah.png"
       },
       mcb: {
-        name: "MCB Bank", realTheme: "mcb", network: "visa_light", subNetwork: "Debit", chipTone: "silver", light: false, bareLogo: true, edge: "#003f46",
-        bg: "linear-gradient(135deg, #00929b 0%, #007680 54%, #005860 100%)",
+        name: "MCB Islamic", realTheme: "mcb", network: "visa_light", subNetwork: "Debit", chipTone: "silver", light: false, bareLogo: true, edge: "#121516",
+        bg: "linear-gradient(145deg, #252b2d 0%, #141819 55%, #0c0f10 100%)",
+        plateUrl: "/assets/plates/mcb.jpg",
         logoUrl: "/assets/logos/mcb.svg"
       },
       alhabib: {
@@ -6769,8 +7222,9 @@
         logoUrl: "/assets/logos/alhabib.svg"
       },
       zindigi: {
-        name: "Zindigi", realTheme: "zindigi", network: "mastercard", chipTone: "gold", light: false, bareLogo: true, edge: "#023836",
+        name: "Zindigi", realTheme: "zindigi", portrait: true, network: "mastercard", chipTone: "gold", light: false, bareLogo: true, edge: "#023836",
         bg: "linear-gradient(150deg, #11a59f 0%, #08827e 54%, #035c59 100%)",
+        plateUrl: "/assets/plates/zindigi.jpg",
         logoUrl: "/assets/logos/zindigi.webp"
       },
       raast: {
@@ -7000,9 +7454,9 @@
     }
 
     const NETWORK_HTML = {
-      visa_light: `<img class="network-img" decoding="async" src="/assets/logos/net_visa_light.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;&quot;>VISA</span>'">`,
-      visa_dark: `<img class="network-img" decoding="async" src="/assets/logos/net_visa_dark.svg" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:16px;color:#1434CB;&quot;>VISA</span>'">`,
-      mastercard: `<img class="network-img" decoding="async" style="height:23px;" src="/assets/logos/net_mastercard.svg" alt="Mastercard" onerror="this.outerHTML='<span style=&quot;font-weight:700;font-size:13px;&quot;>Mastercard</span>'">`,
+      visa_light: `<img class="network-img network-visa" decoding="async" src="/assets/logos/net_visa_light.png" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:26px;line-height:1;&quot;>VISA</span>'">`,
+      visa_dark: `<img class="network-img network-visa" decoding="async" src="/assets/logos/net_visa_dark.svg" alt="VISA" onerror="this.outerHTML='<span style=&quot;font-weight:900;font-style:italic;font-size:26px;line-height:1;color:#1434CB;&quot;>VISA</span>'">`,
+      mastercard: `<img class="network-img network-mastercard" decoding="async" src="/assets/logos/net_mastercard.svg" alt="Mastercard" onerror="this.outerHTML='<span style=&quot;font-weight:700;font-size:15px;&quot;>Mastercard</span>'">`,
       amex: `<span class="network-pill" style="letter-spacing:0.8px;">AMEX</span>`,
       wallet: `<span class="network-pill">WALLET</span>`
     };
@@ -13055,8 +13509,8 @@
       const gold = isLight ? "#4d3808" : "#ebd190";
       return `
         <svg class="royal-border-svg" viewBox="0 0 376 239" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="8" y="8" width="360" height="223" rx="10" fill="none" stroke="${gold}" stroke-width="1" opacity="0.52"/>
-          <rect x="13" y="13" width="350" height="213" rx="7" fill="none" stroke="${gold}" stroke-width="0.6" opacity="0.34"/>
+          <rect x="8" y="8" width="360" height="223" rx="6" fill="none" stroke="${gold}" stroke-width="1" opacity="0.52"/>
+          <rect x="13" y="13" width="350" height="213" rx="4" fill="none" stroke="${gold}" stroke-width="0.6" opacity="0.34"/>
           <path d="M16 8V16H8M360 8V16H368M16 231V223H8M360 231V223H368" fill="none" stroke="${gold}" stroke-width="1.35" opacity="0.8"/>
         </svg>`;
     }
@@ -13140,23 +13594,22 @@
       }
       if (t === "jazzcash") {
         return `
-          <span class="real-logo">
-            <svg width="102" height="30" viewBox="0 0 144 42" fill="none" aria-hidden="true" style="transform:rotate(-7deg);transform-origin:left center;">
-              <circle cx="22" cy="22" r="14.5" fill="#c8102e"/>
-              <circle cx="22" cy="22" r="12" fill="none" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="1.4 2.6" opacity="0.65"/>
-              <text x="5" y="29" fill="#090a0c" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="900" font-style="italic" letter-spacing="-0.6">JazzCash</text>
-              <text x="4" y="27.5" fill="#ffc800" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="900" font-style="italic" letter-spacing="-0.6">JazzCash</text>
+          <span class="real-logo" style="gap:7px;">
+            <svg width="28" height="25" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+              <path d="M16.5 6.5C21.2 2.2 28.8 2.2 33.8 6.4C35.0 7.4 34.4 8.6 33.1 9.0C27.8 10.8 25.0 14.3 25.0 18.0C25.0 21.7 27.8 25.2 33.1 27.0C34.4 27.4 35.0 28.6 33.8 29.6C28.8 33.8 21.2 33.8 16.5 29.5C19.8 26.2 21.4 22.3 21.4 18.0C21.4 13.7 19.8 9.8 16.5 6.5Z" fill="#e61e26"/>
+              <path d="M12.2 4.6C12.2 2.9 13.7 2.4 15.1 3.3C19.5 6.2 22.0 11.4 22.0 17.4C22.0 25.0 15.8 31.0 6.8 31.0C5.0 31.0 4.3 29.3 5.6 28.2C9.6 24.8 12.2 20.6 12.2 14.8Z" fill="#ffc700"/>
             </svg>
+            <span style="font-size:15.5px;font-weight:700;color:#ffffff;letter-spacing:-0.025em;line-height:1;">JazzCash</span>
           </span>`;
       }
       if (t === "easypaisa") {
         return `
-          <span class="real-logo">
+          <span class="real-logo" style="gap:6px;">
             <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M24.2 14.5C24.2 9.4 20.5 6 15.8 6C10.9 6 7.4 9.7 7.4 14.8C7.4 16.5 7.9 18 8.6 19.2L24 16.5C24.1 15.9 24.2 15.2 24.2 14.5ZM12.3 14.2C12.7 11.7 14 10.3 16 10.3C18.1 10.3 19.3 11.6 19.4 13.7L12.3 14.2Z" fill="#ffffff"/>
-              <path d="M8.5 20.2C10.1 23.6 13.4 25.4 17.5 25.2C20.5 25 22.8 23.8 24.1 22.1L20.8 19.5C19.8 20.6 18.6 21.3 16.8 21.4C14.7 21.5 13 20.5 12.2 19L8.5 20.2Z" fill="#18b853"/>
+              <path d="M24.2 14.3C24.2 9.3 20.5 6 15.8 6C10.9 6 7.4 9.7 7.4 14.7C7.4 16.4 7.9 17.9 8.6 19.1L24 16.4C24.1 15.8 24.2 15.1 24.2 14.3ZM12.3 14C12.7 11.6 14 10.2 16 10.2C18.1 10.2 19.3 11.5 19.4 13.6L12.3 14Z" fill="#151917"/>
+              <path d="M8.5 20.2C10.1 23.6 13.4 25.4 17.5 25.2C20.5 25 22.8 23.8 24.1 22.1L20.8 19.5C19.8 20.6 18.6 21.3 16.8 21.4C14.7 21.5 13 20.5 12.2 19L8.5 20.2Z" fill="#00c864"/>
             </svg>
-            <span style="display:inline-flex;flex-direction:column;font-size:10px;font-weight:700;color:#ffffff;line-height:1.05;letter-spacing:0.01em;">
+            <span style="display:inline-flex;flex-direction:column;font-size:10.5px;font-weight:600;color:#151917;line-height:0.96;letter-spacing:-0.015em;">
               <span>digital</span>
               <span>bank</span>
             </span>
@@ -13294,21 +13747,140 @@
           </div>`;
       }
       if (theme === "jazzcash") {
+        const gBg = `jcBg_${uid}`;
+        const gBeam1 = `jcBm1_${uid}`;
+        const gBeam2 = `jcBm2_${uid}`;
+        const patDot = `jcDot_${uid}`;
         return `
           <div class="real-card-art">
-            <div class="real-carbon-mesh"></div>
             <svg class="real-art-svg" viewBox="0 0 376 239" preserveAspectRatio="${par}" aria-hidden="true">
-              <polygon points="82,-10 154,-10 355,249 282,249" fill="rgba(255,255,255,0.06)"/>
-              <polygon points="168,-10 212,-10 388,218 388,249 366,249" fill="rgba(255,255,255,0.05)"/>
-              <polygon points="36,-10 68,-10 264,249 230,249" fill="rgba(255,255,255,0.035)"/>
+              <defs>
+                <linearGradient id="${gBg}" x1="0" y1="0" x2="376" y2="239" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#191a1f"/>
+                  <stop offset="48%" stop-color="#0d0e11"/>
+                  <stop offset="100%" stop-color="#060709"/>
+                </linearGradient>
+                <linearGradient id="${gBeam1}" x1="40" y1="0" x2="300" y2="239" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.095"/>
+                  <stop offset="58%" stop-color="#ffffff" stop-opacity="0.045"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+                </linearGradient>
+                <linearGradient id="${gBeam2}" x1="140" y1="0" x2="376" y2="239" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.125"/>
+                  <stop offset="62%" stop-color="#ffffff" stop-opacity="0.06"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.015"/>
+                </linearGradient>
+                <pattern id="${patDot}" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r="0.72" fill="rgba(255,255,255,0.10)"/>
+                  <circle cx="3" cy="3" r="0.72" fill="rgba(255,255,255,0.08)"/>
+                </pattern>
+              </defs>
+              <rect width="376" height="239" fill="url(#${gBg})"/>
+              <polygon points="-10,-10 56,-10 218,249 148,249" fill="url(#${gBeam1})" opacity="0.65"/>
+              <polygon points="56,-10 112,-10 338,249 266,249" fill="url(#${gBeam1})"/>
+              <polygon points="122,-10 176,-10 388,218 388,249 354,249" fill="url(#${gBeam2})"/>
+              <polygon points="196,-10 246,-10 390,148 390,196" fill="url(#${gBeam1})" opacity="0.82"/>
+              <polygon points="274,-10 334,-10 390,54 390,112" fill="url(#${gBeam1})" opacity="0.58"/>
+              <polygon points="48,-10 118,-10 132,76 74,116" fill="rgba(255,255,255,0.04)"/>
+              <rect width="376" height="239" fill="url(#${patDot})"/>
             </svg>
           </div>`;
       }
       if (theme === "easypaisa") {
+        const gSurf = `epSurf_${uid}`;
+        const gGlow = `epGlow_${uid}`;
+        const gBot = `epBot_${uid}`;
+        const gCrest = `epCrest_${uid}`;
+        const gTrough = `epTrough_${uid}`;
+        const gEmboss = `epEmboss_${uid}`;
+        const gEmbossArc = `epEmbossArc_${uid}`;
+        const maskId = `epFade_${uid}`;
+        const cx = 188;
+        const cy = 112;
+        const rings = [
+          { r: 28, w: 6.5, op: 0.72 },
+          { r: 41, w: 7.5, op: 0.68 },
+          { r: 56, w: 8.5, op: 0.62 },
+          { r: 72, w: 9.0, op: 0.56 },
+          { r: 89, w: 9.5, op: 0.48 },
+          { r: 107, w: 9.5, op: 0.38 },
+          { r: 126, w: 9.0, op: 0.28 },
+          { r: 146, w: 8.5, op: 0.18 }
+        ];
         return `
           <div class="real-card-art">
             <svg class="real-art-svg" viewBox="0 0 376 239" preserveAspectRatio="${par}" aria-hidden="true">
-              <path d="M306 0L326 14L376 34M326 14L148 164L0 164M148 164L218 239" fill="none" stroke="#18b853" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+              <defs>
+                <linearGradient id="${gSurf}" x1="0" y1="0" x2="376" y2="239" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e5f3e9"/>
+                  <stop offset="42%" stop-color="#c9e2d1"/>
+                  <stop offset="76%" stop-color="#a6ccb3"/>
+                  <stop offset="100%" stop-color="#7fa88f"/>
+                </linearGradient>
+                <radialGradient id="${gGlow}" cx="36%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#f2faf4" stop-opacity="0.72"/>
+                  <stop offset="55%" stop-color="#cde4d4" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#7fa88f" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="${gBot}" x1="188" y1="145" x2="188" y2="239" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6b967c" stop-opacity="0"/>
+                  <stop offset="68%" stop-color="#5d8a6f" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#4e7a60" stop-opacity="0.46"/>
+                </linearGradient>
+                <linearGradient id="${gCrest}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+                  <stop offset="46%" stop-color="#f2faf4" stop-opacity="0.26"/>
+                  <stop offset="72%" stop-color="#5d846c" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#3c624b" stop-opacity="0.42"/>
+                </linearGradient>
+                <linearGradient id="${gTrough}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3f654e" stop-opacity="0.34"/>
+                  <stop offset="48%" stop-color="#6b947b" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.54"/>
+                </linearGradient>
+                <linearGradient id="${gEmboss}" x1="168" y1="90" x2="210" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f4fbf6"/>
+                  <stop offset="48%" stop-color="#c3ded0"/>
+                  <stop offset="100%" stop-color="#8bb59c"/>
+                </linearGradient>
+                <linearGradient id="${gEmbossArc}" x1="170" y1="115" x2="208" y2="138" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e5f4ea"/>
+                  <stop offset="55%" stop-color="#a7ceb6"/>
+                  <stop offset="100%" stop-color="#7aa48b"/>
+                </linearGradient>
+                <radialGradient id="${maskId}" cx="50%" cy="47%" r="52%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                  <stop offset="68%" stop-color="#ffffff" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+                <mask id="${maskId}_m">
+                  <rect width="376" height="239" fill="url(#${maskId})"/>
+                </mask>
+              </defs>
+              <rect width="376" height="239" fill="url(#${gSurf})"/>
+              <rect width="376" height="239" fill="url(#${gGlow})"/>
+              <g mask="url(#${maskId}_m)" fill="none">
+                <circle cx="${cx}" cy="${cy}" r="18" fill="rgba(244,251,246,0.22)"/>
+                ${rings.map(rg => `
+                  <circle cx="${cx + 1.4}" cy="${cy + 1.8}" r="${rg.r}" stroke="url(#${gTrough})" stroke-width="${rg.w}" opacity="${rg.op}"/>
+                  <circle cx="${cx - 1.2}" cy="${cy - 1.4}" r="${rg.r}" stroke="url(#${gCrest})" stroke-width="${(rg.w * 0.56).toFixed(2)}" opacity="${Math.min(1, rg.op + 0.14).toFixed(2)}"/>
+                  <circle cx="${cx}" cy="${cy}" r="${rg.r - 1.2}" stroke="rgba(255,255,255,0.24)" stroke-width="1.15" opacity="${(rg.op * 0.85).toFixed(2)}"/>
+                `).join("")}
+              </g>
+              <rect width="376" height="239" fill="url(#${gBot})"/>
+              <!-- Molded 3D Central Easypaisa Emblem -->
+              <g transform="translate(156, 80) scale(2.0)">
+                <g transform="translate(1.1, 1.4)" opacity="0.34">
+                  <path d="M24.2 14.3C24.2 9.3 20.5 6 15.8 6C10.9 6 7.4 9.7 7.4 14.7C7.4 16.4 7.9 17.9 8.6 19.1L24 16.4C24.1 15.8 24.2 15.1 24.2 14.3ZM12.3 14C12.7 11.6 14 10.2 16 10.2C18.1 10.2 19.3 11.5 19.4 13.6L12.3 14Z" fill="#325540"/>
+                  <path d="M8.5 20.2C10.1 23.6 13.4 25.4 17.5 25.2C20.5 25 22.8 23.8 24.1 22.1L20.8 19.5C19.8 20.6 18.6 21.3 16.8 21.4C14.7 21.5 13 20.5 12.2 19L8.5 20.2Z" fill="#325540"/>
+                </g>
+                <g transform="translate(-0.7, -0.8)" opacity="0.72">
+                  <path d="M24.2 14.3C24.2 9.3 20.5 6 15.8 6C10.9 6 7.4 9.7 7.4 14.7C7.4 16.4 7.9 17.9 8.6 19.1L24 16.4C24.1 15.8 24.2 15.1 24.2 14.3ZM12.3 14C12.7 11.6 14 10.2 16 10.2C18.1 10.2 19.3 11.5 19.4 13.6L12.3 14Z" fill="#ffffff"/>
+                  <path d="M8.5 20.2C10.1 23.6 13.4 25.4 17.5 25.2C20.5 25 22.8 23.8 24.1 22.1L20.8 19.5C19.8 20.6 18.6 21.3 16.8 21.4C14.7 21.5 13 20.5 12.2 19L8.5 20.2Z" fill="#ffffff"/>
+                </g>
+                <path d="M24.2 14.3C24.2 9.3 20.5 6 15.8 6C10.9 6 7.4 9.7 7.4 14.7C7.4 16.4 7.9 17.9 8.6 19.1L24 16.4C24.1 15.8 24.2 15.1 24.2 14.3ZM12.3 14C12.7 11.6 14 10.2 16 10.2C18.1 10.2 19.3 11.5 19.4 13.6L12.3 14Z" fill="url(#${gEmboss})" stroke="rgba(255,255,255,0.42)" stroke-width="0.35"/>
+                <path d="M8.5 20.2C10.1 23.6 13.4 25.4 17.5 25.2C20.5 25 22.8 23.8 24.1 22.1L20.8 19.5C19.8 20.6 18.6 21.3 16.8 21.4C14.7 21.5 13 20.5 12.2 19L8.5 20.2Z" fill="url(#${gEmbossArc})" stroke="rgba(255,255,255,0.36)" stroke-width="0.35"/>
+              </g>
             </svg>
           </div>`;
       }
@@ -13545,6 +14117,54 @@
         `;
       }
 
+      if (b.realTheme === "jazzcash") {
+        const customNick = c.nick && c.nick !== b.name ? c.nick : "";
+        return `
+          <div class="jazzcash-plate-wrap">
+            <img class="jazzcash-plate-img" src="${b.plateUrl}" alt="JazzCash" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          ${titaniumOverlayHTML()}
+          <div class="jazzcash-front-shell">
+            ${customNick ? `<span class="card-nick-label jazzcash-nick-pos">${esc(customNick)}</span>` : ""}
+            ${eyeBtn ? `<div class="jazzcash-eye-pos">${eyeBtn}</div>` : ""}
+            <div class="jazzcash-bottom-left">
+              <div class="card-num-inline">
+                <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
+                ${copyNumBtn}
+              </div>
+              <div class="card-holder card-holder-row">
+                <span class="card-holder-name">${esc(c.holder)}</span>
+                <span class="card-exp-group">&bull; ${esc(c.exp)}${copyExpBtn}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.realTheme && b.plateUrl) {
+        const customNick = c.nick && c.nick !== b.name ? c.nick : "";
+        return `
+          <div class="real-plate-wrap">
+            <img class="real-plate-img" src="${b.plateUrl}" alt="${esc(b.name)}" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+          ${titaniumOverlayHTML()}
+          <div class="real-plate-shell">
+            ${customNick ? `<span class="card-nick-label real-plate-nick">${esc(customNick)}</span>` : ""}
+            ${eyeBtn ? `<div class="real-plate-eye">${eyeBtn}</div>` : ""}
+            <div class="real-plate-overlay-meta">
+              <div class="card-num-inline">
+                <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
+                ${copyNumBtn}
+              </div>
+              <div class="card-holder card-holder-row">
+                <span class="card-holder-name">${esc(c.holder)}</span>
+                <span class="card-exp-group">&bull; ${esc(c.exp)}${copyExpBtn}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       if (b.realTheme) {
         const t = b.realTheme;
         const customNick = c.nick && c.nick !== b.name ? c.nick : "";
@@ -13580,15 +14200,15 @@
             ${topRightLabel ? `<span class="card-nick-label">${esc(topRightLabel)}</span>` : ""}
           </div>
           <div class="card-layer card-mid">
+            ${(t === "easypaisa" || t === "jazzcash") ? "" : `
             <div class="chip-nfc-group">
               <div class="real-chip-wrap">
-                ${t === "easypaisa" ? `<span class="real-chip-up-caret" aria-hidden="true"></span>` : ""}
                 ${hasSideCaret ? `<span class="real-chip-caret" style="color:${caretColor};" aria-hidden="true"></span>` : ""}
                 ${lightGoldChipSVG(svgUid, b.chipTone || "silver")}
               </div>
               ${splitMid ? "" : nfcSVG}
             </div>
-            ${splitMid ? nfcSVG : meezanBadge}
+            ${splitMid ? nfcSVG : meezanBadge}`}
           </div>
           <div class="card-layer card-bottom">
             <div class="card-num-row">
@@ -13734,8 +14354,8 @@
       cachedTopOffset = topBarH + 10;
       if (cardOrientation === "horizontal") {
         const w = stackScroll.clientWidth;
-        const cardW = stackTrack.firstElementChild?.offsetWidth || 376;
-        const sidePad = Math.max(12, Math.round(w / 2 - cardW / 2));
+        const cardW = stackTrack.firstElementChild?.offsetWidth || 500;
+        const sidePad = Math.max(6, Math.round(w / 2 - cardW / 2));
         stackTrack.style.paddingLeft = sidePad + "px";
         stackTrack.style.paddingRight = sidePad + "px";
         stackTrack.style.paddingTop = "0px";
@@ -13744,8 +14364,8 @@
         return;
       }
       const topOffset = cachedTopOffset;
-      stackTrack.style.paddingLeft = "14px";
-      stackTrack.style.paddingRight = "14px";
+      stackTrack.style.paddingLeft = "6px";
+      stackTrack.style.paddingRight = "6px";
       stackTrack.style.paddingTop = topOffset + "px";
       stackTrack.style.paddingBottom = "36px";
       stackScroll.style.scrollPaddingTop = topOffset + "px";
@@ -13755,7 +14375,7 @@
       const isHoriz = cardOrientation === "horizontal";
       const topBarH = document.querySelector(".top-bar")?.offsetHeight || 74;
       cachedTopOffset = topBarH + 10;
-      cachedCardH = stackTrack.firstElementChild?.offsetHeight || 220;
+      cachedCardH = stackTrack.firstElementChild?.offsetHeight || 335;
       cachedClientW = stackScroll.clientWidth;
       cachedMaxScroll = isHoriz
         ? Math.max(0, stackScroll.scrollWidth - cachedClientW)
@@ -13765,7 +14385,7 @@
       );
       cachedStride = slotCenters.length > 1
         ? Math.max(160, Math.abs(slotCenters[1] - slotCenters[0]))
-        : (isHoriz ? 400 : 260);
+        : (isHoriz ? 520 : 353);
     }
 
     function setFlipRestState(flipper, faceFront, faceBack, isBack) {
@@ -13889,6 +14509,10 @@
       const maxShrink = appHideWallet ? 0 : Math.min(0.036, (m - 1) * 0.007);
       track.classList.remove("dense-stack");
 
+      const pouchBtn = document.getElementById("blueWalletPouchBtn");
+      const topBrand = visible.length > 0 ? resolveCardBrand(visible[0].key) : null;
+      pouchBtn?.classList.toggle("has-portrait-top", Boolean(appHideWallet && topBrand?.portrait));
+
       track.innerHTML = visible.map((c, idx) => {
         const b = resolveCardBrand(c.key);
         const z = m - idx;
@@ -13896,7 +14520,11 @@
         const liftPx = (t * maxLift).toFixed(2);
         const scaleVal = (1 - t * maxShrink).toFixed(4);
         const boostK = (idx * 0.28).toFixed(3);
-        const styleClass = (b.cardStyle ? ` card-style-${b.cardStyle}` : "") + (b.realTheme ? ` real-card real-${b.realTheme}` : "");
+        const hasPlate = Boolean(b.realTheme && b.plateUrl && b.realTheme !== "ubl" && b.realTheme !== "jazzcash");
+        const styleClass = (b.cardStyle ? ` card-style-${b.cardStyle}` : "")
+          + (b.realTheme ? ` real-card real-${b.realTheme}` : "")
+          + (hasPlate ? " real-plate-card" : "")
+          + (b.portrait ? " is-portrait" : "");
         if (appHideWallet && idx === 0) {
           return `
             <div
@@ -13956,6 +14584,27 @@
               <div class="pouch-mini-top">
                 <span aria-hidden="true"></span>
                 <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (b.realTheme && b.plateUrl) {
+          const leftNick = b.portrait && b.realTheme !== "zindigi";
+          return `
+            <div
+              class="pouch-mini-card${b.light ? " light-card" : ""}${styleClass}"
+              data-lift="${liftPx}"
+              data-scale="${scaleVal}"
+              style="--card-lift:${liftPx}px; --card-scale:${scaleVal}; --card-boost-k:${boostK}; --metal-bg:${b.bg}; z-index:${z};"
+            >
+              <div class="real-plate-wrap">
+                <img class="pouch-real-plate-img${b.portrait ? " is-portrait-peek" : ""}" src="${b.plateUrl}" alt="${esc(b.name)}" decoding="async" referrerpolicy="no-referrer" />
+              </div>
+              ${titaniumOverlayHTML()}
+              <div class="pouch-mini-top">
+                ${leftNick
+                  ? `<span class="pouch-mini-nick">${esc(c.nick || b.name)}</span><span aria-hidden="true"></span>`
+                  : `<span aria-hidden="true"></span><span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>`}
               </div>
             </div>
           `;
@@ -14032,7 +14681,9 @@
         const isFlipped = flippedIds.has(c.id);
 
         const slot = document.createElement("div");
-        slot.className = "card-slot" + (focusedCardId === c.id ? " is-focused" : "");
+        slot.className = "card-slot"
+          + (b.portrait ? " is-portrait" : "")
+          + (focusedCardId === c.id ? " is-focused" : "");
         slot.dataset.cardId = c.id;
         slot.style.setProperty("--slot-z", String(idx + 1));
 
@@ -14056,7 +14707,8 @@
         edgeRight.className = "card-edge-right";
 
         const styleClass = b.cardStyle ? ` card-style-${b.cardStyle}` : "";
-        const realClass = b.realTheme ? ` real-card real-${b.realTheme}` : "";
+        const hasPlate = Boolean(b.realTheme && b.plateUrl && b.realTheme !== "ubl" && b.realTheme !== "jazzcash");
+        const realClass = (b.realTheme ? ` real-card real-${b.realTheme}` : "") + (hasPlate ? " real-plate-card" : "");
         const front = document.createElement("div");
         front.className = "card-face card-front" + (b.light ? " light-card" : "") + styleClass + realClass;
         front.style.setProperty("--metal-bg", b.bg);
@@ -14899,8 +15551,8 @@
     }
 
     function getFocusScale(slot) {
-      const cardW = slot?.offsetWidth || stackTrack.firstElementChild?.offsetWidth || 376;
-      const cardH = slot?.offsetHeight || stackTrack.firstElementChild?.offsetHeight || 237;
+      const cardW = slot?.offsetWidth || stackTrack.firstElementChild?.offsetWidth || 500;
+      const cardH = slot?.offsetHeight || stackTrack.firstElementChild?.offsetHeight || 335;
       const maxW = window.innerWidth >= 520
         ? Math.min(640, window.innerWidth * 0.92)
         : window.innerWidth * 0.96;
@@ -14919,14 +15571,10 @@
       const dist = (slotCenters[idx] ?? viewCenter) - viewCenter;
       const centered = Math.abs(dist) < 6;
       const norm = centered ? 0 : Math.max(-1.4, Math.min(1.4, dist / stride));
-      const absNorm = Math.abs(norm);
-      const curve = centered ? 0 : (0.5 - 0.5 * Math.cos(Math.min(1, absNorm) * Math.PI));
-      const scale = cardOrientation === "horizontal"
-        ? (1.0 - curve * 0.125)
-        : (1.0 - curve * 0.05);
+      const curve = 0;
+      const scale = 1;
       const popZ = 0;
-      const dir = centered || dist === 0 ? 0 : Math.sign(dist);
-      const pull = -dir * Math.pow(Math.min(1.2, absNorm), 1.45) * (cardOrientation === "horizontal" ? 16 : 8);
+      const pull = 0;
       const op = 1;
       return { norm, centered, curve, scale, popZ, pull, op };
     }
