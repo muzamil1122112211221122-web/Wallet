@@ -3666,6 +3666,201 @@
       touch-action: none;
     }
 
+    /* CENTER GOOGLE PAY ACTIONS WHEN A CARD IS FOCUSED */
+    .focus-center-actions {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 32;
+      width: min(336px, calc(100vw - 40px));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 22px;
+      background: rgba(20, 22, 27, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-50%, calc(-50% + 14px), 0) scale(0.95);
+      transition: opacity 0.28s var(--ease-apple), transform 0.36s var(--ease-apple);
+    }
+    [data-theme="light"] .focus-center-actions {
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    #walletView.card-focused .focus-center-actions.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, -50%, 0) scale(1);
+    }
+    .focus-gpay-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-apple), background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .focus-gpay-btn:active {
+      transform: scale(0.975);
+    }
+    .focus-gpay-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .focus-gpay-btn-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .focus-gpay-link-btn {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .focus-gpay-link-btn:hover {
+      background: rgba(255, 255, 255, 0.17);
+    }
+    [data-theme="light"] .focus-gpay-link-btn {
+      background: rgba(15, 23, 42, 0.06);
+      color: #111317;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    [data-theme="light"] .focus-gpay-link-btn:hover {
+      background: rgba(15, 23, 42, 0.10);
+    }
+    .focus-gpay-link-btn.is-linked {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+    [data-theme="light"] .focus-gpay-link-btn.is-linked {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.36);
+    }
+    .focus-gpay-pay-btn {
+      background: #ffffff;
+      color: #111317;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    .focus-gpay-pay-btn:hover {
+      background: #f4f6f9;
+    }
+    [data-theme="light"] .focus-gpay-pay-btn {
+      background: #111317;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(17, 19, 23, 0.24);
+    }
+    [data-theme="light"] .focus-gpay-pay-btn:hover {
+      background: #1f232b;
+    }
+    .gpay-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      flex-shrink: 0;
+    }
+    .gpay-badge-pill.linked {
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+    }
+    [data-theme="light"] .gpay-badge-pill.linked {
+      background: rgba(16, 185, 129, 0.16);
+      color: #047857;
+    }
+    .gpay-mark-chip {
+      width: 28px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+    .gpay-sheet-card-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-bottom: 14px;
+    }
+    [data-theme="light"] .gpay-sheet-card-preview {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .gpay-sheet-note {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .gpay-status-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    [data-theme="light"] .gpay-status-box {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .gpay-status-box.is-success {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+    [data-theme="light"] .gpay-status-box.is-success {
+      background: rgba(16, 185, 129, 0.14);
+      color: #065f46;
+    }
+    .gpay-status-box.is-error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+    [data-theme="light"] .gpay-status-box.is-error {
+      background: rgba(239, 68, 68, 0.12);
+      color: #b91c1c;
+    }
+    .gpay-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .gpay-anchor-btn {
+      text-decoration: none;
+      width: 100%;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 13px;
+      font-weight: 600;
+    }
+
     /* CENTERED NAVY LEATHER WALLET SLEEVE (DEFAULT POST-UNLOCK STATE) */
     .wallet-pouch-stage {
       position: absolute;
@@ -8653,6 +8848,8 @@
         </main>
       </div>
 
+      <div class="focus-center-actions" id="focusCenterActions" aria-hidden="true" onclick="event.stopPropagation()"></div>
+
       <button type="button" class="v-scroll-arrow up" id="vArrowUp" onclick="stepVerticalCard(-1)" aria-label="Scroll to top">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
       </button>
@@ -8694,6 +8891,11 @@
   <!-- Card Details Panel Modal -->
   <div class="modal-backdrop" id="detailsModal" onclick="closeDetailsModal(event)">
     <div class="sheet" onclick="event.stopPropagation()" id="detailsSheet"></div>
+  </div>
+
+  <!-- Google Pay Link & Payment Modal -->
+  <div class="modal-backdrop" id="gpayModal" onclick="closeGpayModal(event)">
+    <div class="sheet" onclick="event.stopPropagation()" id="gpaySheet"></div>
   </div>
 
   <!-- Account Profile & Sign Out Modal -->
@@ -9566,7 +9768,7 @@
       }
     };
 
-    const METAL_CARD_KEYS = new Set(["meezan", "easypaisa", "ubl", "alhabib", "abl", "amex", "amex_centurion", "amex_gold", "custom"]);
+    const METAL_CARD_KEYS = new Set(["meezan", "easypaisa", "ubl", "alhabib", "amex", "amex_centurion", "amex_gold", "custom"]);
     function splitCardKey(rawKey) {
       const normalized = normalizeActiveBankKey(rawKey);
       const [baseKey, colorOverride] = String(normalized || "custom").split("|");
@@ -10276,6 +10478,7 @@
         secondary_lock_length: row.secondary_lock_length ?? sec?.length ?? null,
         security_notice_v2_seen: Boolean(row.security_notice_v2_seen || envelope.n),
         card_order: Array.isArray(envelope.o) ? envelope.o : (Array.isArray(row.card_order) ? row.card_order : null),
+        gpay_linked: Array.isArray(envelope.gp) ? envelope.gp.map(String) : (Array.isArray(row.gpay_linked) ? row.gpay_linked.map(String) : null),
         _hasV2Envelope: true
       };
     }
@@ -10330,13 +10533,15 @@
         ? normalizePatternGridSize(profile?.lock_length)
         : null;
       const orderIds = Array.isArray(profile?.card_order) ? profile.card_order.map(String) : null;
+      const gpayLinkedIds = Array.isArray(profile?.gpay_linked) ? [...new Set(profile.gpay_linked.map(String))] : null;
       return `v2:${JSON.stringify({
         h: primaryHash,
         g: gridSize,
         s: sec,
         p: encPhone,
         n: noticeSeen,
-        ...(orderIds && orderIds.length ? { o: orderIds } : {})
+        ...(orderIds && orderIds.length ? { o: orderIds } : {}),
+        ...(gpayLinkedIds && gpayLinkedIds.length ? { gp: gpayLinkedIds } : {})
       })}`;
     }
 
@@ -10407,6 +10612,49 @@
     function ipProfileKey(handle) { return `wallet_handle_profile_${handle}`; }
     function ipCardsKey(handle) { return `wallet_handle_cards_${handle}`; }
     function ipCardOrderKey(handle) { return `wallet_card_order_${handle}`; }
+    function ipGpayKey(handle) { return `wallet_gpay_linked_${handle}`; }
+
+    function getSavedGpayLinkedIds(handle = currentUser?.handle || currentHandle) {
+      if (Array.isArray(currentProfile?.gpay_linked)) {
+        return [...new Set(currentProfile.gpay_linked.map(String))];
+      }
+      if (!handle) return [];
+      try {
+        const raw = safeStore.getItem(ipGpayKey(handle));
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? [...new Set(arr.map(String))] : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function isCardGpayLinked(id) {
+      if (!id) return false;
+      return getSavedGpayLinkedIds().includes(String(id));
+    }
+
+    async function setCardGpayLinked(id, linked, showMsg = true) {
+      if (!id || !currentUser) return false;
+      const handle = currentUser.handle || currentHandle;
+      const uid = currentUser.id;
+      const current = getSavedGpayLinkedIds(handle);
+      const next = linked
+        ? [...new Set([...current, String(id)])]
+        : current.filter(x => x !== String(id));
+      try {
+        if (handle) safeStore.setItem(ipGpayKey(handle), JSON.stringify(next));
+      } catch {}
+      currentProfile = { ...(currentProfile || {}), gpay_linked: next };
+      if (handle) {
+        await syncProfileToSupabase(handle, { gpay_linked: next }, uid);
+      }
+      if (focusedCardId === id) renderFocusCenterActions(id);
+      if (gpayModalState.cardId === id) renderGpayModal();
+      if (showMsg) {
+        toast(linked ? "Marked as linked with Google Pay" : "Unlinked from Google Pay");
+      }
+      return true;
+    }
 
     function getSavedCardOrder(handle) {
       if (Array.isArray(currentProfile?.card_order) && currentProfile.card_order.length) {
@@ -10711,6 +10959,7 @@
       closeSecurityNoticeModal();
       closeAccountModal();
       closeDetailsModal();
+      closeGpayModal();
       closeAddModal();
       pendingLoginHandle = null;
       safeStore.removeItem("wallet_active_handle");
@@ -12575,8 +12824,12 @@
               (Array.isArray(unpacked?.card_order) && unpacked.card_order.length)
                 ? unpacked.card_order.map(String)
                 : ((Array.isArray(cached?.card_order) && cached.card_order.length) ? cached.card_order.map(String) : null);
+            const preservedGpayLinked =
+              Array.isArray(unpacked?.gpay_linked)
+                ? unpacked.gpay_linked.map(String)
+                : (Array.isArray(cached?.gpay_linked) ? cached.gpay_linked.map(String) : null);
             const merged = unpacked._hasV2Envelope
-              ? { ...(cached || {}), ...unpacked, card_order: preservedCardOrder }
+              ? { ...(cached || {}), ...unpacked, card_order: preservedCardOrder, gpay_linked: preservedGpayLinked }
               : {
                   ...(cached || {}),
                   ...unpacked,
@@ -12585,7 +12838,8 @@
                   secondary_lock_hash: unpacked.secondary_lock_hash || cached?.secondary_lock_hash || null,
                   secondary_lock_length: unpacked.secondary_lock_length ?? cached?.secondary_lock_length ?? null,
                   security_notice_v2_seen: Boolean(unpacked.security_notice_v2_seen || cached?.security_notice_v2_seen),
-                  card_order: preservedCardOrder
+                  card_order: preservedCardOrder,
+                  gpay_linked: preservedGpayLinked
                 };
             const cleanToStore = { ...merged };
             delete cleanToStore._hasV2Envelope;
@@ -12593,6 +12847,9 @@
             safeStore.setItem(profileCacheKey(user.id), JSON.stringify(cleanToStore));
             if (preservedCardOrder) {
               safeStore.setItem(ipCardOrderKey(handle), JSON.stringify(preservedCardOrder));
+            }
+            if (Array.isArray(preservedGpayLinked)) {
+              safeStore.setItem(ipGpayKey(handle), JSON.stringify(preservedGpayLinked));
             }
             if (merged.security_notice_v2_seen) {
               safeStore.setItem(secNoticeKey(user.id), "1");
@@ -12746,6 +13003,7 @@
       closeSecurityNoticeModal();
       closeAccountModal();
       closeDetailsModal();
+      closeGpayModal();
       closeAddModal();
       const handle = currentUser?.handle || currentHandle;
       if (clearSavedHandle) {
@@ -19226,6 +19484,80 @@
       }
     }
 
+    function gpayMarkSvg(size = 18) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.5c-.2 1.2-1 2.3-2 3v2.5h3.3c1.9-1.8 3-4.4 3-7.4z"/>
+        <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.5c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.9v2.6C4.6 19.8 8 22 12 22z"/>
+        <path fill="#FBBC05" d="M6.3 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H2.9C2.3 8.9 2 10.4 2 12s.3 3.1.9 4.5l3.4-2.6z"/>
+        <path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8 2 4.6 4.2 2.9 7.5l3.4 2.6c.8-2.4 3.1-4.2 5.7-4.2z"/>
+      </svg>`;
+    }
+
+    function positionFocusCenterActions(focusedBottomY) {
+      const box = document.getElementById("focusCenterActions");
+      if (!box) return;
+      const vh = window.innerHeight || 800;
+      const boxH = box.offsetHeight || 134;
+      const minCenter = (focusedBottomY || (vh * 0.36)) + 20 + boxH * 0.5;
+      const maxCenter = vh - 24 - boxH * 0.5;
+      const targetY = Math.min(maxCenter, Math.max(vh * 0.50, minCenter));
+      box.style.top = `${targetY.toFixed(0)}px`;
+    }
+
+    const GPAY_WALLET_URL = "https://wallet.google.com";
+    const GPAY_PAYMETHODS_URL = "https://pay.google.com/gp/w/u/0/home/paymentmethods";
+    const GPAY_ANDROID_INTENT_URL = "intent://wallet.google.com/#Intent;scheme=https;package=com.google.android.apps.walletnfcrel;S.browser_fallback_url=https%3A%2F%2Fwallet.google.com;end";
+
+    function isAndroidBrowser() {
+      return /Android/i.test(navigator.userAgent || "");
+    }
+
+    function renderFocusCenterActions(id) {
+      const box = document.getElementById("focusCenterActions");
+      if (!box) return;
+      const c = cards.find(x => x.id === id);
+      if (!c) {
+        box.classList.remove("is-visible");
+        box.setAttribute("aria-hidden", "true");
+        box.innerHTML = "";
+        return;
+      }
+      const linked = isCardGpayLinked(c.id);
+      const payHref = isAndroidBrowser() ? GPAY_ANDROID_INTENT_URL : GPAY_WALLET_URL;
+      const payAttrs = `href="${payHref}" target="_blank" rel="noopener noreferrer"`;
+      box.innerHTML = `
+        <button type="button" class="focus-gpay-btn focus-gpay-link-btn ${linked ? "is-linked" : ""}" onclick="openGpayModal('link', '${esc(c.id)}')">
+          <span class="focus-gpay-btn-left">
+            <span class="gpay-mark-chip">${gpayMarkSvg(14)}</span>
+            <span class="focus-gpay-btn-label">${linked ? "Linked with Google Pay" : "Link with Google Pay"}</span>
+          </span>
+          <span class="gpay-badge-pill ${linked ? "linked" : ""}">${linked ? "Linked" : "Add"}</span>
+        </button>
+        <a ${payAttrs} class="focus-gpay-btn focus-gpay-pay-btn" style="text-decoration:none;" onclick="SoundFX.playUiClick()">
+          <span class="focus-gpay-btn-left">
+            <span class="gpay-mark-chip">${gpayMarkSvg(14)}</span>
+            <span class="focus-gpay-btn-label">Pay with GPay</span>
+          </span>
+          ${ICONS.chevronRight}
+        </a>
+      `;
+      box.setAttribute("aria-hidden", "false");
+      box.classList.add("is-visible");
+    }
+
+    function hideFocusCenterActions() {
+      const box = document.getElementById("focusCenterActions");
+      if (!box) return;
+      box.classList.remove("is-visible");
+      box.setAttribute("aria-hidden", "true");
+    }
+
+    function getFocusTargetCenterY(rectHeight) {
+      const vh = window.innerHeight || 800;
+      const minCenterY = 20 + rectHeight * 0.5;
+      return Math.max(minCenterY, vh * 0.25);
+    }
+
     function enterCardFocus(id) {
       closeLockActionMenu();
       const idx = cards.findIndex(c => c.id === id);
@@ -19267,6 +19599,7 @@
       syncFocusedSlotClass();
       walletView.classList.add("card-focused");
 
+      let focusedBottomY = (window.innerHeight || 800) * 0.36;
       for (let i = 0; i < physics.length; i++) {
         const p = physics[i];
         if (!p || !p.stage || !p.slot) continue;
@@ -19275,13 +19608,13 @@
         const offY = 0;
         if (i === idx) {
           const fScale = getFocusScale(p.slot);
-          let focusX = 0;
-          let focusY = 0;
-          if (!isClassicHoriz) {
-            const rect = p.slot.getBoundingClientRect();
-            focusX = (window.innerWidth * 0.5) - (rect.left + rect.width * 0.5);
-            focusY = (window.innerHeight * 0.5) - (rect.top + rect.height * 0.5);
-          }
+          const rect = p.slot.getBoundingClientRect();
+          const targetCenterY = getFocusTargetCenterY(rect.height * fScale);
+          const focusX = isClassicHoriz
+            ? 0
+            : ((window.innerWidth * 0.5) - (rect.left + rect.width * 0.5));
+          const focusY = targetCenterY - (rect.top + rect.height * 0.5);
+          focusedBottomY = targetCenterY + (rect.height * fScale) * 0.5;
           const tx = `translate3d(${focusX.toFixed(2)}px,${focusY.toFixed(2)}px,0px) scale(${fScale.toFixed(4)})`;
           if (p.sheenFront) p.sheenFront.style.opacity = "1";
           if (p.sheenBack) p.sheenBack.style.opacity = "1";
@@ -19295,10 +19628,13 @@
           p.lastTransform = tx; p.lastOp = "0.000";
         }
       }
+      renderFocusCenterActions(id);
+      positionFocusCenterActions(focusedBottomY);
     }
 
     function exitCardFocus(silent = false, immediate = false) {
       const walletView = document.getElementById("walletView");
+      hideFocusCenterActions();
       if (!focusedCardId && !focusCardRefId && !immediate) return;
 
       const prevRefId = focusedCardId || focusCardRefId;
@@ -19911,8 +20247,12 @@
 
       cards = cards.filter(c => c.id !== id);
       flippedIds.delete(id);
+      if (isCardGpayLinked(id)) {
+        setCardGpayLinked(id, false, false);
+      }
       if (focusedCardId === id) exitCardFocus(true, true);
       if (detailCardId === id) closeDetailsModal();
+      if (gpayModalState.cardId === id) closeGpayModal();
       activeIdx = Math.max(0, Math.min(activeIdx, Math.max(0, cards.length - 1)));
       persistCardOrder(false);
       renderCards();
@@ -19932,6 +20272,138 @@
         detailCardId = null;
         detailEditing = false;
       }
+    }
+
+    const gpayModalState = {
+      cardId: null,
+      showCvv: false
+    };
+
+    function getGpayNetworkLabel(card) {
+      const b = resolveCardBrand(card?.key);
+      const net = String(b?.network || "").toLowerCase();
+      if (net === "amex") return "American Express";
+      if (net === "mastercard") return "Mastercard";
+      if (net.startsWith("visa")) return "Visa";
+      return "Card / Wallet";
+    }
+
+    function openGpayModal(_mode, id) {
+      const c = cards.find(x => x.id === id);
+      if (!c) return;
+      SoundFX.playUiClick();
+      gpayModalState.cardId = c.id;
+      gpayModalState.showCvv = false;
+      renderGpayModal();
+      document.getElementById("gpayModal")?.classList.add("open");
+    }
+
+    function closeGpayModal(e) {
+      const modal = document.getElementById("gpayModal");
+      if (!modal) return;
+      if (!e || e.target === modal) {
+        modal.classList.remove("open");
+        gpayModalState.cardId = null;
+      }
+    }
+
+    function toggleGpayCvvReveal() {
+      gpayModalState.showCvv = !gpayModalState.showCvv;
+      renderGpayModal();
+    }
+
+    function renderGpayModal() {
+      const sheet = document.getElementById("gpaySheet");
+      const c = cards.find(x => x.id === gpayModalState.cardId);
+      if (!sheet || !c) return closeGpayModal();
+      const b = resolveCardBrand(c.key);
+      const linked = isCardGpayLinked(c.id);
+      const last4 = String(c.num || "").replace(/\D/g, "").slice(-4) || "••••";
+      const netLabel = getGpayNetworkLabel(c);
+      const walletAttrs = `href="${isAndroidBrowser() ? GPAY_ANDROID_INTENT_URL : GPAY_WALLET_URL}" target="_blank" rel="noopener noreferrer"`;
+
+      const header = `
+        <div class="sheet-handle"></div>
+        <div class="sheet-top">
+          <div class="detail-bank-head">
+            <span class="gpay-mark-chip" style="width:34px;height:24px;border-radius:8px;">${gpayMarkSvg(16)}</span>
+            <div class="detail-bank-meta">
+              <h2>Link with Google Pay</h2>
+              <span>${esc(c.nick)} • ${esc(netLabel)} •••• ${esc(last4)}</span>
+            </div>
+          </div>
+          <button type="button" class="water-pill icon-only" title="Close" onclick="closeGpayModal()">
+            ${ICONS.close}
+          </button>
+        </div>
+      `;
+
+      const cardPreview = `
+        <div class="gpay-sheet-card-preview">
+          <div class="detail-bank-head">
+            ${bankLogoHTML(b)}
+            <div class="detail-bank-meta">
+              <div style="font-size:14.5px;font-weight:700;">${esc(b.name)}</div>
+              <span style="font-size:12px;">${esc(c.holder || "Card Holder")} • Exp ${esc(c.exp || "—")}</span>
+            </div>
+          </div>
+          <span class="gpay-badge-pill ${linked ? "linked" : ""}">${linked ? "Linked" : "Not Linked"}</span>
+        </div>
+      `;
+
+      sheet.innerHTML = `
+        ${header}
+        ${cardPreview}
+        <p class="gpay-sheet-note">
+          Copy your card details below, open Google Pay / Google Wallet to add this card for NFC tap-to-pay and online payments, then mark it as linked in your vault.
+        </p>
+        <div class="detail-list" style="margin-bottom:12px;">
+          <div class="detail-row" onclick="copyText('${esc(String(c.num || "").replace(/\s+/g, ""))}', 'Card Number')">
+            <div class="detail-row-text">
+              <div class="detail-lbl">Card Number</div>
+              <div class="detail-val">${esc(formatCardNum(c.num) || c.num || "—")}</div>
+            </div>
+            ${ICONS.copy}
+          </div>
+          <div class="detail-grid-2">
+            <div class="detail-row" onclick="copyText('${esc(c.exp)}', 'Expiry')">
+              <div class="detail-row-text">
+                <div class="detail-lbl">Expiry</div>
+                <div class="detail-val">${esc(c.exp || "—")}</div>
+              </div>
+              ${ICONS.copy}
+            </div>
+            <div class="detail-row" onclick="copyText('${esc(c.cvv)}', 'CVV')">
+              <div class="detail-row-text">
+                <div class="detail-lbl">CVV / Security Code</div>
+                <div class="detail-val">${esc(gpayModalState.showCvv ? (c.cvv || "—") : "•••")}</div>
+              </div>
+              <button type="button" class="water-pill icon-only" style="width:28px;height:28px;" title="${gpayModalState.showCvv ? "Hide CVV" : "Show CVV"}" onclick="event.stopPropagation(); toggleGpayCvvReveal();">
+                ${gpayModalState.showCvv ? ICONS.eyeOff : ICONS.eye}
+              </button>
+            </div>
+          </div>
+          <div class="detail-row" onclick="copyText('${esc(c.holder)}', 'Card Holder')">
+            <div class="detail-row-text">
+              <div class="detail-lbl">Name on Card</div>
+              <div class="detail-val">${esc(c.holder || "—")}</div>
+            </div>
+            ${ICONS.copy}
+          </div>
+        </div>
+        <div class="gpay-actions-col">
+          <a href="${GPAY_PAYMETHODS_URL}" target="_blank" rel="noopener noreferrer" class="water-pill gpay-anchor-btn">
+            <span class="gpay-mark-chip">${gpayMarkSvg(14)}</span>
+            <span>Add Card in Google Pay</span>
+          </a>
+          <a ${walletAttrs} class="water-pill gpay-anchor-btn">
+            <span>Open Google Wallet (NFC / Tap & Pay)</span>
+          </a>
+          <button type="button" class="save-primary" style="margin-top:0;" onclick="setCardGpayLinked('${esc(c.id)}', ${linked ? "false" : "true"})">
+            ${linked ? "Unlink from Google Pay" : "Mark Card as Linked"}
+          </button>
+        </div>
+      `;
     }
 
     function toggleDetailEdit() {
@@ -20217,6 +20689,7 @@
         infoModal: () => closeInfoModal(),
         settingsModal: () => closeSettingsModal(),
         detailsModal: () => closeDetailsModal(),
+        gpayModal: () => closeGpayModal(),
         addModal: () => closeAddModal(),
         accountModal: () => closeAccountModal(),
         lockSetupModal: () => closeLockSetupModal(),
@@ -20378,7 +20851,7 @@
     }
 
     stackScroll.addEventListener("click", e => {
-      if (focusedCardId && !e.target.closest(".card-flipper") && performance.now() - lastSwipeEndAt > 260) {
+      if (focusedCardId && !e.target.closest(".card-flipper, .focus-center-actions") && performance.now() - lastSwipeEndAt > 260) {
         exitCardFocus();
       }
     });
@@ -20390,6 +20863,10 @@
     }, true);
 
     window.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.getElementById("gpayModal")?.classList.contains("open")) {
+        closeGpayModal();
+        return;
+      }
       if (e.key === "Escape" && cardHoldPopoverId) {
         closeCardHoldPopover();
         return;
@@ -20449,7 +20926,23 @@
       if (focusedCardId) {
         const fIdx = cards.findIndex(x => x.id === focusedCardId);
         if (fIdx !== -1 && stackTrack.children[fIdx]) {
-          setCurrentScroll(slotTargetPos(stackTrack.children[fIdx]));
+          if (cardOrientation === "horizontal") {
+            setCurrentScroll(slotTargetPos(stackTrack.children[fIdx]));
+          }
+          const p = physics[fIdx];
+          if (p?.stage && p?.slot) {
+            const fScale = getFocusScale(p.slot);
+            const rect = p.slot.getBoundingClientRect();
+            const targetCenterY = getFocusTargetCenterY(rect.height * fScale);
+            const focusX = cardOrientation === "horizontal"
+              ? 0
+              : ((window.innerWidth * 0.5) - (rect.left + rect.width * 0.5));
+            const focusY = targetCenterY - (rect.top + rect.height * 0.5);
+            const tx = `translate3d(${focusX.toFixed(2)}px,${focusY.toFixed(2)}px,0px) scale(${fScale.toFixed(4)})`;
+            p.stage.style.transform = tx;
+            p.lastTransform = tx;
+            positionFocusCenterActions(targetCenterY + (rect.height * fScale) * 0.5);
+          }
         }
       }
       kickLoop();
