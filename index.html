@@ -4202,22 +4202,12 @@
       object-position: center top;
       pointer-events: none;
     }
-    .pouch-mini-card.real-plate-card.real-sadapay .pouch-real-plate-img {
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-    }
     .pouch-mini-card.real-plate-card .pouch-real-plate-img.is-portrait-peek {
       object-position: center 12%;
     }
     #walletView.hide-wallet .pouch-mini-card.real-ubl .pouch-ubl-plate-img,
     #walletView.hide-wallet .pouch-mini-card.real-plate-card .pouch-real-plate-img:not(.is-portrait-peek) {
       object-fit: fill;
-    }
-    .pouch-mini-card.real-plate-card.real-mcb .pouch-mini-top,
-    .pouch-mini-card.real-plate-card.real-hbl .pouch-mini-top {
-      padding-top: 15px;
     }
     .pouch-mini-card.real-card .real-card-art {
       z-index: 1;
@@ -4230,11 +4220,29 @@
       transform-origin: left center;
       flex-shrink: 0;
     }
+    .pouch-mini-card.real-plate-card.real-ubl .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card.real-meezan .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card.real-hbl .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card.real-mcb .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card.real-alfalah .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card.real-sadapay .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card.real-nayapay .pouch-real-plate-img,
+    .pouch-mini-card.real-plate-card.real-zindigi .pouch-real-plate-img {
+      top: -1.6%;
+      left: -1.2%;
+      width: 102.4%;
+      height: 103.2%;
+    }
     .pouch-mini-card.real-card.real-alfalah .pouch-mini-nick,
     .pouch-mini-card.real-card.real-plate-card .pouch-mini-nick {
       color: #ffffff;
       opacity: 0.92;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+    .pouch-mini-card.real-card.real-meezan .pouch-mini-nick {
+      color: #ffffff;
+      opacity: 0.96;
+      text-shadow: 0 1px 6px rgba(10, 4, 20, 0.92), 0 0 10px rgba(10, 4, 20, 0.72);
     }
     .pouch-mini-card.real-card.real-easypaisa .pouch-mini-nick {
       color: #151917;
@@ -5864,104 +5872,9 @@
     .card-face.real-card .titanium-sheen {
       opacity: 0.55;
     }
-    /* UBL Reference Plate + Titanium Texture Overlay */
+    /* UBL Apple Pay Visa Infinite Plate Overrides */
     .card-face.real-ubl {
       padding: 0;
-    }
-    .ubl-plate-wrap {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .ubl-plate-img {
-      position: absolute;
-      top: -3.55%;
-      left: -2.25%;
-      width: 104.5%;
-      height: 107.1%;
-      display: block;
-      object-fit: fill;
-      pointer-events: none;
-    }
-    .card-face.real-ubl .titanium-surface,
-    .pouch-mini-card.real-ubl .titanium-surface {
-      z-index: 2;
-    }
-    .card-face.real-ubl .titanium-brushed,
-    .pouch-mini-card.real-ubl .titanium-brushed {
-      opacity: 0.9;
-      mix-blend-mode: overlay;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.06) 0px,
-          rgba(255, 255, 255, 0.06) 1px,
-          rgba(0, 0, 0, 0.05) 1px,
-          rgba(0, 0, 0, 0.05) 2px,
-          transparent 2px,
-          transparent 4px
-        ),
-        radial-gradient(120% 75% at 50% 0%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 48%, transparent 74%),
-        linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 45%, rgba(15, 23, 42, 0.14) 100%);
-    }
-    .card-face.real-ubl .titanium-grain,
-    .pouch-mini-card.real-ubl .titanium-grain {
-      opacity: 0.44;
-      mix-blend-mode: soft-light;
-    }
-    .card-face.real-ubl .anodized-bevel,
-    .pouch-mini-card.real-ubl .anodized-bevel {
-      opacity: 0.85;
-    }
-    .card-face.real-ubl .titanium-sheen,
-    .pouch-mini-card.real-ubl .titanium-sheen {
-      opacity: 0.72;
-      mix-blend-mode: screen;
-    }
-    .ubl-front-shell {
-      position: relative;
-      z-index: 4;
-      width: 100%;
-      height: 100%;
-    }
-    .ubl-nick-pos {
-      position: absolute;
-      top: 18px;
-      right: 20px;
-      text-align: right;
-    }
-    .ubl-eye-pos {
-      position: absolute;
-      right: 20px;
-      top: 40.5%;
-      z-index: 6;
-    }
-    .ubl-bottom-left {
-      position: absolute;
-      left: 20px;
-      right: 27%;
-      bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 6px;
-      min-width: 0;
-    }
-    .card-face.real-ubl .card-num,
-    .pouch-mini-card.real-ubl .card-num {
-      color: #14161a;
-      text-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.82),
-        0 -0.6px 0 rgba(0, 0, 0, 0.24);
-    }
-    .card-face.real-ubl .card-holder,
-    .pouch-mini-card.real-ubl .card-holder {
-      color: #181b20;
-      opacity: 0.86;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
     }
     /* Extracted & Upscaled Real Bank Card Plates + Live Overlay Text */
     .card-face.real-plate-card {
@@ -5984,12 +5897,6 @@
       display: block;
       object-fit: fill;
       pointer-events: none;
-    }
-    .real-plate-card.real-sadapay .real-plate-img {
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
     }
     .card-face.real-plate-card .titanium-surface,
     .pouch-mini-card.real-plate-card .titanium-surface {
@@ -6050,17 +5957,36 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.68);
     }
     .real-plate-card.real-meezan .real-plate-eye { right: 18px; top: 44%; }
-    .real-plate-card.real-meezan .real-plate-overlay-meta { left: 8.5%; right: 31%; bottom: 16px; }
+    .real-plate-card.real-meezan .real-plate-overlay-meta { left: 20px; right: 24%; bottom: 16px; }
+    .real-plate-card.real-meezan .real-plate-nick {
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(10, 4, 20, 0.92), 0 0 12px rgba(10, 4, 20, 0.72);
+    }
     .real-plate-card.real-alfalah .real-plate-eye { right: 18px; top: 53%; }
     .real-plate-card.real-alfalah .real-plate-overlay-meta { left: 20px; right: 34%; bottom: 16px; }
-    .real-plate-card.real-mcb .real-plate-nick { top: 38px; right: 18px; }
-    .real-plate-card.real-mcb .real-plate-eye { right: 18px; top: 53%; }
-    .real-plate-card.real-mcb .real-plate-overlay-meta { left: 20px; right: 29%; bottom: 16px; }
-    .real-plate-card.real-hbl .real-plate-nick { top: 34px; right: 18px; }
+    .real-plate-card.real-mcb .real-plate-nick {
+      top: 16px;
+      right: 18px;
+      color: #ffffff;
+      text-shadow: 0 1px 5px rgba(2, 24, 34, 0.85), 0 0 10px rgba(2, 24, 34, 0.65);
+    }
+    .real-plate-card.real-mcb .real-plate-eye { right: 18px; top: 44%; }
+    .real-plate-card.real-mcb .real-plate-overlay-meta { left: 20px; right: 24%; bottom: 16px; }
+    .real-plate-card.real-mcb .card-num,
+    .pouch-mini-card.real-plate-card.real-mcb .card-num {
+      text-shadow: 0 1px 5px rgba(2, 24, 34, 0.85), 0 0 8px rgba(2, 24, 34, 0.55);
+    }
+    .real-plate-card.real-mcb .card-holder,
+    .pouch-mini-card.real-plate-card.real-mcb .card-holder {
+      text-shadow: 0 1px 4px rgba(2, 24, 34, 0.82);
+    }
+    .real-plate-card.real-hbl .real-plate-nick { top: 16px; right: 18px; }
     .real-plate-card.real-hbl .real-plate-eye { right: 18px; top: 43%; }
-    .real-plate-card.real-hbl .real-plate-overlay-meta { left: 20px; right: 29%; bottom: 16px; }
-    .real-plate-card.real-hbl .card-num { text-shadow: 0 1px 4px rgba(0, 48, 38, 0.62); }
-    .real-plate-card.real-hbl .card-holder { text-shadow: 0 1px 3px rgba(0, 48, 38, 0.56); }
+    .real-plate-card.real-hbl .real-plate-overlay-meta { left: 20px; right: 30%; bottom: 16px; }
+    .real-plate-card.real-hbl .card-num { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72); }
+    .real-plate-card.real-hbl .card-holder { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.68); }
+    .real-plate-card.real-ubl .real-plate-eye { right: 18px; top: 43%; }
+    .real-plate-card.real-ubl .real-plate-overlay-meta { left: 20px; right: 30%; bottom: 16px; }
     .real-plate-card.real-easypaisa .real-plate-nick { top: 18px; right: 20px; color: rgba(18, 30, 23, 0.78); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55); }
     .real-plate-card.real-easypaisa .real-plate-eye { right: 18px; top: 53%; }
     .real-plate-card.real-easypaisa .real-plate-overlay-meta { left: 22px; right: 32%; bottom: 18px; gap: 5px; }
@@ -6068,6 +5994,19 @@
     .pouch-mini-card.real-plate-card.real-easypaisa .card-num { color: #ffffff; text-shadow: 0 1px 4px rgba(18, 46, 30, 0.44); }
     .real-plate-card.real-easypaisa .card-holder,
     .pouch-mini-card.real-plate-card.real-easypaisa .card-holder { color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 3px rgba(18, 46, 30, 0.38); }
+    .real-plate-card.real-ubl .real-plate-img,
+    .real-plate-card.real-meezan .real-plate-img,
+    .real-plate-card.real-hbl .real-plate-img,
+    .real-plate-card.real-mcb .real-plate-img,
+    .real-plate-card.real-alfalah .real-plate-img,
+    .real-plate-card.real-sadapay .real-plate-img,
+    .real-plate-card.real-nayapay .real-plate-img,
+    .real-plate-card.real-zindigi .real-plate-img {
+      top: -1.6%;
+      left: -1.2%;
+      width: 102.4%;
+      height: 103.2%;
+    }
     /* Vertical Portrait Cards: SadaPay, NayaPay, Zindigi */
     .real-plate-card.real-sadapay .real-plate-nick {
       top: 16px; left: 18px; right: auto; text-align: left;
@@ -7260,9 +7199,9 @@
         <label>Bank / Mobile Wallet</label>
         <select id="fKey" onchange="syncFormPreset()">
           <optgroup label="Pakistani Banks">
-            <option value="meezan">Meezan Bank (Mastercard)</option>
-            <option value="hbl">HBL — Habib Bank (Mastercard)</option>
-            <option value="ubl">UBL — United Bank (Mastercard)</option>
+            <option value="meezan">Meezan Bank</option>
+            <option value="hbl">HBL — Habib Bank (Visa Platinum)</option>
+            <option value="ubl">UBL — United Bank (Visa Infinite)</option>
             <option value="alhabib">Bank AL Habib (Visa)</option>
             <option value="mcb">MCB Islamic (Visa)</option>
             <option value="alfalah">Bank Alfalah (Visa)</option>
@@ -7758,9 +7697,24 @@
         }
       },
 
+      getHideWalletCardKey() {
+        return (typeof cards !== "undefined" && Array.isArray(cards) && cards.length > 0)
+          ? cards[0]?.key
+          : null;
+      },
+
+      isFirstCardMetal() {
+        const firstKey = this.getHideWalletCardKey();
+        return Boolean(firstKey && typeof isMetalCardKey === "function" && isMetalCardKey(firstKey));
+      },
+
       playUiClick() {
         if (typeof appHideWallet !== "undefined" && appHideWallet) {
-          this.playMetalClick();
+          if (this.isFirstCardMetal()) {
+            this.playMetalClick();
+          } else {
+            this.playPlasticClick();
+          }
         } else {
           this.playLeatherUiClick();
         }
@@ -7768,7 +7722,11 @@
 
       playWalletTap(opening = true) {
         if (typeof appHideWallet !== "undefined" && appHideWallet) {
-          this.playMetalClick();
+          if (this.isFirstCardMetal()) {
+            this.playMetalClick();
+          } else {
+            this.playPlasticClick();
+          }
         } else {
           this.playLeatherTap(opening);
         }
@@ -7870,57 +7828,57 @@
 
     const BANKS = {
       meezan: {
-        name: "Meezan Bank", realTheme: "meezan", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#1c1c1e",
-        bg: "linear-gradient(135deg, #3c3c3e 0%, #2c2c2e 56%, #1f1f21 100%)",
-        plateUrl: "/assets/plates/meezan.jpg",
+        name: "Meezan Bank", realTheme: "meezan", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#1a0b2e",
+        bg: "linear-gradient(135deg, #2d124d 0%, #170829 56%, #0a0414 100%)",
+        plateUrl: "/src/assets/images/meezan_applepay_plate_1797353449619.webp",
         logoUrl: "/assets/logos/meezan.png"
       },
       jazzcash: {
         name: "JazzCash", realTheme: "jazzcash", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#090a0d",
         bg: "linear-gradient(155deg, #1b1c21 0%, #0d0e11 52%, #060709 100%)",
-        plateUrl: "/src/assets/images/jazzcash_card_plate_1797329348650.jpg",
+        plateUrl: "/src/assets/images/jazzcash_card_plate_1797329348650.webp",
         logoUrl: "/assets/logos/jazzcash.png"
       },
       easypaisa: {
         name: "easypaisa", realTheme: "easypaisa", network: "visa_light", subNetwork: "Platinum", chipTone: "silver", light: true, bareLogo: true, edge: "#95b7a1",
         bg: "linear-gradient(148deg, #e4f2e8 0%, #c9e2d1 40%, #a5cbb2 74%, #7da58c 100%)",
-        plateUrl: "/src/assets/images/easypaisa_card_plate_1797334380542.jpg",
+        plateUrl: "/src/assets/images/easypaisa_card_plate_1797334380542.webp",
         logoUrl: "/assets/logos/easypaisa.png"
       },
       sadapay: {
         name: "SadaPay", realTheme: "sadapay", portrait: true, network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#046d59",
         bg: "linear-gradient(145deg, #13d4b2 0%, #0ab596 55%, #05937a 100%)",
-        plateUrl: "/assets/plates/sadapay.jpg",
+        plateUrl: "/src/assets/images/sadapay_clean_plate_1797354090598.webp",
         logoUrl: "/assets/logos/sadapay.png"
       },
       nayapay: {
         name: "NayaPay", realTheme: "nayapay", portrait: true, network: "visa_light", chipTone: "silver", light: false, bareLogo: true, edge: "#961e00",
         bg: "linear-gradient(145deg, #ff541d 0%, #f5400c 55%, #da3003 100%)",
-        plateUrl: "/assets/plates/nayapay.jpg",
+        plateUrl: "/src/assets/images/nayapay_clean_plate_1797354093246.webp",
         logoUrl: "/assets/logos/nayapay.svg"
       },
       hbl: {
-        name: "HBL", realTheme: "hbl", network: "mastercard", chipTone: "silver", light: false, bareLogo: true, edge: "#00382e",
-        bg: "linear-gradient(135deg, #007d6d 0%, #006659 56%, #004e44 100%)",
-        plateUrl: "/assets/plates/hbl.jpg",
+        name: "HBL", realTheme: "hbl", network: "visa_light", subNetwork: "Platinum", chipTone: "silver", light: false, bareLogo: true, edge: "#161719",
+        bg: "linear-gradient(145deg, #232427 0%, #161719 56%, #0c0d0e 100%)",
+        plateUrl: "/src/assets/images/hbl_applepay_plate_1797353448215.webp",
         logoUrl: "/assets/logos/hbl.png"
       },
       ubl: {
-        name: "UBL", realTheme: "ubl", network: "mastercard", chipTone: "silver", light: true, bareLogo: true, edge: "#979ca5",
-        bg: "linear-gradient(135deg, #c6c8cc 0%, #bdbfc4 52%, #b2b5ba 100%)",
-        plateUrl: "/assets/aistudio/UBL-Mastercard-Premium-Debit-Card_74f9221e.png",
+        name: "UBL", realTheme: "ubl", network: "visa_light", subNetwork: "Infinite", chipTone: "silver", light: false, bareLogo: true, edge: "#111316",
+        bg: "linear-gradient(145deg, #24262b 0%, #14161a 56%, #0a0b0d 100%)",
+        plateUrl: "/src/assets/images/ubl_applepay_plate_1797353448990.webp",
         logoUrl: "/assets/logos/ubl.png"
       },
       alfalah: {
         name: "Bank Alfalah", realTheme: "alfalah", network: "visa_light", subNetwork: "Debit", chipTone: "gold", light: false, bareLogo: true, edge: "#111216",
         bg: "linear-gradient(145deg, #242528 0%, #121316 54%, #090a0c 100%)",
-        plateUrl: "/assets/plates/alfalah.jpg",
+        plateUrl: "/src/assets/images/alfalah_clean_plate_1797354347363.webp",
         logoUrl: "/assets/logos/alfalah.png"
       },
       mcb: {
-        name: "MCB Islamic", realTheme: "mcb", network: "visa_light", subNetwork: "Debit", chipTone: "silver", light: false, bareLogo: true, edge: "#121516",
-        bg: "linear-gradient(145deg, #252b2d 0%, #141819 55%, #0c0f10 100%)",
-        plateUrl: "/assets/plates/mcb.jpg",
+        name: "MCB Islamic", realTheme: "mcb", network: "visa_light", subNetwork: "Debit", chipTone: "silver", light: false, bareLogo: true, edge: "#073c44",
+        bg: "linear-gradient(145deg, #0c7e82 0%, #08515c 55%, #042934 100%)",
+        plateUrl: "/src/assets/images/mcb_applepay_plate_1797354347483.webp",
         logoUrl: "/assets/logos/mcb.svg"
       },
       alhabib: {
@@ -7931,7 +7889,7 @@
       zindigi: {
         name: "Zindigi", realTheme: "zindigi", portrait: true, network: "mastercard", chipTone: "gold", light: false, bareLogo: true, edge: "#023836",
         bg: "linear-gradient(150deg, #11a59f 0%, #08827e 54%, #035c59 100%)",
-        plateUrl: "/assets/plates/zindigi.jpg",
+        plateUrl: "/src/assets/images/zindigi_clean_plate_1797354094004.webp",
         logoUrl: "/assets/logos/zindigi.webp"
       },
       raast: {
@@ -7942,19 +7900,19 @@
       amex: {
         name: "Titanium American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: true, bareLogo: true, edge: "#959ca8",
         bg: "linear-gradient(180deg, #f3f5f8 0%, #dfe3e9 50%, #c4cbd4 100%)",
-        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.jpg",
+        plateUrl: "/src/assets/images/amex_titanium_plate_1797191745437.webp",
         logoUrl: "/assets/logos/amex.svg"
       },
       amex_centurion: {
         name: "Black Card American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: false, bareLogo: true, edge: "#040507",
         bg: "linear-gradient(180deg, #1b1c20 0%, #0d0e11 52%, #050507 100%)",
-        plateUrl: "/src/assets/images/amex_black_botanical_plate_1797191744949.jpg",
+        plateUrl: "/src/assets/images/amex_black_botanical_plate_1797191744949.webp",
         logoUrl: "/assets/logos/amex.svg"
       },
       amex_gold: {
         name: "Yellow American Express", network: "amex", cardStyle: "amex", chipTone: "silver", light: true, bareLogo: true, edge: "#9a7a33",
         bg: "linear-gradient(180deg, #f7e6b7 0%, #e3c57f 52%, #be9846 100%)",
-        plateUrl: "/src/assets/images/amex_gold_plate_1797191744529.jpg",
+        plateUrl: "/src/assets/images/amex_gold_plate_1797191744529.webp",
         logoUrl: "/assets/logos/amex.svg"
       },
       custom: {
@@ -7974,7 +7932,10 @@
       amex_gold: "amex|gold",
       amex_rosegold: "amex|rosegold",
       amex_blue: "amex|blue",
-      amex_green: "amex|green"
+      amex_green: "amex|green",
+      meezan_applepay: "meezan",
+      hbl_applepay: "hbl",
+      ubl_applepay: "ubl"
     };
     function normalizeActiveBankKey(rawKey) {
       const s = String(rawKey || "").trim();
@@ -8054,9 +8015,10 @@
       }
     };
 
-    const METAL_CARD_KEYS = new Set(["ubl", "alhabib", "amex", "amex_centurion", "amex_gold", "custom"]);
+    const METAL_CARD_KEYS = new Set(["meezan", "easypaisa", "ubl", "alhabib", "amex", "amex_centurion", "amex_gold", "custom"]);
     function splitCardKey(rawKey) {
-      const [baseKey, colorOverride] = String(rawKey || "custom").split("|");
+      const normalized = normalizeActiveBankKey(rawKey);
+      const [baseKey, colorOverride] = String(normalized || "custom").split("|");
       return {
         baseKey: BANKS[baseKey] ? baseKey : "custom",
         colorOverride: CARD_COLOR_PRESETS[colorOverride] ? colorOverride : ""
@@ -8122,6 +8084,80 @@
         logoUrl,
         network
       };
+    }
+
+    const preloadedAssetCache = new Map();
+    const decodedAssetUrls = new Set();
+    let catalogWarmScheduled = false;
+
+    function preloadCardImageUrl(url, highPriority = false) {
+      if (!url || preloadedAssetCache.has(url)) return preloadedAssetCache.get(url) || null;
+      const img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.decoding = "async";
+      if ("fetchPriority" in img) img.fetchPriority = highPriority ? "high" : "low";
+      preloadedAssetCache.set(url, img);
+      const markDecoded = () => {
+        if (typeof img.decode === "function") {
+          img.decode().then(() => decodedAssetUrls.add(url)).catch(() => decodedAssetUrls.add(url));
+        } else {
+          decodedAssetUrls.add(url);
+        }
+      };
+      img.onload = markDecoded;
+      img.src = url;
+      if (img.complete && img.naturalWidth > 0) markDecoded();
+      return img;
+    }
+
+    function preloadCardBrandAssets(rawKeys = [], highPriority = true) {
+      const seen = new Set();
+      for (const rawKey of rawKeys) {
+        const b = resolveCardBrand(rawKey);
+        if (b?.plateUrl && !seen.has(b.plateUrl)) {
+          seen.add(b.plateUrl);
+          preloadCardImageUrl(b.plateUrl, highPriority);
+        } else if (b?.logoUrl && !seen.has(b.logoUrl)) {
+          seen.add(b.logoUrl);
+          preloadCardImageUrl(b.logoUrl, highPriority);
+        }
+      }
+    }
+
+    function warmSavedVaultAssetsByHandle(handle) {
+      try {
+        const norm = normalizeHandle(handle);
+        if (!norm) return;
+        const localRows = readLocalVaultRows(norm);
+        if (Array.isArray(localRows) && localRows.length > 0) {
+          preloadCardBrandAssets(localRows.map(r => r?.bank_key).filter(Boolean), true);
+        }
+      } catch {}
+    }
+
+    function scheduleAllBankPlatesWarmup() {
+      if (catalogWarmScheduled) return;
+      catalogWarmScheduled = true;
+      const run = () => {
+        const allUrls = [];
+        for (const key of ACTIVE_BANK_KEYS) {
+          const b = BANKS[key];
+          if (b?.plateUrl) allUrls.push(b.plateUrl);
+        }
+        allUrls.push(BANKS.amex_centurion.plateUrl, BANKS.amex_gold.plateUrl);
+        for (const url of allUrls) preloadCardImageUrl(url, false);
+      };
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(run, { timeout: 1200 });
+      } else {
+        setTimeout(run, 300);
+      }
+    }
+
+    function cardImgAttrs(url, isHigh = false) {
+      const dec = decodedAssetUrls.has(url) ? "sync" : "async";
+      const prio = isHigh ? ` fetchpriority="high"` : "";
+      return `loading="eager" decoding="${dec}"${prio} referrerpolicy="no-referrer"`;
     }
 
     function renderCardColorDots(prefix, bankKey, activeColor) {
@@ -9582,6 +9618,8 @@
     }
 
     function openLockView(customStatus = "", preserveStage = false) {
+      warmSavedVaultAssetsByHandle(pendingLoginHandle || currentUser?.handle || currentHandle);
+      scheduleAllBankPlatesWarmup();
       const uid = activeLockUid();
       const cfg = getVaultLockConfig(uid);
       if (!cfg) {
@@ -10006,7 +10044,7 @@
       if (walletPouchOpen) {
         closeWalletPouch();
       } else {
-        SoundFX.playLeatherTap(false);
+        SoundFX.playWalletTap(false);
         toast("Already in wallet");
       }
     }
@@ -10982,6 +11020,8 @@
         holder: await decryptVaultField(row.holder, uid)
       })));
       activeIdx = Math.max(0, Math.min(activeIdx, Math.max(0, cards.length - 1)));
+      preloadCardBrandAssets(cards.map(c => c.key), true);
+      scheduleAllBankPlatesWarmup();
       renderCards();
     }
 
@@ -14803,21 +14843,14 @@
         const last4 = cleanDigits.slice(-4) || "7997";
         const expMatch = String(c.exp || "").match(/(\d{2})\s*$/);
         const memberYr = expMatch ? expMatch[1] : "25";
-        const amexStroke = b.light ? "#14161a" : "#efe4c8";
         return `
           <div class="amex-plate-wrap">
-            <img class="amex-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
+            <img class="amex-plate-img" src="${b.plateUrl}" alt="" ${cardImgAttrs(b.plateUrl, idx < 4)} />
             ${b.plateTint ? `<div class="amex-plate-tint" style="background:${b.plateTint};"></div>` : ""}
           </div>
           ${titaniumOverlayHTML()}
           <div class="amex-front-shell">
-            <div class="amex-chip-pos">
-              ${lightGoldChipSVG(svgUid, "silver")}
-            </div>
             <div class="amex-cid-pos">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${amexStroke}" stroke-opacity="0.78" stroke-width="2.15" stroke-linecap="round">
-                <path d="M8.5 14.5a5 5 0 0 0 0-5"/><path d="M12 17a9 9 0 0 0 0-10"/><path d="M15.5 19.5a13 13 0 0 0 0-15"/>
-              </svg>
               <span data-reveal="cid">${esc(isShown ? last4 : "••••")}</span>
             </div>
             <div class="amex-since-year">${esc(memberYr)}</div>
@@ -14912,35 +14945,11 @@
         `;
       }
 
-      if (b.realTheme === "ubl") {
-        const customNick = c.nick && c.nick !== b.name ? c.nick : "";
-        return `
-          <div class="ubl-plate-wrap">
-            <img class="ubl-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
-          </div>
-          ${titaniumOverlayHTML()}
-          <div class="ubl-front-shell">
-            ${customNick ? `<span class="card-nick-label ubl-nick-pos">${esc(customNick)}</span>` : ""}
-            <div class="ubl-bottom-left">
-              <div class="card-num-inline">
-                <div class="card-num" data-reveal="num">${esc(mask(c.num, isShown))}</div>
-                ${copyNumBtn}
-                ${eyeBtn}
-              </div>
-              <div class="card-holder card-holder-row">
-                <span class="card-holder-name">${esc(c.holder)}</span>
-                <span class="card-exp-group">&bull; ${esc(c.exp)}${copyExpBtn}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
       if (b.realTheme === "jazzcash") {
         const customNick = c.nick && c.nick !== b.name ? c.nick : "";
         return `
           <div class="jazzcash-plate-wrap">
-            <img class="jazzcash-plate-img" src="${b.plateUrl}" alt="JazzCash" decoding="async" referrerpolicy="no-referrer" />
+            <img class="jazzcash-plate-img" src="${b.plateUrl}" alt="JazzCash" ${cardImgAttrs(b.plateUrl, idx < 4)} />
           </div>
           ${titaniumOverlayHTML()}
           <div class="jazzcash-front-shell">
@@ -14964,7 +14973,7 @@
         const customNick = c.nick && c.nick !== b.name ? c.nick : "";
         return `
           <div class="real-plate-wrap">
-            <img class="real-plate-img" src="${b.plateUrl}" alt="${esc(b.name)}" decoding="async" referrerpolicy="no-referrer" />
+            <img class="real-plate-img" src="${b.plateUrl}" alt="${esc(b.name)}" ${cardImgAttrs(b.plateUrl, idx < 4)} />
           </div>
           ${titaniumOverlayHTML()}
           <div class="real-plate-shell">
@@ -15019,7 +15028,7 @@
             ${topRightLabel ? `<span class="card-nick-label">${esc(topRightLabel)}</span>` : ""}
           </div>
           <div class="card-layer card-mid">
-            ${(t === "easypaisa" || t === "jazzcash") ? "" : `
+            ${(t === "easypaisa" || t === "jazzcash" || t === "alhabib" || t === "raast") ? "" : `
             <div class="chip-nfc-group">
               <div class="real-chip-wrap">
                 ${hasSideCaret ? `<span class="real-chip-caret" style="color:${caretColor};" aria-hidden="true"></span>` : ""}
@@ -15332,7 +15341,7 @@
         const liftPx = (t * maxLift).toFixed(2);
         const scaleVal = (1 - t * maxShrink).toFixed(4);
         const boostK = (idx * 0.28).toFixed(3);
-        const hasPlate = Boolean(b.realTheme && b.plateUrl && b.realTheme !== "ubl" && b.realTheme !== "jazzcash");
+        const hasPlate = Boolean(b.realTheme && b.plateUrl && b.realTheme !== "jazzcash");
         const styleClass = (b.cardStyle ? ` card-style-${b.cardStyle}` : "")
           + (b.realTheme ? ` real-card real-${b.realTheme}` : "")
           + (hasPlate ? " real-plate-card" : "")
@@ -15356,7 +15365,7 @@
           </div>`;
         if (b.cardStyle === "amex") {
           topInner = `
-            <img class="pouch-amex-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
+            <img class="pouch-amex-plate-img" src="${b.plateUrl}" alt="" ${cardImgAttrs(b.plateUrl, idx < 4)} />
             ${b.plateTint ? `<div class="pouch-amex-plate-tint" style="background:${b.plateTint};"></div>` : ""}`;
         } else if (b.cardStyle === "titanium") {
           const stroke = b.light ? "#14161a" : "#ffffff";
@@ -15381,25 +15390,6 @@
               <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
             </div>`;
         }
-        if (b.realTheme === "ubl") {
-          return `
-            <div
-              class="pouch-mini-card${b.light ? " light-card" : ""}${styleClass}"
-              data-lift="${liftPx}"
-              data-scale="${scaleVal}"
-              style="--card-lift:${liftPx}px; --card-scale:${scaleVal}; --card-boost-k:${boostK}; --metal-bg:${b.bg}; z-index:${z};"
-            >
-              <div class="ubl-plate-wrap">
-                <img class="pouch-ubl-plate-img" src="${b.plateUrl}" alt="" decoding="async" />
-              </div>
-              ${titaniumOverlayHTML()}
-              <div class="pouch-mini-top">
-                <span aria-hidden="true"></span>
-                <span class="pouch-mini-nick">${esc(c.nick || b.name)}</span>
-              </div>
-            </div>
-          `;
-        }
         if (b.realTheme && b.plateUrl) {
           const leftNick = b.portrait && b.realTheme !== "zindigi";
           return `
@@ -15410,7 +15400,7 @@
               style="--card-lift:${liftPx}px; --card-scale:${scaleVal}; --card-boost-k:${boostK}; --metal-bg:${b.bg}; z-index:${z};"
             >
               <div class="real-plate-wrap">
-                <img class="pouch-real-plate-img${b.portrait ? " is-portrait-peek" : ""}" src="${b.plateUrl}" alt="${esc(b.name)}" decoding="async" referrerpolicy="no-referrer" />
+                <img class="pouch-real-plate-img${b.portrait ? " is-portrait-peek" : ""}" src="${b.plateUrl}" alt="${esc(b.name)}" ${cardImgAttrs(b.plateUrl, idx < 4)} />
               </div>
               ${titaniumOverlayHTML()}
               <div class="pouch-mini-top">
@@ -15519,7 +15509,7 @@
         edgeRight.className = "card-edge-right";
 
         const styleClass = b.cardStyle ? ` card-style-${b.cardStyle}` : "";
-        const hasPlate = Boolean(b.realTheme && b.plateUrl && b.realTheme !== "ubl" && b.realTheme !== "jazzcash");
+        const hasPlate = Boolean(b.realTheme && b.plateUrl && b.realTheme !== "jazzcash");
         const realClass = (b.realTheme ? ` real-card real-${b.realTheme}` : "") + (hasPlate ? " real-plate-card" : "");
         const front = document.createElement("div");
         front.className = "card-face card-front" + (b.light ? " light-card" : "") + styleClass + realClass;
@@ -17619,6 +17609,8 @@
       try {
         const savedHandle = normalizeHandle(safeStore.getItem("wallet_active_handle"));
         const signedOutHandle = safeSession.getItem("wallet_signed_out_handle");
+        warmSavedVaultAssetsByHandle(savedHandle);
+        scheduleAllBankPlatesWarmup();
 
         if (isValidHandle(savedHandle) && signedOutHandle !== savedHandle) {
           const uid = await vaultKeyToUid(savedHandle);
