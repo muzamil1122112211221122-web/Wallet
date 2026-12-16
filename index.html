@@ -173,6 +173,14 @@
       0%, 100% { opacity: var(--star-min, 0.34); transform: scale(0.92); }
       50%      { opacity: var(--star-max, 1); transform: scale(1.22); }
     }
+    html.modal-open .star-dot {
+      animation-play-state: paused;
+    }
+    html.modal-open .water-dock,
+    html.modal-open .top-bar .glass-pill {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
 
     [data-bg="dots"] .app-bg-layer {
       background-color: #05060a;
@@ -1496,6 +1504,9 @@
     .auth-tabs.three-col {
       grid-template-columns: repeat(3, 1fr);
     }
+    .auth-tabs.four-col {
+      grid-template-columns: repeat(4, 1fr);
+    }
     .auth-tabs.six-col {
       grid-template-columns: repeat(6, 1fr);
     }
@@ -1524,6 +1535,13 @@
     }
     .auth-tabs.three-col .auth-tab-thumb {
       width: calc((100% - 14px) / 3);
+    }
+    .auth-tabs.four-col .auth-tab-thumb {
+      width: calc((100% - 17px) / 4);
+    }
+    .auth-tabs.four-col .auth-tab {
+      font-size: 12px;
+      padding: 8px 3px;
     }
     .auth-tabs.six-col .auth-tab-thumb {
       width: calc((100% - 23px) / 6);
@@ -2019,30 +2037,26 @@
     [data-theme="light"] .pin-key.ghost.is-pressed { background: rgba(0, 0, 0, 0.1); border-color: transparent; box-shadow: none; transform: scale(1.16); }
 
     .pattern-wrap {
-      --p-dot: 12px;
-      --p-ring: 7px;
-      --p-ripple: 28px;
+      --p-dot: 10px;
+      --p-ring: 26px;
+      --p-ripple: 30px;
       position: relative;
-      width: min(264px, 76vw);
-      height: min(264px, 76vw);
-      margin: 2px auto 16px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      width: min(272px, 76vw);
+      height: min(272px, 76vw);
+      margin: 4px auto 18px;
+      background: transparent;
+      border: none;
       touch-action: none;
       user-select: none;
+      -webkit-user-select: none;
       transform: translateZ(0);
     }
-    .pattern-wrap[data-grid="3"] { --p-dot: 14px; --p-ring: 8px; --p-ripple: 32px; }
-    .pattern-wrap[data-grid="4"] { --p-dot: 12px; --p-ring: 7px; --p-ripple: 28px; }
-    .pattern-wrap[data-grid="5"] { --p-dot: 10px; --p-ring: 6px; --p-ripple: 24px; }
-    .pattern-wrap[data-grid="6"] { --p-dot: 9px; --p-ring: 5px; --p-ripple: 20px; width: min(276px, 78vw); height: min(276px, 78vw); }
-    .pattern-wrap[data-grid="7"] { --p-dot: 8px; --p-ring: 4.5px; --p-ripple: 18px; width: min(284px, 80vw); height: min(284px, 80vw); }
-    .pattern-wrap[data-grid="8"] { --p-dot: 7px; --p-ring: 4px; --p-ripple: 16px; width: min(288px, 82vw); height: min(288px, 82vw); }
-    [data-theme="light"] .pattern-wrap {
-      background: rgba(0, 0, 0, 0.04);
-      border-color: rgba(0, 0, 0, 0.08);
-    }
+    .pattern-wrap[data-grid="3"] { --p-dot: 11px; --p-ring: 32px; --p-ripple: 36px; }
+    .pattern-wrap[data-grid="4"] { --p-dot: 10px; --p-ring: 26px; --p-ripple: 30px; }
+    .pattern-wrap[data-grid="5"] { --p-dot: 8.5px; --p-ring: 21px; --p-ripple: 25px; }
+    .pattern-wrap[data-grid="6"] { --p-dot: 7.5px; --p-ring: 18px; --p-ripple: 21px; width: min(278px, 78vw); height: min(278px, 78vw); }
+    .pattern-wrap[data-grid="7"] { --p-dot: 7px; --p-ring: 15px; --p-ripple: 18px; width: min(284px, 80vw); height: min(284px, 80vw); }
+    .pattern-wrap[data-grid="8"] { --p-dot: 6px; --p-ring: 13px; --p-ripple: 16px; width: min(288px, 82vw); height: min(288px, 82vw); }
     .pattern-wrap.is-err {
       animation: patternErrShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
@@ -2059,40 +2073,41 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
+      overflow: visible;
       transform: translateZ(0);
     }
     .pattern-seg-line {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.82);
-      stroke-width: 11;
+      stroke: rgba(255, 255, 255, 0.78);
+      stroke-width: 3;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
     .pattern-trail {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.46);
-      stroke-width: 10;
+      stroke: rgba(255, 255, 255, 0.3);
+      stroke-width: 2.5;
       stroke-linecap: round;
     }
-    .pattern-wrap[data-grid="5"] .pattern-seg-line { stroke-width: 9; }
-    .pattern-wrap[data-grid="5"] .pattern-trail { stroke-width: 8; }
-    .pattern-wrap[data-grid="6"] .pattern-seg-line { stroke-width: 7.5; }
-    .pattern-wrap[data-grid="6"] .pattern-trail { stroke-width: 6.5; }
-    .pattern-wrap[data-grid="7"] .pattern-seg-line { stroke-width: 6.5; }
-    .pattern-wrap[data-grid="7"] .pattern-trail { stroke-width: 5.5; }
-    .pattern-wrap[data-grid="8"] .pattern-seg-line { stroke-width: 5.5; }
-    .pattern-wrap[data-grid="8"] .pattern-trail { stroke-width: 4.5; }
+    .pattern-wrap[data-grid="5"] .pattern-seg-line { stroke-width: 2.6; }
+    .pattern-wrap[data-grid="5"] .pattern-trail { stroke-width: 2.2; }
+    .pattern-wrap[data-grid="6"] .pattern-seg-line { stroke-width: 2.4; }
+    .pattern-wrap[data-grid="6"] .pattern-trail { stroke-width: 2; }
+    .pattern-wrap[data-grid="7"] .pattern-seg-line { stroke-width: 2.1; }
+    .pattern-wrap[data-grid="7"] .pattern-trail { stroke-width: 1.8; }
+    .pattern-wrap[data-grid="8"] .pattern-seg-line { stroke-width: 1.9; }
+    .pattern-wrap[data-grid="8"] .pattern-trail { stroke-width: 1.6; }
     .pattern-wrap.is-err .pattern-seg-line {
       stroke: rgba(255, 69, 58, 0.88);
     }
     .pattern-wrap.is-err .pattern-trail {
-      stroke: rgba(255, 69, 58, 0.55);
+      stroke: rgba(255, 69, 58, 0.45);
     }
     [data-theme="light"] .pattern-seg-line {
-      stroke: rgba(29, 29, 31, 0.78);
+      stroke: rgba(20, 22, 26, 0.76);
     }
     [data-theme="light"] .pattern-trail {
-      stroke: rgba(29, 29, 31, 0.38);
+      stroke: rgba(20, 22, 26, 0.28);
     }
     .pattern-grid {
       position: relative;
@@ -2114,59 +2129,93 @@
       justify-content: center;
       cursor: pointer;
     }
+    .pattern-node::before {
+      content: "";
+      position: absolute;
+      width: var(--p-ring);
+      height: var(--p-ring);
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.05);
+      opacity: 0;
+      transform: scale(0.76);
+      pointer-events: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .pattern-node.active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .pattern-node.err::before {
+      opacity: 1;
+      transform: scale(1);
+      border-color: rgba(255, 69, 58, 0.56);
+      background: rgba(255, 69, 58, 0.1);
+    }
+    [data-theme="light"] .pattern-node::before {
+      border-color: rgba(20, 22, 26, 0.28);
+      background: rgba(20, 22, 26, 0.045);
+    }
+    [data-theme="light"] .pattern-node.err::before {
+      border-color: rgba(255, 69, 58, 0.52);
+      background: rgba(255, 69, 58, 0.09);
+    }
     .pattern-node::after {
       content: "";
       position: absolute;
       width: var(--p-ripple);
       height: var(--p-ripple);
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
       opacity: 0;
-      transform: scale(0.45);
+      transform: scale(0.55);
       pointer-events: none;
       will-change: transform, opacity;
     }
     .pattern-node.active::after {
-      animation: patternDotRipple 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: patternDotRipple 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .pattern-node.err::after {
-      border-color: rgba(255, 69, 58, 0.65);
+      border-color: rgba(255, 69, 58, 0.6);
     }
     @keyframes patternDotRipple {
-      0%   { opacity: 0.72; transform: scale(0.5); }
-      100% { opacity: 0; transform: scale(1.75); }
+      0%   { opacity: 0.65; transform: scale(0.6); }
+      100% { opacity: 0; transform: scale(1.45); }
     }
     .pattern-dot {
+      position: relative;
+      z-index: 1;
       width: var(--p-dot);
       height: var(--p-dot);
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.34);
       will-change: transform;
-      transition: transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.08s ease;
+      transition: transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.1s ease;
     }
     .pattern-node.active .pattern-dot {
       background: #ffffff;
-      transform: scale(1.52);
-      box-shadow: 0 0 0 var(--p-ring) rgba(255, 255, 255, 0.16);
+      transform: scale(1.22);
     }
     .pattern-node.err .pattern-dot {
       background: #ff453a;
-      box-shadow: 0 0 0 calc(var(--p-ring) + 1px) rgba(255, 69, 58, 0.24);
+      transform: scale(1.18);
     }
     [data-theme="light"] .pattern-dot {
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(20, 22, 26, 0.28);
     }
     [data-theme="light"] .pattern-node::after {
-      border-color: rgba(0, 0, 0, 0.35);
+      border-color: rgba(20, 22, 26, 0.3);
     }
     [data-theme="light"] .pattern-node.active .pattern-dot {
-      background: #1d1d1f;
-      box-shadow: 0 0 0 var(--p-ring) rgba(0, 0, 0, 0.12);
+      background: #14161a;
+    }
+    [data-theme="light"] .pattern-node.err .pattern-dot {
+      background: #ff453a;
     }
 
     .lock-option-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
       margin-bottom: 14px;
     }
@@ -2201,6 +2250,417 @@
       background: rgba(10, 132, 255, 0.12);
       border-color: rgba(10, 132, 255, 0.35);
       color: #0066cc;
+    }
+
+    /* 12-DOT TAP-ORDER MATRIX LOCK */
+    .tapmatrix-shell {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tapmatrix-pad {
+      position: relative;
+      width: min(304px, 86vw);
+      height: min(228px, 64vw);
+      background: transparent;
+      border: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: visible;
+      transform: translateZ(0);
+    }
+    .tapmatrix-pad.is-err {
+      animation: patternErrShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    .tapmatrix-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 1;
+    }
+    .tapmatrix-seg-line {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.52);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+    .tapmatrix-trail {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.28);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    [data-theme="light"] .tapmatrix-seg-line {
+      stroke: rgba(20, 22, 26, 0.44);
+    }
+    [data-theme="light"] .tapmatrix-trail {
+      stroke: rgba(20, 22, 26, 0.22);
+    }
+    .tapmatrix-pad.is-stealth .tapmatrix-svg {
+      opacity: 0;
+    }
+    .tapmatrix-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      pointer-events: none;
+    }
+    .tapmatrix-node {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tapmatrix-dot {
+      position: relative;
+      width: clamp(48px, 13.5vw, 56px);
+      height: clamp(48px, 13.5vw, 56px);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1.32, 0.36, 1), background 0.12s ease, border-color 0.12s ease;
+    }
+    .tapmatrix-pad.is-stealth .tapmatrix-dot {
+      width: clamp(42px, 12vw, 48px);
+      height: clamp(42px, 12vw, 48px);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .tapmatrix-pad.is-stealth .tapmatrix-dot::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.44);
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+    [data-theme="light"] .tapmatrix-dot {
+      background: rgba(15, 23, 42, 0.045);
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    [data-theme="light"] .tapmatrix-pad.is-stealth .tapmatrix-dot {
+      background: rgba(15, 23, 42, 0.025);
+      border-color: rgba(15, 23, 42, 0.11);
+    }
+    [data-theme="light"] .tapmatrix-pad.is-stealth .tapmatrix-dot::after {
+      background: rgba(20, 22, 26, 0.34);
+    }
+    .tapmatrix-num {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+    .tapmatrix-pad.is-stealth .tapmatrix-num {
+      display: none;
+    }
+    .tapmatrix-node.has-count .tapmatrix-dot {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    [data-theme="light"] .tapmatrix-node.has-count .tapmatrix-dot {
+      background: rgba(20, 22, 26, 0.1);
+      border-color: rgba(20, 22, 26, 0.42);
+    }
+    .tapmatrix-node.is-pulse .tapmatrix-dot {
+      transform: scale(1.08);
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+    .tapmatrix-pad.is-stealth .tapmatrix-node.is-pulse .tapmatrix-dot {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.46);
+    }
+    .tapmatrix-pad.is-stealth .tapmatrix-node.is-pulse .tapmatrix-dot::after {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+    [data-theme="light"] .tapmatrix-node.is-pulse .tapmatrix-dot {
+      background: #14161a;
+      border-color: #14161a;
+    }
+    [data-theme="light"] .tapmatrix-pad.is-stealth .tapmatrix-node.is-pulse .tapmatrix-dot {
+      background: rgba(20, 22, 26, 0.12);
+      border-color: rgba(20, 22, 26, 0.42);
+    }
+    [data-theme="light"] .tapmatrix-pad.is-stealth .tapmatrix-node.is-pulse .tapmatrix-dot::after {
+      background: #14161a;
+    }
+    .tapmatrix-node.is-pulse .tapmatrix-num {
+      color: #0b0d13;
+    }
+    [data-theme="light"] .tapmatrix-node.is-pulse .tapmatrix-num {
+      color: #ffffff;
+    }
+    .tapmatrix-pad.is-err .tapmatrix-node .tapmatrix-dot {
+      border-color: rgba(255, 69, 58, 0.55);
+    }
+    .tapmatrix-pad.is-err .tapmatrix-node.has-count .tapmatrix-dot,
+    .tapmatrix-pad.is-err .tapmatrix-node.is-pulse .tapmatrix-dot {
+      background: rgba(255, 69, 58, 0.22);
+      border-color: #ff453a;
+    }
+    .tapmatrix-pad.is-stealth.is-err .tapmatrix-node .tapmatrix-dot::after {
+      background: rgba(255, 69, 58, 0.75);
+    }
+    .tapmatrix-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #0b0d13;
+      color: #0b0d13;
+      font-size: 9.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    [data-theme="light"] .tapmatrix-badge {
+      background: #14161a;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+    .tapmatrix-pad.is-stealth .tapmatrix-badge {
+      display: none;
+    }
+    .tapmatrix-meta-row {
+      width: min(304px, 86vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .tapmatrix-strength-txt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tapmatrix-strength-txt.is-good {
+      color: #30d158;
+    }
+    .tapmatrix-strength-txt.is-ultra {
+      color: var(--text);
+    }
+    [data-theme="light"] .tapmatrix-strength-txt.is-good {
+      color: #1e7e34;
+    }
+    .tapmatrix-seq-row {
+      width: min(304px, 86vw);
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px 4px;
+    }
+    [data-theme="light"] .tapmatrix-seq-row {
+      border-color: rgba(15, 23, 42, 0.09);
+      background: rgba(15, 23, 42, 0.025);
+    }
+    .tapmatrix-seq-empty {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .tapmatrix-seq-sep {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.45;
+      user-select: none;
+    }
+    .tapmatrix-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .tapmatrix-chip:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .tapmatrix-chip.is-selected {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    [data-theme="light"] .tapmatrix-chip:hover {
+      background: rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="light"] .tapmatrix-chip.is-selected {
+      background: rgba(20, 22, 26, 0.1);
+      border-color: rgba(20, 22, 26, 0.22);
+      color: #14161a;
+    }
+    .tapmatrix-chip em {
+      font-style: normal;
+      color: var(--text);
+      opacity: 0.72;
+      font-weight: 600;
+    }
+    .tapmatrix-chip.is-selected em {
+      opacity: 1;
+    }
+    .tapmatrix-controls {
+      width: min(304px, 86vw);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    [data-theme="light"] .tapmatrix-controls {
+      border-color: rgba(15, 23, 42, 0.1);
+      background: rgba(15, 23, 42, 0.03);
+    }
+    .tapmatrix-mini-btn {
+      min-height: 40px;
+      padding: 6px 4px;
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.12s ease, opacity 0.12s ease;
+    }
+    .tapmatrix-mini-btn:last-child {
+      border-right: none;
+    }
+    .tapmatrix-mini-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .tapmatrix-mini-btn:active:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .tapmatrix-mini-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+    [data-theme="light"] .tapmatrix-mini-btn {
+      border-right-color: rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="light"] .tapmatrix-mini-btn:hover:not(:disabled) {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="light"] .tapmatrix-mini-btn:active:not(:disabled) {
+      background: rgba(15, 23, 42, 0.09);
+    }
+    .tapmatrix-unlock-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 2px;
+    }
+    .tapmatrix-ghost-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+    }
+    .tapmatrix-ghost-btn:hover:not(:disabled) {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    [data-theme="light"] .tapmatrix-ghost-btn:hover:not(:disabled) {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .tapmatrix-ghost-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .acct-disable-btn {
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 69, 58, 0.28);
+      background: rgba(255, 69, 58, 0.1);
+      color: #ff6961;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .acct-disable-btn:hover {
+      background: rgba(255, 69, 58, 0.18);
+    }
+    .tapmatrix-prog-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 20px;
+      flex-wrap: wrap;
+      max-width: min(296px, 84vw);
+    }
+    .tapmatrix-prog-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.92;
+      animation: tapProgPop 0.14s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    [data-theme="light"] .tapmatrix-prog-dot {
+      background: #14161a;
+    }
+    @keyframes tapProgPop {
+      0% { transform: scale(0.5); opacity: 0.25; }
+      100% { transform: scale(1); opacity: 0.92; }
     }
     .lock-pass-form {
       width: 100%;
@@ -2294,12 +2754,12 @@
 
     /* APPLE APPEARANCE SETTINGS SHEET */
     #settingsModal.modal-backdrop {
-      background: rgba(0, 0, 0, 0.72);
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
+      background: rgba(0, 0, 0, 0.80);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
     [data-theme="light"] #settingsModal.modal-backdrop {
-      background: rgba(15, 23, 42, 0.38);
+      background: rgba(15, 23, 42, 0.44);
     }
     #settingsSheet.sheet {
       background: #121215;
@@ -2321,13 +2781,13 @@
       z-index: 25;
       margin: 0 -18px 16px;
       padding: 12px 18px 14px;
-      background: rgba(18, 18, 21, 0.84);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(18, 18, 21, 0.96);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     [data-theme="light"] .settings-sticky-top {
-      background: rgba(242, 242, 247, 0.88);
+      background: rgba(242, 242, 247, 0.96);
       border-bottom-color: rgba(15, 23, 42, 0.07);
     }
     .settings-sticky-top .sheet-handle {
@@ -2593,6 +3053,11 @@
     .set-tab-panel {
       animation: setTabFade 0.24s var(--ease-apple);
     }
+    .hidden,
+    #settingsPanelSettings.hidden,
+    #settingsPanelAccount.hidden {
+      display: none !important;
+    }
     @keyframes setTabFade {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -2835,8 +3300,6 @@
       border-radius: 999px;
       background-color: rgba(255, 255, 255, 0.07);
       background-image: var(--glass-sheen);
-      -webkit-backdrop-filter: var(--glass-blur);
-      backdrop-filter: var(--glass-blur);
       border: 1px solid rgba(255, 255, 255, 0.06);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
     }
@@ -3281,11 +3744,6 @@
 
     [data-theme="light"] .pin-dot { background: rgba(0, 0, 0, 0.16); }
     [data-theme="light"] .pin-dot.filled { background: #1d1d1f; }
-    [data-theme="light"] .pattern-dot { background: rgba(0, 0, 0, 0.22); }
-    [data-theme="light"] .pattern-node.active .pattern-dot {
-      background: #1d1d1f;
-      box-shadow: 0 0 0 var(--p-ring) rgba(0, 0, 0, 0.08);
-    }
 
     /* Clean Inline Sound Toggle Row */
     .settings-toggle-row {
@@ -4088,6 +4546,7 @@
     }
     #walletView.pouch-closed .stack-scroll {
       opacity: 0;
+      visibility: hidden;
     }
     #walletView.pouch-closed .dock-wrap {
       opacity: 0;
@@ -5770,7 +6229,10 @@
       padding-bottom: 0 !important;
     }
 
-    /* Apple Wallet-Style Stacked Layouts (Full Card Size) */
+    /* Apple Wallet-Style Stacked Layouts (Full Card Size, GPU-tuned) */
+    #walletView.stacked-mode .card-slot {
+      contain: layout style;
+    }
     #walletView.vertical-stacked-mode:not(.reorder-mode) .stack-track {
       gap: 0;
       --vstack-peek: clamp(54px, 14vw, 66px);
@@ -5783,30 +6245,21 @@
     }
     #walletView.vertical-stacked-mode:not(.reorder-mode) .card-face {
       box-shadow:
-        0 -10px 24px -6px rgba(0, 0, 0, 0.45),
-        0 20px 44px -14px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.72),
-        inset 1px 0 0 rgba(255, 255, 255, 0.12),
-        inset -1px 0 0 rgba(255, 255, 255, 0.12);
+        0 -6px 14px -4px rgba(0, 0, 0, 0.42),
+        0 10px 22px -8px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
     [data-theme="light"] #walletView.vertical-stacked-mode:not(.reorder-mode) .card-face {
       box-shadow:
-        0 -8px 20px -6px rgba(15, 23, 42, 0.20),
-        0 18px 36px -14px rgba(15, 23, 42, 0.36),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.72),
-        inset 1px 0 0 rgba(255, 255, 255, 0.12),
-        inset -1px 0 0 rgba(255, 255, 255, 0.12);
+        0 -5px 12px -4px rgba(15, 23, 42, 0.16),
+        0 10px 20px -8px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
     [data-theme="light"] #walletView.vertical-stacked-mode:not(.reorder-mode) .card-face.light-card {
       box-shadow:
-        0 -8px 20px -6px rgba(15, 23, 42, 0.16),
-        0 18px 36px -14px rgba(15, 23, 42, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.18),
-        inset 1px 0 0 rgba(255, 255, 255, 0.58),
-        inset -1px 0 0 rgba(255, 255, 255, 0.58);
+        0 -5px 12px -4px rgba(15, 23, 42, 0.14),
+        0 10px 20px -8px rgba(15, 23, 42, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
 
     #walletView.horizontal-stacked-mode:not(.reorder-mode) .stack-track {
@@ -5821,30 +6274,21 @@
     }
     #walletView.horizontal-stacked-mode:not(.reorder-mode) .card-face {
       box-shadow:
-        -12px 0 28px -8px rgba(0, 0, 0, 0.48),
-        0 20px 44px -14px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.72),
-        inset 1px 0 0 rgba(255, 255, 255, 0.14),
-        inset -1px 0 0 rgba(255, 255, 255, 0.12);
+        -8px 0 16px -6px rgba(0, 0, 0, 0.44),
+        0 10px 22px -8px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
     [data-theme="light"] #walletView.horizontal-stacked-mode:not(.reorder-mode) .card-face {
       box-shadow:
-        -10px 0 24px -8px rgba(15, 23, 42, 0.22),
-        0 18px 36px -14px rgba(15, 23, 42, 0.36),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.72),
-        inset 1px 0 0 rgba(255, 255, 255, 0.14),
-        inset -1px 0 0 rgba(255, 255, 255, 0.12);
+        -6px 0 14px -6px rgba(15, 23, 42, 0.18),
+        0 10px 20px -8px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
     [data-theme="light"] #walletView.horizontal-stacked-mode:not(.reorder-mode) .card-face.light-card {
       box-shadow:
-        -10px 0 24px -8px rgba(15, 23, 42, 0.16),
-        0 18px 36px -14px rgba(15, 23, 42, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.18),
-        inset 1px 0 0 rgba(255, 255, 255, 0.58),
-        inset -1px 0 0 rgba(255, 255, 255, 0.58);
+        -6px 0 14px -6px rgba(15, 23, 42, 0.14),
+        0 10px 20px -8px rgba(15, 23, 42, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
 
     .top-bar {
@@ -7619,10 +8063,10 @@
     }
     .stacked-sadapay-ribbon {
       position: absolute;
-      right: -14px;
-      bottom: -22px;
-      width: clamp(92px, 24vw, 114px);
-      height: clamp(92px, 24vw, 114px);
+      right: -18px;
+      bottom: -28px;
+      width: clamp(134px, 34vw, 166px);
+      height: clamp(134px, 34vw, 166px);
       pointer-events: none;
       z-index: 2;
     }
@@ -7640,20 +8084,36 @@
       height: clamp(26px, 6.8vw, 31px);
       filter: drop-shadow(0 1px 3px rgba(0, 26, 25, 0.36));
     }
-    .stacked-landscape-net-bl {
+    .stacked-plate-logo-pos {
       position: absolute;
+      top: 16px;
       left: 20px;
-      bottom: 14px;
       z-index: 4;
       pointer-events: none;
       display: inline-flex;
       align-items: center;
     }
+    .real-plate-card.real-sadapay .stacked-plate-logo-pos .real-logo {
+      filter: drop-shadow(0 1px 3px rgba(2, 74, 62, 0.42));
+    }
+    .real-plate-card.real-nayapay .stacked-plate-logo-pos .real-logo {
+      filter: drop-shadow(0 1px 3px rgba(120, 20, 0, 0.48));
+    }
+    .stacked-landscape-net-bl {
+      position: absolute;
+      left: 20px;
+      bottom: 12px;
+      z-index: 4;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.24));
+    }
     .stacked-landscape-net-bl .network-img.network-mastercard {
-      height: clamp(24px, 6.2vw, 29px);
+      height: clamp(42px, 12vw, 56px);
     }
     .stacked-landscape-net-bl .network-img.network-visa {
-      height: clamp(20px, 5.4vw, 25px);
+      height: clamp(28px, 7.8vw, 36px);
     }
     .stacked-landscape-net-br {
       position: absolute;
@@ -7670,20 +8130,20 @@
     .card-slot.stacked-landscape-card .real-plate-card.real-sadapay .real-plate-nick,
     .card-slot.stacked-landscape-card .real-plate-card.real-nayapay .real-plate-nick {
       top: 16px;
-      left: 20px;
-      right: auto;
-      text-align: left;
+      right: 18px;
+      left: auto;
+      text-align: right;
     }
     .card-slot.stacked-landscape-card .real-plate-card.real-sadapay .real-plate-overlay-meta {
       left: 20px;
       right: 26%;
-      bottom: 52px;
+      bottom: clamp(60px, 15.8vw, 74px);
       gap: 5px;
     }
     .card-slot.stacked-landscape-card .real-plate-card.real-nayapay .real-plate-overlay-meta {
       left: 20px;
-      right: 26%;
-      bottom: 48px;
+      right: 30%;
+      bottom: clamp(48px, 13vw, 58px);
       gap: 5px;
     }
     .card-slot.stacked-landscape-card .real-plate-card.real-zindigi .real-plate-nick {
@@ -8378,9 +8838,16 @@
       flex-shrink: 0;
       transition: background-color 0.16s ease, transform 0.16s var(--ease-apple);
     }
-    .card-flipper.is-flipping .card-eye-btn {
+    .card-flipper.is-flipping .card-eye-btn,
+    #walletView.stacked-mode:not(.card-focused) .card-eye-btn {
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+    #walletView.stacked-mode:not(.card-focused) .card-eye-btn {
+      background-color: rgba(14, 16, 22, 0.62);
+    }
+    #walletView.stacked-mode:not(.card-focused) .light-card .card-eye-btn {
+      background-color: rgba(255, 255, 255, 0.84);
     }
     .card-eye-btn svg {
       width: 14px;
@@ -8562,11 +9029,11 @@
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 90;
       background: rgba(0, 0, 0, 0.82);
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
       display: none; align-items: flex-end; justify-content: center;
     }
-    [data-theme="light"] .modal-backdrop { background: rgba(0, 0, 0, 0.48); }
+    [data-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.46); }
     .modal-backdrop.open { display: flex; }
 
     .sheet {
@@ -9627,6 +10094,75 @@
         }
       },
 
+      playCashSound() {
+        if (!this.enabled) return;
+        const ctx = this.unlock();
+        if (!ctx) return;
+        this.ensureNoiseBuf();
+
+        const trigger = () => {
+          const now = ctx.currentTime;
+
+          // 1. "Cha-" crisp mechanical drawer latch + coin slide burst
+          const latchOsc = ctx.createOscillator();
+          latchOsc.type = "triangle";
+          latchOsc.frequency.setValueAtTime(1480, now);
+          latchOsc.frequency.exponentialRampToValueAtTime(520, now + 0.020);
+          const latchGain = ctx.createGain();
+          latchGain.gain.setValueAtTime(0.0001, now);
+          latchGain.gain.linearRampToValueAtTime(0.14, now + 0.0015);
+          latchGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+          latchOsc.connect(latchGain).connect(ctx.destination);
+          latchOsc.start(now);
+          latchOsc.stop(now + 0.030);
+
+          if (this.noiseBuf) {
+            const slideSrc = ctx.createBufferSource();
+            slideSrc.buffer = this.noiseBuf;
+            const slideBP = ctx.createBiquadFilter();
+            slideBP.type = "bandpass";
+            slideBP.Q.value = 2.1;
+            slideBP.frequency.setValueAtTime(2900, now);
+            slideBP.frequency.exponentialRampToValueAtTime(1350, now + 0.045);
+            const slideGain = ctx.createGain();
+            slideGain.gain.setValueAtTime(0.0001, now);
+            slideGain.gain.linearRampToValueAtTime(0.16, now + 0.003);
+            slideGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.048);
+            slideSrc.connect(slideBP).connect(slideGain).connect(ctx.destination);
+            slideSrc.start(now);
+            slideSrc.stop(now + 0.054);
+          }
+
+          // 2. "-Ching!" bright double cash-register bell / coin chime
+          const strikes = [
+            { at: now + 0.062, freqs: [1975.53, 2637.02, 5274.04], amps: [0.11, 0.16, 0.06], dur: 0.42 },
+            { at: now + 0.112, freqs: [2637.02, 3322.44, 3951.07], amps: [0.09, 0.14, 0.075], dur: 0.40 }
+          ];
+          strikes.forEach((strike) => {
+            strike.freqs.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, strike.at);
+              const g = ctx.createGain();
+              const peak = strike.amps[idx];
+              const decay = strike.dur - idx * 0.06;
+              g.gain.setValueAtTime(0.0001, strike.at);
+              g.gain.linearRampToValueAtTime(peak, strike.at + 0.0022);
+              g.gain.exponentialRampToValueAtTime(0.0001, strike.at + decay);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(strike.at);
+              osc.stop(strike.at + decay + 0.015);
+            });
+          });
+        };
+
+        if (ctx.state === "suspended") {
+          ctx.resume().then(trigger).catch(() => {});
+        } else {
+          trigger();
+        }
+      },
+
       playWalletTap(opening = true) {
         if (typeof appHideWallet !== "undefined" && appHideWallet) {
           if (this.isFirstCardMetal()) {
@@ -10290,7 +10826,9 @@
     let cachedTopOffset = 84;
     let cachedCardH = 220;
     let cachedClientW = 0;
+    let cachedClientH = 0;
     let cachedMaxScroll = 0;
+    let lastPouchRenderIsMobile = window.innerWidth <= 430;
     let cachedStride = 260;
     let animRunning = false;
     let lastTime = 0;
@@ -10607,19 +11145,25 @@
       if (!profile?.lock_type || !profile?.lock_hash) return null;
       const { primaryHash, envelope } = extractPlainLockHash(profile.lock_hash);
       if (!primaryHash) return null;
-      const primaryLength = profile.lock_type === "pattern"
+      const primaryMethod = envelope?.m === "tapmatrix" ? "tapmatrix" : profile.lock_type;
+      const primaryLength = primaryMethod === "pattern"
         ? normalizePatternGridSize(profile.lock_length ?? envelope?.g)
-        : (profile.lock_length || null);
-      const secLength = profile.secondary_lock_type === "pattern"
+        : primaryMethod === "tapmatrix"
+          ? (Number(envelope?.tl ?? profile.lock_length) || null)
+          : (profile.lock_length || null);
+      const secMethod = envelope?.s?.method || profile.secondary_lock_type;
+      const secLength = secMethod === "pattern"
         ? normalizePatternGridSize(profile.secondary_lock_length ?? envelope?.s?.length)
-        : (profile.secondary_lock_length || null);
+        : secMethod === "tapmatrix"
+          ? (Number(envelope?.s?.length ?? profile.secondary_lock_length) || null)
+          : (profile.secondary_lock_length || null);
       return {
-        method: profile.lock_type,
+        method: primaryMethod,
         hash: primaryHash,
         length: primaryLength,
-        secondary: (profile.secondary_lock_type && profile.secondary_lock_hash) ? {
-          method: profile.secondary_lock_type,
-          hash: profile.secondary_lock_hash,
+        secondary: (secMethod && (profile.secondary_lock_hash || envelope?.s?.hash)) ? {
+          method: secMethod,
+          hash: profile.secondary_lock_hash || envelope?.s?.hash,
           length: secLength
         } : null
       };
@@ -10631,13 +11175,10 @@
       if (profile?._hasV2Envelope && profCfg) {
         return profCfg;
       }
-      if (localCfg && profCfg) {
-        if (!localCfg.secondary && profCfg.secondary) {
-          return { ...localCfg, secondary: profCfg.secondary };
-        }
+      if (localCfg) {
         return localCfg;
       }
-      return localCfg || profCfg || null;
+      return profCfg || null;
     }
 
     function normalizeRecoveryOptions(opts) {
@@ -10681,18 +11222,22 @@
           ? normalizePatternGridSize(envelope.s.length)
           : (envelope.s.length || null)
       } : null;
+      const resolvedPrimaryMethod = envelope.m === "tapmatrix" ? "tapmatrix" : row.lock_type;
       const envGrid = envelope.g != null ? normalizePatternGridSize(envelope.g) : null;
-      const resolvedPrimaryLength = row.lock_type === "pattern"
+      const resolvedPrimaryLength = resolvedPrimaryMethod === "pattern"
         ? normalizePatternGridSize(envGrid ?? row.lock_length)
-        : (row.lock_length ?? null);
+        : resolvedPrimaryMethod === "tapmatrix"
+          ? (Number(envelope.tl ?? row.lock_length) || null)
+          : (row.lock_length ?? null);
       return {
         ...row,
+        lock_type: resolvedPrimaryMethod,
         lock_hash: primaryHash,
         lock_length: resolvedPrimaryLength,
         phone_number: phone || "",
-        secondary_lock_type: row.secondary_lock_type || sec?.method || null,
-        secondary_lock_hash: row.secondary_lock_hash || sec?.hash || null,
-        secondary_lock_length: row.secondary_lock_length ?? sec?.length ?? null,
+        secondary_lock_type: sec ? sec.method : null,
+        secondary_lock_hash: sec ? sec.hash : null,
+        secondary_lock_length: sec ? sec.length : null,
         security_notice_v2_seen: Boolean(row.security_notice_v2_seen || envelope.n),
         card_order: Array.isArray(envelope.o) ? envelope.o : (Array.isArray(row.card_order) ? row.card_order : null),
         gpay_linked: Array.isArray(envelope.gp) ? envelope.gp.map(String) : (Array.isArray(row.gpay_linked) ? row.gpay_linked.map(String) : null),
@@ -10723,12 +11268,18 @@
         ? normalizePatternGridSize(rawLength)
         : rawLength;
 
-      if (overrides.secondary_lock_hash === undefined && !merged.secondary_lock_hash && localCfg?.secondary) {
-        merged.secondary_lock_type = localCfg.secondary.method;
-        merged.secondary_lock_hash = localCfg.secondary.hash;
-        merged.secondary_lock_length = localCfg.secondary.method === "pattern"
-          ? normalizePatternGridSize(localCfg.secondary.length)
-          : (localCfg.secondary.length || null);
+      if (overrides.secondary_lock_hash === undefined) {
+        if (localCfg?.secondary) {
+          merged.secondary_lock_type = localCfg.secondary.method;
+          merged.secondary_lock_hash = localCfg.secondary.hash;
+          merged.secondary_lock_length = localCfg.secondary.method === "pattern"
+            ? normalizePatternGridSize(localCfg.secondary.length)
+            : (localCfg.secondary.length || null);
+        } else if (localCfg) {
+          merged.secondary_lock_type = null;
+          merged.secondary_lock_hash = null;
+          merged.secondary_lock_length = null;
+        }
       }
       delete merged._hasV2Envelope;
       return merged;
@@ -10750,12 +11301,16 @@
       const gridSize = profile?.lock_type === "pattern"
         ? normalizePatternGridSize(profile?.lock_length)
         : null;
+      const tapTotalLen = profile?.lock_type === "tapmatrix"
+        ? (Number(profile?.lock_length) || null)
+        : null;
       const orderIds = Array.isArray(profile?.card_order) ? profile.card_order.map(String) : null;
       const gpayLinkedIds = Array.isArray(profile?.gpay_linked) ? [...new Set(profile.gpay_linked.map(String))] : null;
       const normRec = normalizeRecoveryOptions(profile?.recovery_options);
       const encRecovery = normRec ? await encryptVaultField(JSON.stringify(normRec), uid) : "";
       return `v2:${JSON.stringify({
         h: primaryHash,
+        ...(profile?.lock_type === "tapmatrix" ? { m: "tapmatrix", tl: tapTotalLen } : {}),
         g: gridSize,
         s: sec,
         p: encPhone,
@@ -10808,12 +11363,26 @@
           updated_at: nowIso
         };
 
-        if (await writeRow(coreRow)) return true;
-
-        if (merged.lock_type === "pattern" && coreRow.lock_length !== null) {
-          return await writeRow({ ...coreRow, lock_length: null });
+        let wrote = await writeRow(coreRow);
+        if (!wrote && merged.lock_type === "tapmatrix") {
+          wrote = await writeRow({ ...coreRow, lock_type: "pattern", lock_length: null });
         }
-        return false;
+        if (!wrote && merged.lock_type === "pattern" && coreRow.lock_length !== null) {
+          wrote = await writeRow({ ...coreRow, lock_length: null });
+        }
+        if (wrote && !merged.secondary_lock_hash) {
+          try {
+            await sb
+              .from("device_profiles")
+              .update({
+                secondary_lock_type: null,
+                secondary_lock_hash: null,
+                secondary_lock_length: null
+              })
+              .eq("device_ip", handle);
+          } catch {}
+        }
+        return wrote;
       } catch {
         return false;
       }
@@ -11283,7 +11852,7 @@
     function profileCacheKey(uid) { return `wallet_profile_cache_${uid}`; }
 
     function isValidLockSub(sub) {
-      return Boolean(sub && (sub.method === "pin" || sub.method === "pattern" || sub.method === "password") && sub.hash);
+      return Boolean(sub && (sub.method === "pin" || sub.method === "pattern" || sub.method === "password" || sub.method === "tapmatrix") && sub.hash);
     }
 
     function getVaultLockConfig(uid) {
@@ -11738,10 +12307,420 @@
       btnEl.setAttribute("aria-label", show ? "Hide password" : "Show password");
     }
 
+    const TAPMATRIX_MIN_MOVES = 6;
+
+    function calcTapMatrixCombos(tokens) {
+      if (!Array.isArray(tokens) || !tokens.length) return 0;
+      let total = 1;
+      for (const tk of tokens) {
+        total *= String(tk).startsWith("s") ? 132 : 12;
+      }
+      return total;
+    }
+
+    function formatTapMatrixComboLabel(combos) {
+      if (!combos || combos < 12) return "0 combos";
+      if (combos >= 1e15) return `${(combos / 1e15).toFixed(1).replace(/\.0$/, "")}Q+ combos`;
+      if (combos >= 1e12) return `${(combos / 1e12).toFixed(1).replace(/\.0$/, "")}T+ combos`;
+      if (combos >= 1e9) return `${(combos / 1e9).toFixed(1).replace(/\.0$/, "")}B+ combos`;
+      if (combos >= 1e6) return `${(combos / 1e6).toFixed(1).replace(/\.0$/, "")}M+ combos`;
+      if (combos >= 1e3) return `${(combos / 1e3).toFixed(1).replace(/\.0$/, "")}K+ combos`;
+      return `${Math.round(combos)} combos`;
+    }
+
+    function groupTapMatrixTokens(tokens) {
+      const groups = [];
+      for (let i = 0; i < (tokens?.length || 0); i++) {
+        const tk = String(tokens[i]);
+        if (tk.startsWith("t")) {
+          const idx = Number(tk.slice(1));
+          const last = groups[groups.length - 1];
+          if (last && last.type === "tap" && last.idx === idx) {
+            last.count++;
+            last.endIndex = i;
+          } else {
+            groups.push({ type: "tap", idx, count: 1, startIndex: i, endIndex: i });
+          }
+        } else if (tk.startsWith("s")) {
+          const [a, b] = tk.slice(1).split("-").map(Number);
+          groups.push({ type: "swipe", from: a, to: b, count: 1, startIndex: i, endIndex: i });
+        }
+      }
+      return groups;
+    }
+
+    function tapMatrixMarkup(prefix, { setup = false, stealth = false, showManualUnlock = false } = {}) {
+      const padClass = stealth ? "tapmatrix-pad is-stealth" : "tapmatrix-pad";
+      const dotsHTML = Array.from({ length: 12 }, (_, i) => `
+        <div class="tapmatrix-node" data-idx="${i}">
+          <span class="tapmatrix-dot"><span class="tapmatrix-num">${i + 1}</span><span class="tapmatrix-badge" style="display:none;"></span></span>
+        </div>
+      `).join("");
+
+      const setupInfoHTML = setup ? `
+        <div class="tapmatrix-meta-row">
+          <span id="${prefix}MovesLbl">0 / ${TAPMATRIX_MIN_MOVES}+ moves</span>
+          <span class="tapmatrix-strength-txt" id="${prefix}ComboPill">Min ${TAPMATRIX_MIN_MOVES} moves</span>
+        </div>
+        <div class="tapmatrix-seq-row" id="${prefix}SeqRow">
+          <span class="tapmatrix-seq-empty">Tap dots (repeat for &times;2, &times;3&hellip;) or swipe dot&rarr;dot</span>
+        </div>
+        <div class="tapmatrix-controls">
+          <button type="button" class="tapmatrix-mini-btn" id="${prefix}MinusBtn" disabled>&minus;1</button>
+          <button type="button" class="tapmatrix-mini-btn" id="${prefix}PlusBtn" disabled>+1</button>
+          <button type="button" class="tapmatrix-mini-btn" id="${prefix}UndoBtn" disabled>Undo</button>
+          <button type="button" class="tapmatrix-mini-btn" id="${prefix}ClearBtn" disabled>Clear</button>
+        </div>
+        <button type="button" class="save-primary" id="${prefix}ContinueBtn" style="margin-top:4px;" disabled>Continue</button>
+      ` : `
+        <div class="tapmatrix-prog-dots" id="${prefix}ProgDots"></div>
+        <div class="tapmatrix-unlock-actions">
+          <button type="button" class="tapmatrix-ghost-btn" id="${prefix}UndoBtn" disabled>Undo</button>
+          <button type="button" class="tapmatrix-ghost-btn" id="${prefix}ClearBtn" disabled>Clear</button>
+        </div>
+        ${showManualUnlock ? `<button type="button" class="save-primary" id="${prefix}UnlockBtn" style="margin-top:4px;" disabled>Unlock</button>` : ""}
+      `;
+
+      return `
+        <div class="tapmatrix-shell" id="${prefix}Shell">
+          <div class="${padClass}" id="${prefix}Pad">
+            <svg class="tapmatrix-svg" viewBox="0 0 292 216"></svg>
+            <div class="tapmatrix-grid">${dotsHTML}</div>
+          </div>
+          ${setupInfoHTML}
+        </div>
+      `;
+    }
+
+    function createTapMatrixController(prefix, opts = {}) {
+      const shell = document.getElementById(`${prefix}Shell`);
+      const padEl = document.getElementById(`${prefix}Pad`);
+      if (!shell || !padEl) return null;
+
+      const setup = Boolean(opts.setup);
+      const stealth = Boolean(opts.stealth);
+      const targetLength = Number(opts.targetLength) || 0;
+      const minMoves = Number(opts.minMoves) || TAPMATRIX_MIN_MOVES;
+      const svg = padEl.querySelector(".tapmatrix-svg");
+      const nodes = [...padEl.querySelectorAll(".tapmatrix-node")];
+      const seqRow = document.getElementById(`${prefix}SeqRow`);
+      const movesLbl = document.getElementById(`${prefix}MovesLbl`);
+      const comboPill = document.getElementById(`${prefix}ComboPill`);
+      const minusBtn = document.getElementById(`${prefix}MinusBtn`);
+      const plusBtn = document.getElementById(`${prefix}PlusBtn`);
+      const undoBtn = document.getElementById(`${prefix}UndoBtn`);
+      const clearBtn = document.getElementById(`${prefix}ClearBtn`);
+      const continueBtn = document.getElementById(`${prefix}ContinueBtn`);
+      const unlockBtn = document.getElementById(`${prefix}UnlockBtn`);
+      const progDots = document.getElementById(`${prefix}ProgDots`);
+
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const COLS = 4, ROWS = 3;
+      const CELL_W = 292 / COLS;
+      const CELL_H = 216 / ROWS;
+      const HIT_R = 32;
+      const NODE_CENTERS = Array.from({ length: 12 }, (_, idx) => ({
+        x: ((idx % COLS) + 0.5) * CELL_W,
+        y: (Math.floor(idx / COLS) + 0.5) * CELL_H
+      }));
+
+      svg.innerHTML = `<g class="tapmatrix-segs"></g><line class="tapmatrix-trail" style="opacity:0;" />`;
+      const segsEl = svg.querySelector(".tapmatrix-segs");
+      const trailEl = svg.querySelector(".tapmatrix-trail");
+
+      let tokens = [];
+      let selectedGroupIdx = -1;
+      let busy = false;
+      let activePid = null;
+      let startNodeIdx = null;
+      let downClient = null;
+      let cachedRect = null;
+
+      const nodeAtClient = (cx, cy) => {
+        if (!cachedRect || !cachedRect.width) cachedRect = padEl.getBoundingClientRect();
+        const x = ((cx - cachedRect.left) / cachedRect.width) * 292;
+        const y = ((cy - cachedRect.top) / cachedRect.height) * 216;
+        let bestIdx = null;
+        let bestDistSq = HIT_R * HIT_R;
+        for (let i = 0; i < 12; i++) {
+          const dx = x - NODE_CENTERS[i].x;
+          const dy = y - NODE_CENTERS[i].y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 <= bestDistSq) {
+            bestDistSq = d2;
+            bestIdx = i;
+          }
+        }
+        return { idx: bestIdx, x, y };
+      };
+
+      const pulseNode = idx => {
+        const node = nodes[idx];
+        if (!node) return;
+        clearTimeout(node._pulseTimer);
+        node.classList.remove("is-pulse");
+        void node.offsetWidth;
+        node.classList.add("is-pulse");
+        node._pulseTimer = setTimeout(() => node.classList.remove("is-pulse"), 180);
+      };
+
+      const renderState = () => {
+        const groups = groupTapMatrixTokens(tokens);
+        if (selectedGroupIdx >= groups.length) selectedGroupIdx = groups.length - 1;
+        if (selectedGroupIdx < 0 && groups.length) selectedGroupIdx = groups.length - 1;
+
+        if (!stealth) {
+          const perDotTotal = new Array(12).fill(0);
+          for (const tk of tokens) {
+            if (tk.startsWith("t")) perDotTotal[Number(tk.slice(1))]++;
+          }
+          nodes.forEach((n, i) => {
+            const cnt = perDotTotal[i];
+            n.classList.toggle("has-count", cnt > 0);
+            const badge = n.querySelector(".tapmatrix-badge");
+            if (badge) {
+              if (cnt > 0) {
+                badge.textContent = `\u00d7${cnt}`;
+                badge.style.display = "inline-flex";
+              } else {
+                badge.style.display = "none";
+              }
+            }
+          });
+          segsEl.innerHTML = "";
+          for (const g of groups) {
+            if (g.type === "swipe") {
+              const a = NODE_CENTERS[g.from];
+              const b = NODE_CENTERS[g.to];
+              const line = document.createElementNS(SVG_NS, "line");
+              line.setAttribute("x1", a.x);
+              line.setAttribute("y1", a.y);
+              line.setAttribute("x2", b.x);
+              line.setAttribute("y2", b.y);
+              line.setAttribute("class", "tapmatrix-seg-line");
+              segsEl.appendChild(line);
+            }
+          }
+        }
+
+        if (setup && seqRow) {
+          if (!groups.length) {
+            seqRow.innerHTML = `<span class="tapmatrix-seq-empty">Tap dots (repeat for &times;2, &times;3&hellip;) or swipe dot&rarr;dot</span>`;
+          } else {
+            seqRow.innerHTML = groups.map((g, gi) => {
+              const sel = gi === selectedGroupIdx ? "is-selected" : "";
+              const sep = gi > 0 ? `<span class="tapmatrix-seq-sep">&middot;</span>` : "";
+              if (g.type === "swipe") {
+                return `${sep}<button type="button" class="tapmatrix-chip ${sel}" data-gidx="${gi}">${g.from + 1}&rarr;${g.to + 1}</button>`;
+              }
+              const cntHTML = g.count > 1 ? ` <em>&times;${g.count}</em>` : "";
+              return `${sep}<button type="button" class="tapmatrix-chip ${sel}" data-gidx="${gi}">${g.idx + 1}${cntHTML}</button>`;
+            }).join("");
+            seqRow.querySelectorAll(".tapmatrix-chip").forEach(btn => {
+              btn.onclick = () => {
+                selectedGroupIdx = Number(btn.dataset.gidx);
+                renderState();
+              };
+            });
+          }
+
+          const combos = calcTapMatrixCombos(tokens);
+          if (movesLbl) {
+            movesLbl.textContent = `${tokens.length} move${tokens.length === 1 ? "" : "s"}`;
+          }
+          if (comboPill) {
+            if (tokens.length < minMoves) {
+              const left = minMoves - tokens.length;
+              comboPill.textContent = `Add ${left} more (min ${minMoves})`;
+              comboPill.className = "tapmatrix-strength-txt";
+            } else if (combos >= 4e8) {
+              comboPill.textContent = `Ultra \u00b7 ${formatTapMatrixComboLabel(combos)}`;
+              comboPill.className = "tapmatrix-strength-txt is-ultra";
+            } else {
+              comboPill.textContent = `Strong \u00b7 ${formatTapMatrixComboLabel(combos)}`;
+              comboPill.className = "tapmatrix-strength-txt is-good";
+            }
+          }
+
+          const selGroup = groups[selectedGroupIdx];
+          const canEditTap = Boolean(selGroup && selGroup.type === "tap");
+          if (minusBtn) minusBtn.disabled = !canEditTap || selGroup.count <= 1;
+          if (plusBtn) plusBtn.disabled = !canEditTap || selGroup.count >= 9;
+          if (continueBtn) continueBtn.disabled = tokens.length < minMoves || busy;
+        }
+
+        if (progDots) {
+          progDots.innerHTML = Array.from({ length: tokens.length }, () => `<span class="tapmatrix-prog-dot"></span>`).join("");
+        }
+        if (undoBtn) undoBtn.disabled = tokens.length === 0 || busy;
+        if (clearBtn) clearBtn.disabled = tokens.length === 0 || busy;
+        if (unlockBtn) unlockBtn.disabled = tokens.length === 0 || busy;
+      };
+
+      const pushToken = tk => {
+        if (busy) return;
+        if (tokens.length >= 24) return;
+        tokens.push(tk);
+        const groups = groupTapMatrixTokens(tokens);
+        selectedGroupIdx = groups.length - 1;
+        SoundFX.playPinTick();
+        renderState();
+        if (targetLength > 0 && tokens.length >= targetLength) {
+          busy = true;
+          const finalTokens = [...tokens];
+          setTimeout(() => {
+            opts.onComplete?.(finalTokens, api);
+          }, 55);
+        }
+      };
+
+      padEl.addEventListener("pointerdown", e => {
+        if (busy) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        SoundFX.unlock();
+        padEl.setPointerCapture?.(e.pointerId);
+        cachedRect = padEl.getBoundingClientRect();
+        activePid = e.pointerId;
+        downClient = { x: e.clientX, y: e.clientY };
+        const hit = nodeAtClient(e.clientX, e.clientY);
+        startNodeIdx = hit.idx;
+        if (startNodeIdx !== null) {
+          pulseNode(startNodeIdx);
+          if (!stealth) {
+            const c = NODE_CENTERS[startNodeIdx];
+            trailEl.setAttribute("x1", c.x);
+            trailEl.setAttribute("y1", c.y);
+            trailEl.setAttribute("x2", c.x);
+            trailEl.setAttribute("y2", c.y);
+          }
+        }
+      });
+
+      padEl.addEventListener("pointermove", e => {
+        if (busy || activePid !== e.pointerId || startNodeIdx === null || stealth) return;
+        const pos = nodeAtClient(e.clientX, e.clientY);
+        const c = NODE_CENTERS[startNodeIdx];
+        const distSq = downClient ? ((e.clientX - downClient.x) ** 2 + (e.clientY - downClient.y) ** 2) : 0;
+        if (distSq > 256) {
+          trailEl.setAttribute("x1", c.x);
+          trailEl.setAttribute("y1", c.y);
+          trailEl.setAttribute("x2", Math.max(0, Math.min(292, pos.x)).toFixed(1));
+          trailEl.setAttribute("y2", Math.max(0, Math.min(216, pos.y)).toFixed(1));
+          trailEl.style.opacity = "1";
+        } else {
+          trailEl.style.opacity = "0";
+        }
+      });
+
+      const handlePointerEnd = e => {
+        if (activePid !== e.pointerId) return;
+        activePid = null;
+        trailEl.style.opacity = "0";
+        if (busy || startNodeIdx === null) {
+          startNodeIdx = null;
+          downClient = null;
+          return;
+        }
+        const upHit = nodeAtClient(e.clientX, e.clientY);
+        const movedDistSq = downClient ? ((e.clientX - downClient.x) ** 2 + (e.clientY - downClient.y) ** 2) : 0;
+        if (upHit.idx !== null && upHit.idx !== startNodeIdx && movedDistSq > 324) {
+          pulseNode(upHit.idx);
+          pushToken(`s${startNodeIdx}-${upHit.idx}`);
+        } else {
+          pushToken(`t${startNodeIdx}`);
+        }
+        startNodeIdx = null;
+        downClient = null;
+      };
+
+      padEl.addEventListener("pointerup", handlePointerEnd);
+      padEl.addEventListener("pointercancel", handlePointerEnd);
+
+      if (minusBtn) {
+        minusBtn.onclick = () => {
+          if (busy) return;
+          const groups = groupTapMatrixTokens(tokens);
+          const g = groups[selectedGroupIdx];
+          if (!g || g.type !== "tap" || g.count <= 1) return;
+          tokens.splice(g.endIndex, 1);
+          SoundFX.playPinTick();
+          renderState();
+        };
+      }
+      if (plusBtn) {
+        plusBtn.onclick = () => {
+          if (busy || tokens.length >= 24) return;
+          const groups = groupTapMatrixTokens(tokens);
+          const g = groups[selectedGroupIdx];
+          if (!g || g.type !== "tap" || g.count >= 9) return;
+          tokens.splice(g.endIndex + 1, 0, `t${g.idx}`);
+          SoundFX.playPinTick();
+          renderState();
+        };
+      }
+      if (undoBtn) {
+        undoBtn.onclick = () => {
+          if (busy || !tokens.length) return;
+          tokens.pop();
+          const groups = groupTapMatrixTokens(tokens);
+          selectedGroupIdx = groups.length - 1;
+          SoundFX.playPinTick();
+          renderState();
+        };
+      }
+      if (clearBtn) {
+        clearBtn.onclick = () => {
+          if (busy || !tokens.length) return;
+          tokens = [];
+          selectedGroupIdx = -1;
+          SoundFX.playPinTick();
+          renderState();
+        };
+      }
+      if (continueBtn) {
+        continueBtn.onclick = () => {
+          if (busy || tokens.length < minMoves) return;
+          opts.onComplete?.([...tokens], api);
+        };
+      }
+      if (unlockBtn) {
+        unlockBtn.onclick = () => {
+          if (busy || !tokens.length) return;
+          opts.onComplete?.([...tokens], api);
+        };
+      }
+
+      const api = {
+        reset: () => {
+          busy = false;
+          tokens = [];
+          selectedGroupIdx = -1;
+          padEl.classList.remove("is-err");
+          renderState();
+        },
+        flashError: () => {
+          busy = true;
+          padEl.classList.remove("is-err");
+          void padEl.offsetWidth;
+          padEl.classList.add("is-err");
+          setTimeout(() => {
+            padEl.classList.remove("is-err");
+            api.reset();
+          }, 420);
+        },
+        getTokens: () => [...tokens]
+      };
+
+      renderState();
+      return api;
+    }
+
     function describeLockPrompt(sub) {
       if (!sub) return "Enter your lock";
       if (sub.method === "pin") return `Enter ${sub.length || 4}-digit PIN`;
       if (sub.method === "password") return "Enter your text password";
+      if (sub.method === "tapmatrix") return "Tap your 12-dot finger order";
       const grid = normalizePatternGridSize(sub.length);
       return `Draw your ${grid}\u00d7${grid} unlock pattern`;
     }
@@ -11870,7 +12849,7 @@
       const activeSub = lockStage === "layer2" ? cfg.secondary : cfg;
       const activePatternGrid = activeSub.method === "pattern" ? normalizePatternGridSize(activeSub.length) : 4;
       const defaultPrompt = lockStage === "layer2"
-        ? `Enter secondary ${activeSub.method === "pin" ? `${activeSub.length || 4}-digit PIN` : activeSub.method === "password" ? "password" : `${activePatternGrid}\u00d7${activePatternGrid} pattern`}`
+        ? `Enter secondary ${activeSub.method === "pin" ? `${activeSub.length || 4}-digit PIN` : activeSub.method === "password" ? "password" : activeSub.method === "tapmatrix" ? "12-dot finger order" : `${activePatternGrid}\u00d7${activePatternGrid} pattern`}`
         : describeLockPrompt(activeSub);
       const statusText = customStatus || defaultPrompt;
 
@@ -11897,6 +12876,12 @@
             <button type="submit" class="save-primary">${lockStage === "layer2" ? "Verify & Unlock" : "Unlock Vault"}</button>
           </form>
         `;
+      } else if (activeSub.method === "tapmatrix") {
+        inputHTML = tapMatrixMarkup("unlockTapMatrix", {
+          setup: false,
+          stealth: true,
+          showManualUnlock: !(Number(activeSub.length) > 0)
+        });
       } else {
         inputHTML = patternGridMarkup("unlockPatternPad", activePatternGrid);
       }
@@ -11920,7 +12905,22 @@
 
       showView("lockView");
 
-      if (activeSub.method === "pattern") {
+      if (activeSub.method === "tapmatrix") {
+        createTapMatrixController("unlockTapMatrix", {
+          setup: false,
+          stealth: true,
+          targetLength: Number(activeSub.length) || 0,
+          onComplete: async (tokens, ctrl) => {
+            const h = await hashVaultSecret(tokens.join("|"), uid);
+            if (h === activeSub.hash) {
+              await handleLockStageSuccess();
+            } else {
+              ctrl.flashError();
+              handleLockStageFailure("Incorrect tap order");
+            }
+          }
+        });
+      } else if (activeSub.method === "pattern") {
         const wrap = panel.querySelector("#unlockPatternPad");
         createPatternController(wrap, async (seq, ctrl) => {
           if (seq.length < 4) {
@@ -12467,7 +13467,9 @@
         ? (length || 4)
         : method === "pattern"
           ? normalizePatternGridSize(length)
-          : null;
+          : method === "tapmatrix"
+            ? (Number(length) || null)
+            : null;
       const lockCfg = {
         method,
         hash,
@@ -12519,6 +13521,35 @@
       await loadUserCards();
     }
 
+    function attachOnboardTapMatrixController() {
+      const isConfirm = onboardState.lockStep === 2;
+      const firstTokens = isConfirm && onboardState.firstSecret ? onboardState.firstSecret.split("|") : [];
+      createTapMatrixController("onboardTapMatrix", {
+        setup: !isConfirm,
+        stealth: isConfirm,
+        targetLength: isConfirm ? firstTokens.length : 0,
+        minMoves: TAPMATRIX_MIN_MOVES,
+        onComplete: async (tokens, ctrl) => {
+          const code = tokens.join("|");
+          if (!isConfirm) {
+            onboardState.firstSecret = code;
+            onboardState.lockStep = 2;
+            renderOnboardingView();
+          } else if (code === onboardState.firstSecret) {
+            await completeMandatoryOnboarding("tapmatrix", code, tokens.length);
+          } else {
+            ctrl.flashError();
+            toast("Tap order didn't match — try again");
+            setTimeout(() => {
+              onboardState.lockStep = 1;
+              onboardState.firstSecret = "";
+              renderOnboardingView();
+            }, 430);
+          }
+        }
+      });
+    }
+
     function renderOnboardingView() {
       const card = document.getElementById("onboardingCard");
       if (!card) return;
@@ -12534,6 +13565,14 @@
             ${Array.from({ length: 4 }, () => `<span class="pin-dot"></span>`).join("")}
           </div>
           ${pinPadMarkup("pressOnboardPin", "clearOnboardPin", "backspaceOnboardPin")}
+        `;
+      } else if (onboardState.lockType === "tapmatrix") {
+        const isConfirm = onboardState.lockStep === 2;
+        lockBody = `
+          <p class="auth-sub" style="margin-bottom:12px;" id="onboardLockPrompt">
+            ${isConfirm ? "Re-enter your exact 12-dot tap order to confirm" : "Tap dots in order & set number of times each"}
+          </p>
+          ${tapMatrixMarkup("onboardTapMatrix", { setup: !isConfirm, stealth: isConfirm })}
         `;
       } else if (onboardState.lockType === "password") {
         lockBody = `
@@ -12572,7 +13611,7 @@
         `;
       }
 
-      const tabIdx = onboardState.lockType === "pin" ? 0 : onboardState.lockType === "pattern" ? 1 : 2;
+      const tabIdx = onboardState.lockType === "pin" ? 0 : onboardState.lockType === "pattern" ? 1 : onboardState.lockType === "tapmatrix" ? 2 : 3;
       let tabsEl = card.querySelector("#onboardLockTabs");
       let bodyEl = card.querySelector("#onboardLockBody");
       let metaEl = card.querySelector("#onboardHandleMeta");
@@ -12582,11 +13621,12 @@
           <div class="auth-emblem">${blingaLogoSVG("onboard2")}</div>
           <h2>Set Vault Lock</h2>
           <p class="onboard-handle-meta" id="onboardHandleMeta"></p>
-          <div class="auth-tabs three-col has-thumb" id="onboardLockTabs" data-idx="${tabIdx}" style="margin-bottom:18px;">
+          <div class="auth-tabs four-col has-thumb" id="onboardLockTabs" data-idx="${tabIdx}" style="margin-bottom:18px;">
             <span class="auth-tab-thumb" aria-hidden="true"></span>
-            <button type="button" class="auth-tab ${tabIdx === 0 ? "active" : ""}" onclick="setOnboardLockType('pin')">4-Digit PIN</button>
+            <button type="button" class="auth-tab ${tabIdx === 0 ? "active" : ""}" onclick="setOnboardLockType('pin')">PIN</button>
             <button type="button" class="auth-tab ${tabIdx === 1 ? "active" : ""}" onclick="setOnboardLockType('pattern')">Pattern</button>
-            <button type="button" class="auth-tab ${tabIdx === 2 ? "active" : ""}" onclick="setOnboardLockType('password')">Password</button>
+            <button type="button" class="auth-tab ${tabIdx === 2 ? "active" : ""}" onclick="setOnboardLockType('tapmatrix')">12-Dot</button>
+            <button type="button" class="auth-tab ${tabIdx === 3 ? "active" : ""}" onclick="setOnboardLockType('password')">Password</button>
           </div>
           <div id="onboardLockBody" style="width:100%;"></div>
           <div class="auth-foot-links" style="margin-top:8px;">
@@ -12608,6 +13648,8 @@
       if (onboardState.lockType === "pattern") {
         const grid = normalizePatternGridSize(onboardState.patternGrid);
         attachOnboardPatternController(card.querySelector("#onboardPatternPad"), grid);
+      } else if (onboardState.lockType === "tapmatrix") {
+        attachOnboardTapMatrixController();
       }
     }
 
@@ -12630,7 +13672,7 @@
     /* LOCK SETUP MODAL (PRIMARY + DUAL LAYER 2 PASSWORD SECURITY) */
     let setupState = {
       target: "primary", // "primary" | "secondary"
-      type: "pin",       // "pin" | "pattern" | "password"
+      type: "pin",       // "pin" | "pattern" | "tapmatrix" | "password"
       pinLen: 4,
       patternGrid: 4,
       step: 1,
@@ -12640,16 +13682,18 @@
     function openLockSetupModal(target = "primary") {
       const uid = activeLockUid();
       if (!uid) return;
-      const existing = getVaultLockConfig(uid);
+      const existing = resolveBestLockConfig(uid, currentProfile) || getVaultLockConfig(uid);
       const isSecondary = target === "secondary";
       const refCfg = isSecondary ? existing?.secondary : existing;
       setupState = {
         target: isSecondary ? "secondary" : "primary",
         type: refCfg?.method === "pattern"
           ? "pattern"
-          : refCfg?.method === "password"
-            ? "password"
-            : (isSecondary ? "password" : "pin"),
+          : refCfg?.method === "tapmatrix"
+            ? "tapmatrix"
+            : refCfg?.method === "password"
+              ? "password"
+              : (isSecondary ? "password" : "pin"),
         pinLen: refCfg?.method === "pin" ? (refCfg?.length || 4) : 4,
         patternGrid: refCfg?.method === "pattern" ? normalizePatternGridSize(refCfg?.length) : 4,
         step: 1,
@@ -12745,10 +13789,39 @@
       }
     }
 
+    function attachSetupTapMatrixController() {
+      const isConfirm = setupState.step === 2;
+      const firstTokens = isConfirm && setupState.firstSecret ? setupState.firstSecret.split("|") : [];
+      createTapMatrixController("setupTapMatrix", {
+        setup: !isConfirm,
+        stealth: isConfirm,
+        targetLength: isConfirm ? firstTokens.length : 0,
+        minMoves: TAPMATRIX_MIN_MOVES,
+        onComplete: async (tokens, ctrl) => {
+          const code = tokens.join("|");
+          if (!isConfirm) {
+            setupState.firstSecret = code;
+            setupState.step = 2;
+            renderLockSetupModal();
+          } else if (code === setupState.firstSecret) {
+            await finalizeVaultLockSetup("tapmatrix", code, tokens.length);
+          } else {
+            ctrl.flashError();
+            toast("Tap order didn't match — try again");
+            setTimeout(() => {
+              setupState.step = 1;
+              setupState.firstSecret = "";
+              renderLockSetupModal();
+            }, 430);
+          }
+        }
+      });
+    }
+
     function renderLockSetupModal() {
       const sheet = document.getElementById("lockSetupSheet");
       const uid = activeLockUid();
-      const existing = getVaultLockConfig(uid);
+      const existing = resolveBestLockConfig(uid, currentProfile) || getVaultLockConfig(uid);
       const isSecondary = setupState.target === "secondary";
       const grid = normalizePatternGridSize(setupState.patternGrid);
 
@@ -12761,6 +13834,10 @@
           <button type="button" class="lock-option-card ${setupState.type === "pattern" ? "selected" : ""}" onclick="selectLockSetupType('pattern')">
             <strong>Pattern</strong>
             <span>3&times;3 to 8&times;8</span>
+          </button>
+          <button type="button" class="lock-option-card ${setupState.type === "tapmatrix" ? "selected" : ""}" onclick="selectLockSetupType('tapmatrix')">
+            <strong>12-Dot Order</strong>
+            <span>Multi-tap &amp; order</span>
           </button>
           <button type="button" class="lock-option-card ${setupState.type === "password" ? "selected" : ""}" onclick="selectLockSetupType('password')">
             <strong>Text Pass</strong>
@@ -12785,6 +13862,14 @@
             ${Array.from({ length: setupState.pinLen }, () => `<span class="pin-dot"></span>`).join("")}
           </div>
           ${pinPadMarkup("pressSetupPin", "clearSetupPin", "backspaceSetupPin")}
+        `;
+      } else if (setupState.type === "tapmatrix") {
+        const isConfirm = setupState.step === 2;
+        bodyMarkup = `
+          <p class="auth-sub" style="text-align:center; margin-bottom:10px;" id="setupTapMatrixPrompt">
+            ${isConfirm ? "Re-enter your exact 12-dot tap order to confirm" : `Set ${isSecondary ? "secondary " : ""}dots in order &amp; number of times`}
+          </p>
+          ${tapMatrixMarkup("setupTapMatrix", { setup: !isConfirm, stealth: isConfirm })}
         `;
       } else if (setupState.type === "password") {
         bodyMarkup = `
@@ -12823,7 +13908,7 @@
       }
 
       const disableBtnHTML = isSecondary && existing?.secondary
-        ? `<button type="button" class="water-pill danger-pill" style="width:100%; padding:12px; margin-top:12px;" onclick="removeSecondaryLock()">Disable Dual Password (Layer 2)</button>`
+        ? `<button type="button" class="water-pill danger-pill" style="width:100%; padding:12px; margin-bottom:14px; font-weight:600;" onclick="removeSecondaryLock()">Disable Dual Password (Layer 2)</button>`
         : "";
 
       const modalTitle = isSecondary
@@ -12831,7 +13916,7 @@
         : (forgotLockResetFlow ? "Reset Vault Lock" : "Primary Vault Lock");
       const modalSubHTML = isSecondary
         ? `<p class="auth-sub" style="text-align:left; margin-top:-6px; margin-bottom:14px;">Unlock requires your primary lock first, then this second password.</p>`
-        : (forgotLockResetFlow ? `<p class="auth-sub" style="text-align:left; margin-top:-6px; margin-bottom:14px;">Set a new PIN, pattern, or text password to regain access to your vault.</p>` : "");
+        : (forgotLockResetFlow ? `<p class="auth-sub" style="text-align:left; margin-top:-6px; margin-bottom:14px;">Set a new PIN, pattern, 12-dot order, or text password to regain access to your vault.</p>` : "");
 
       sheet.innerHTML = `
         <div class="sheet-handle"></div>
@@ -12840,13 +13925,15 @@
           <button type="button" class="water-pill icon-only" onclick="closeLockSetupModal()">${ICONS.close}</button>
         </div>
         ${modalSubHTML}
+        ${disableBtnHTML}
         ${cardsMarkup}
         ${bodyMarkup}
-        ${disableBtnHTML}
       `;
 
       if (setupState.type === "pattern") {
         attachSetupPatternController(sheet.querySelector("#setupPatternPad"), grid);
+      } else if (setupState.type === "tapmatrix") {
+        attachSetupTapMatrixController();
       }
     }
 
@@ -12928,7 +14015,9 @@
         ? (length || 4)
         : method === "pattern"
           ? normalizePatternGridSize(length)
-          : null;
+          : method === "tapmatrix"
+            ? (Number(length) || null)
+            : null;
       const subObj = {
         method,
         hash,
@@ -12988,7 +14077,7 @@
     async function removeSecondaryLock() {
       const uid = activeLockUid();
       if (!uid) return;
-      const existing = resolveBestLockConfig(uid, currentProfile);
+      const existing = resolveBestLockConfig(uid, currentProfile) || getVaultLockConfig(uid);
       if (!existing) return;
       const lockCfg = {
         method: existing.method,
@@ -12997,28 +14086,49 @@
         secondary: null
       };
       saveVaultLockConfig(uid, lockCfg);
+      lockStage = "layer1";
+      sessionUnlocked = true;
+
+      if (currentProfile) {
+        currentProfile = {
+          ...currentProfile,
+          secondary_lock_type: null,
+          secondary_lock_hash: null,
+          secondary_lock_length: null
+        };
+      }
 
       const handle = currentUser?.handle || currentHandle;
-      await syncProfileToSupabase(handle, {
+      const synced = handle ? await syncProfileToSupabase(handle, {
         lock_type: lockCfg.method,
         lock_hash: lockCfg.hash,
         lock_length: lockCfg.length,
         secondary_lock_type: null,
         secondary_lock_hash: null,
         secondary_lock_length: null
-      }, uid);
+      }, uid) : false;
 
       if (handle) {
         currentProfile = {
           ...(currentProfile || {}),
-          ...buildMergedLocalProfile(handle, uid),
+          ...buildMergedLocalProfile(handle, uid, {
+            secondary_lock_type: null,
+            secondary_lock_hash: null,
+            secondary_lock_length: null
+          }),
           id: uid
         };
+      } else {
+        try {
+          safeStore.setItem(profileCacheKey(uid), JSON.stringify(currentProfile || {}));
+        } catch {}
       }
 
+      syncLockHeaderButton();
       closeLockSetupModal();
+      renderSettingsModal();
       SoundFX.playMetalClick();
-      toast("Dual password removed");
+      toast(synced || !sb ? "Dual password disabled" : "Dual password disabled (saved locally)");
     }
 
     function maybeShowSecurityNotice(uid) {
@@ -13256,15 +14366,22 @@
               normalizeRecoveryOptions(unpacked?.recovery_options) ||
               normalizeRecoveryOptions(cached?.recovery_options) ||
               null;
+            const localVaultCfg = getVaultLockConfig(user.id);
             const merged = unpacked._hasV2Envelope
               ? { ...(cached || {}), ...unpacked, card_order: preservedCardOrder, gpay_linked: preservedGpayLinked, recovery_options: preservedRecovery }
               : {
                   ...(cached || {}),
                   ...unpacked,
                   phone_number: unpacked.phone_number || cached?.phone_number || "",
-                  secondary_lock_type: unpacked.secondary_lock_type || cached?.secondary_lock_type || null,
-                  secondary_lock_hash: unpacked.secondary_lock_hash || cached?.secondary_lock_hash || null,
-                  secondary_lock_length: unpacked.secondary_lock_length ?? cached?.secondary_lock_length ?? null,
+                  secondary_lock_type: localVaultCfg && !localVaultCfg.secondary
+                    ? null
+                    : (unpacked.secondary_lock_type || cached?.secondary_lock_type || null),
+                  secondary_lock_hash: localVaultCfg && !localVaultCfg.secondary
+                    ? null
+                    : (unpacked.secondary_lock_hash || cached?.secondary_lock_hash || null),
+                  secondary_lock_length: localVaultCfg && !localVaultCfg.secondary
+                    ? null
+                    : (unpacked.secondary_lock_length ?? cached?.secondary_lock_length ?? null),
                   security_notice_v2_seen: Boolean(unpacked.security_notice_v2_seen || cached?.security_notice_v2_seen),
                   card_order: preservedCardOrder,
                   gpay_linked: preservedGpayLinked,
@@ -15915,23 +17032,15 @@
 
     function initWalletProceduralTextures(allNow = false) {
       const buildOne = getPouchTextureBuilder();
-      if (allNow) {
-        buildOne("croc");
-        buildOne("pebbled");
-        buildOne("boxy");
-        return;
-      }
       if (appWalletTexture === "croc" || appWalletTexture === "pebbled" || appWalletTexture === "boxy") {
         buildOne(appWalletTexture);
       }
-      if (!POUCH_TEXTURE_URLS.scheduled) {
-        POUCH_TEXTURE_URLS.scheduled = true;
-        setTimeout(() => {
-          buildOne("croc");
-          buildOne("pebbled");
-          buildOne("boxy");
-        }, 60);
-      }
+      if (POUCH_TEXTURE_URLS.scheduled) return;
+      POUCH_TEXTURE_URLS.scheduled = true;
+      const delay = allNow ? 20 : 80;
+      setTimeout(() => buildOne("croc"), delay);
+      setTimeout(() => buildOne("pebbled"), delay + 60);
+      setTimeout(() => buildOne("boxy"), delay + 120);
     }
 
     function applyWalletColorTheme() {
@@ -16001,7 +17110,9 @@
         }
       }
       const hwGroup = document.getElementById("pouchDesignHardware");
-      if (hwGroup) {
+      const hwKey = `${appWalletDesign}:${appWalletColor}`;
+      if (hwGroup && hwGroup.dataset.hwKey !== hwKey) {
+        hwGroup.dataset.hwKey = hwKey;
         hwGroup.innerHTML = typeof d.hardware === "function" ? d.hardware(t) : "";
       }
 
@@ -16131,12 +17242,25 @@
       applyAppearancePreferences();
       stackScroll.scrollTop = 0;
       stackScroll.scrollLeft = 0;
-      if (cards.length) renderCards();
-      syncTrackPadding();
-      cacheSlotGeometry();
-      const targetSlot = stackTrack.children[activeIdx];
-      if (targetSlot) {
-        setCurrentScroll(slotTargetPos(targetSlot));
+      if (cards.length && stackTrack.children.length !== cards.length) {
+        renderCards();
+      } else {
+        stackTrack.classList.remove("reordering");
+        syncReorderButtons();
+        syncTrackPadding();
+        cacheSlotGeometry();
+        const targetSlot = stackTrack.children[activeIdx];
+        if (targetSlot) {
+          setCurrentScroll(slotTargetPos(targetSlot));
+        }
+        requestAnimationFrame(() => {
+          syncTrackPadding();
+          cacheSlotGeometry();
+          const slotAfter = stackTrack.children[activeIdx];
+          if (slotAfter) setCurrentScroll(slotTargetPos(slotAfter));
+          kickLoop();
+          updateVerticalNavArrows();
+        });
       }
       kickLoop();
       updateVerticalNavArrows();
@@ -16153,7 +17277,7 @@
         downBtn.classList.remove("visible");
         return;
       }
-      const maxScroll = Math.max(0, stackScroll.scrollHeight - stackScroll.clientHeight);
+      const maxScroll = cachedMaxScroll || Math.max(0, stackScroll.scrollHeight - (cachedClientH || stackScroll.clientHeight));
       const curScroll = stackScroll.scrollTop;
       const canScroll = maxScroll > 16;
       upBtn.classList.toggle("visible", canScroll && curScroll > 16);
@@ -16163,7 +17287,7 @@
     function stepVerticalCard(dir) {
       if (isHorizontalLayout() || cards.length <= 1) return;
       SoundFX.playUiClick();
-      const maxScroll = Math.max(0, stackScroll.scrollHeight - stackScroll.clientHeight);
+      const maxScroll = cachedMaxScroll || Math.max(0, stackScroll.scrollHeight - (cachedClientH || stackScroll.clientHeight));
       const targetPos = dir < 0 ? 0 : maxScroll;
       animateScrollTo(targetPos);
     }
@@ -16258,14 +17382,16 @@
       if (tab === "account" || tab === "settings") {
         activeSettingsTab = tab;
       }
-      initWalletProceduralTextures(true);
+      document.documentElement.classList.add("modal-open");
       renderSettingsModal();
       document.getElementById("settingsModal").classList.add("open");
+      setTimeout(() => initWalletProceduralTextures(true), 180);
     }
 
     function closeSettingsModal(e) {
       if (!e || e.target === document.getElementById("settingsModal")) {
         document.getElementById("settingsModal").classList.remove("open");
+        document.documentElement.classList.remove("modal-open");
       }
     }
 
@@ -16386,7 +17512,7 @@
                 </div>
               </button>
 
-              <button type="button" class="set-row-btn" onclick="closeSettingsModal(); openLockSetupModal('secondary');">
+              <div class="set-row-btn" role="button" tabindex="0" onclick="closeSettingsModal(); openLockSetupModal('secondary');" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeSettingsModal();openLockSetupModal('secondary');}">
                 <div class="set-row-left">
                   <div class="settings-toggle-icon">${ICONS.shieldLock}</div>
                   <div class="set-row-copy">
@@ -16395,9 +17521,10 @@
                   </div>
                 </div>
                 <div class="set-row-right">
+                  ${lockCfg?.secondary ? `<button type="button" class="acct-disable-btn" onclick="event.stopPropagation(); removeSecondaryLock();">Disable</button>` : ""}
                   ${ICONS.chevronRight}
                 </div>
-              </button>
+              </div>
 
               <button type="button" class="set-row-btn" onclick="closeSettingsModal(); openPhoneModal();">
                 <div class="set-row-left">
@@ -16445,7 +17572,8 @@
 
     function syncSettingsTabState() {
       const body = document.getElementById("settingsBody");
-      if (!body || body.dataset.tab !== "settings") return;
+      const settingsPanel = document.getElementById("settingsPanelSettings");
+      if (!body || !settingsPanel || body.dataset.tab !== "settings") return;
 
       const activeWalletTheme = WALLET_POUCH_THEMES[appWalletColor] || WALLET_POUCH_THEMES.blue;
       const activeWalletTexture = WALLET_POUCH_TEXTURES[appWalletTexture] || WALLET_POUCH_TEXTURES.saffiano;
@@ -16490,8 +17618,8 @@
 
       ["design", "color", "backdrop"].forEach(group => {
         const isOpen = expandedSettingsGroups.has(group);
-        const btn = body.querySelector(`[data-drawer-btn="${group}"]`);
-        const drawer = body.querySelector(`[data-drawer="${group}"]`);
+        const btn = settingsPanel.querySelector(`[data-drawer-btn="${group}"]`);
+        const drawer = settingsPanel.querySelector(`[data-drawer="${group}"]`);
         if (btn) btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
         if (drawer) drawer.classList.toggle("is-open", isOpen);
       });
@@ -16519,20 +17647,20 @@
       const thumbBackdrop = document.getElementById("thumbBackdrop");
       if (thumbBackdrop) thumbBackdrop.className = `set-mini-thumb bg-swatch ${activeBgObj.sw}`;
 
-      body.querySelectorAll(".wallet-design-btn").forEach(btn => {
+      settingsPanel.querySelectorAll(".wallet-design-btn").forEach(btn => {
         btn.classList.toggle("selected", btn.dataset.id === appWalletDesign);
         const sw = btn.querySelector(".wallet-design-swatch");
         if (sw) sw.style.background = activeWalletTheme.swatch;
       });
-      body.querySelectorAll(".wallet-color-btn").forEach(btn => {
+      settingsPanel.querySelectorAll(".wallet-color-btn").forEach(btn => {
         btn.classList.toggle("selected", btn.dataset.id === appWalletColor);
       });
-      body.querySelectorAll(".wallet-texture-btn").forEach(btn => {
+      settingsPanel.querySelectorAll(".wallet-texture-btn").forEach(btn => {
         btn.classList.toggle("selected", btn.dataset.id === appWalletTexture);
         const sw = btn.querySelector(".wallet-texture-swatch");
         if (sw) sw.style.background = activeWalletTheme.swatch;
       });
-      body.querySelectorAll(".bg-option-card, .bg-featured-btn").forEach(btn => {
+      settingsPanel.querySelectorAll(".bg-option-card, .bg-featured-btn").forEach(btn => {
         btn.classList.toggle("selected", btn.dataset.id === appBgStyle);
       });
     }
@@ -16540,15 +17668,30 @@
     function renderSettingsModal() {
       const body = ensureSettingsSheetShell();
       if (!body) return;
+      if (!body.querySelector("#settingsPanelSettings")) {
+        body.innerHTML = `<div id="settingsPanelSettings"></div><div id="settingsPanelAccount" class="hidden" hidden></div>`;
+      }
+      const settingsPanel = document.getElementById("settingsPanelSettings");
+      const accountPanel = document.getElementById("settingsPanelAccount");
       const isAccountTab = activeSettingsTab === "account";
 
       if (isAccountTab) {
         body.dataset.tab = "account";
-        body.innerHTML = renderAccountTabInnerHTML();
+        settingsPanel.classList.add("hidden");
+        settingsPanel.hidden = true;
+        accountPanel.classList.remove("hidden");
+        accountPanel.hidden = false;
+        accountPanel.innerHTML = renderAccountTabInnerHTML();
         return;
       }
 
-      if (body.dataset.tab === "settings" && body.querySelector("#segTheme")) {
+      body.dataset.tab = "settings";
+      accountPanel.classList.add("hidden");
+      accountPanel.hidden = true;
+      settingsPanel.classList.remove("hidden");
+      settingsPanel.hidden = false;
+
+      if (settingsPanel.querySelector("#segTheme")) {
         syncSettingsTabState();
         return;
       }
@@ -16577,8 +17720,7 @@
       const stackWalletSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9.5h17"/><path d="M14.5 13.5h3.5" opacity="0.85"/></svg>`;
       const pullCloseSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v9"/><polyline points="8.5 10.5 12 14 15.5 10.5"/><path d="M5 17.5h14"/></svg>`;
 
-      body.dataset.tab = "settings";
-      body.innerHTML = `
+      settingsPanel.innerHTML = `
         <div class="set-tab-panel">
           <div class="set-section">
             <div class="set-group-title">
@@ -17661,7 +18803,9 @@
                    <path d="M27 6L9 30H31V25H19L31 12L27 6Z" fill="url(#zinLandG_${svgUid})" opacity="0.92"/>
                  </svg>
                </div>`
-            : "");
+            : (stackedLandscape && (b.realTheme === "sadapay" || b.realTheme === "nayapay")
+              ? `<div class="stacked-plate-logo-pos">${realCardLogoHTML(b, false)}</div>`
+              : ""));
         const topRightHTML = b.realTheme === "abl"
           ? `<div class="real-abl-top-right">
                <span class="real-abl-infinite">Infinite</span>
@@ -17998,9 +19142,10 @@
       cachedTopOffset = topBarH + 10;
       cachedCardH = stackTrack.firstElementChild?.offsetHeight || 335;
       cachedClientW = stackScroll.clientWidth;
+      cachedClientH = stackScroll.clientHeight;
       cachedMaxScroll = isHoriz
         ? Math.max(0, stackScroll.scrollWidth - cachedClientW)
-        : Math.max(0, stackScroll.scrollHeight - stackScroll.clientHeight);
+        : Math.max(0, stackScroll.scrollHeight - cachedClientH);
       slotCenters = [...stackTrack.children].map(slot =>
         isHoriz ? (slot.offsetLeft + slot.offsetWidth * 0.5) : (slot.offsetTop + slot.offsetHeight * 0.5)
       );
@@ -19949,9 +21094,9 @@
       if (!box) return;
       const vh = window.innerHeight || 800;
       const boxH = box.offsetHeight || 52;
-      const fixedGap = 28;
-      const anchorBottom = focusedBottomY > 0 ? focusedBottomY : (vh * 0.38);
-      const maxCenter = vh - 20 - boxH * 0.5;
+      const fixedGap = 32;
+      const anchorBottom = focusedBottomY > 0 ? focusedBottomY : (vh * 0.52);
+      const maxCenter = vh - 22 - boxH * 0.5;
       const targetY = Math.min(maxCenter, anchorBottom + fixedGap + boxH * 0.5);
       box.style.top = `${targetY.toFixed(0)}px`;
     }
@@ -19967,7 +21112,7 @@
     function triggerFocusGpayAction(btn, id) {
       if (performance.now() - lastFocusEnterAt < 460) return;
       if (gpayClickActionTimer) return;
-      SoundFX.playUiClick();
+      SoundFX.playCashSound();
       if (btn) {
         btn.classList.remove("is-triggering");
         void btn.offsetWidth;
@@ -20060,7 +21205,8 @@
     function getFocusTargetCenterY(rectHeight) {
       const vh = window.innerHeight || 800;
       const minCenterY = 16 + rectHeight * 0.5;
-      return Math.max(minCenterY, vh * 0.25);
+      const maxCenterY = Math.max(minCenterY, vh - 106 - rectHeight * 0.5);
+      return Math.min(maxCenterY, Math.max(minCenterY, vh * 0.38));
     }
 
     function enterCardFocus(id) {
@@ -20106,7 +21252,7 @@
       walletView.classList.add("card-focused");
       renderFocusCenterActions(id);
 
-      let focusedBottomY = (window.innerHeight || 800) * 0.38;
+      let focusedBottomY = (window.innerHeight || 800) * 0.52;
       for (let i = 0; i < physics.length; i++) {
         const p = physics[i];
         if (!p || !p.stage || !p.slot) continue;
@@ -20924,7 +22070,6 @@
       if (performance.now() - lastFocusEnterAt < 460) return;
       const c = cards.find(x => x.id === id);
       if (!c) return;
-      SoundFX.playUiClick();
       gpayModalState.cardId = c.id;
       gpayModalState.showCvv = false;
       renderGpayModal();
@@ -21005,14 +22150,14 @@
           </div>
         </div>
         <div class="gpay-actions-col">
-          <a href="${GPAY_PAYMETHODS_URL}" target="_blank" rel="noopener noreferrer" class="gpay-modal-pill gpay-modal-pill-link" onclick="SoundFX.playUiClick()">
+          <a href="${GPAY_PAYMETHODS_URL}" target="_blank" rel="noopener noreferrer" class="gpay-modal-pill gpay-modal-pill-link" onclick="SoundFX.playCashSound()">
             <span class="focus-gpay-btn-left">
               <span class="gpay-mark-chip">${gpayMarkSvg(16)}</span>
               <span class="focus-gpay-btn-label">Link with Google Pay</span>
             </span>
             ${ICONS.chevronRight}
           </a>
-          <a ${walletAttrs} class="gpay-modal-pill gpay-modal-pill-pay" onclick="SoundFX.playUiClick()">
+          <a ${walletAttrs} class="gpay-modal-pill gpay-modal-pill-pay" onclick="SoundFX.playCashSound()">
             <span class="focus-gpay-btn-left">
               <span class="gpay-mark-chip">${gpayMarkSvg(16)}</span>
               <span class="focus-gpay-btn-label">Pay with Google Pay</span>
@@ -21173,6 +22318,7 @@
     function describeLockConfigShort(sub) {
       if (!sub) return "Not Set";
       if (sub.method === "pin") return `${sub.length || 4}-Digit PIN`;
+      if (sub.method === "tapmatrix") return sub.length ? `12-Dot Order (${sub.length} moves)` : "12-Dot Tap Order";
       if (sub.method === "pattern") {
         const grid = normalizePatternGridSize(sub.length);
         return `${grid}\u00d7${grid} Pattern Lock`;
@@ -21328,7 +22474,7 @@
         let dy = 0;
 
         const begin = (y, target) => {
-          if (target?.closest?.("button, input, select, textarea, a, .pattern-wrap, .pin-pad")) return;
+          if (target?.closest?.("button, input, select, textarea, a, .pattern-wrap, .tapmatrix-pad, .pin-pad")) return;
           fromHandle = Boolean(target?.closest?.(".sheet-handle, .settings-head, .sheet-top"));
           if (!fromHandle && sheet.scrollTop > 2) return;
           active = true;
@@ -21542,7 +22688,13 @@
 
     window.addEventListener("resize", () => {
       if (lockActionMenuOpen) positionLockActionMenu();
-      if (!walletPouchOpen && !pouchTransitioning) renderPouchCards();
+      const isMobile = window.innerWidth <= 430;
+      if (!walletPouchOpen && !pouchTransitioning && isMobile !== lastPouchRenderIsMobile) {
+        lastPouchRenderIsMobile = isMobile;
+        renderPouchCards();
+      } else {
+        lastPouchRenderIsMobile = isMobile;
+      }
       syncTrackPadding();
       cacheSlotGeometry();
       if (focusedCardId) {
